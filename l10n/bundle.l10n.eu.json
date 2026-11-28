@@ -106,5 +106,7 @@
   "Each block is a small Python function – search by what it does": "Bloke bakoitza Python funtzio txiki bat da: bilatu egiten duenaren arabera",
   "{0} is already in my_blocks.py.": "{0} dagoeneko my_blocks.py-n dago.",
   "Copy the call": "Kopiatu deia",
-  "{0} is in my_blocks.py. Call it as {1} – with “from . import my_blocks” at the top of __init__.py.": "{0} my_blocks.py-n dago. Deitu {1} gisa, __init__.py-ren goialdean «from . import my_blocks» jarrita."
+  "{0} is in my_blocks.py. Call it as {1} – with “from . import my_blocks” at the top of __init__.py.": "{0} my_blocks.py-n dago. Deitu {1} gisa, __init__.py-ren goialdean «from . import my_blocks» jarrita.",
+  "Examples made in Emkay Blocks": "Emkay Blocks-en egindako adibideak",
+  "Yours": "Zureak"
 }

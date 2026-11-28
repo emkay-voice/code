@@ -106,5 +106,7 @@
   "Each block is a small Python function – search by what it does": "Hver blok er en lille Python-funktion – søg på det, den gør",
   "{0} is already in my_blocks.py.": "{0} er allerede i my_blocks.py.",
   "Copy the call": "Kopiér kaldet",
-  "{0} is in my_blocks.py. Call it as {1} – with “from . import my_blocks” at the top of __init__.py.": "{0} er i my_blocks.py. Kald den som {1} – med “from . import my_blocks” øverst i __init__.py."
+  "{0} is in my_blocks.py. Call it as {1} – with “from . import my_blocks” at the top of __init__.py.": "{0} er i my_blocks.py. Kald den som {1} – med “from . import my_blocks” øverst i __init__.py.",
+  "Examples made in Emkay Blocks": "Eksempler lavet i Emkay Blocks",
+  "Yours": "Dine egne"
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- *New skill…* lists Emkay Blocks' examples – a counter, a dice, a quiz, bedtime stories, music, the house … – under their own heading, after the templates. Each comes from its own repository, which Blocks keeps in step, and has its `blocks.json`, so it opens as blocks again.
+
 ## 0.2.1
 
 - **Emkay: Insert a block from Emkay Blocks…** – Emkay Blocks' function blocks (from the web, days until, today's date, remember …) are small Python functions, the same as a block you make in Blocks. Pick one, searching by what it does in your language, and it goes into the skill's `my_blocks.py` with what it does as its docstring, and its packages into `pyproject.toml`; call it as `my_blocks.<name>(self, …)`. The blocks come from [blocks.emkay.ai/library.json](https://blocks.emkay.ai/library.json).

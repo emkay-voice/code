@@ -922,10 +922,15 @@ async function newSkill(context) {
     return;
   }
   const list = await templates();
+  const item = (x) => ({ label: `${x.icon || "🧩"} ${inLang(x.name)}`, detail: inLang(x.description), description: x.repo, tpl: x });
+  // the templates, then Emkay Blocks' examples (each a repository its CI keeps in step), then your own from Blocks
+  const examples = list.filter((x) => x.from === "blocks");
   const picked = await vscode.window.showQuickPick([
-    ...list.map((x) => ({ label: `${x.icon || "🧩"} ${inLang(x.name)}`, detail: inLang(x.description), description: x.repo, tpl: x })),
+    ...list.filter((x) => x.from !== "blocks").map(item),
+    ...(examples.length ? [{ label: t("Examples made in Emkay Blocks"), kind: vscode.QuickPickItemKind.Separator }, ...examples.map(item)] : []),
+    { label: t("Yours"), kind: vscode.QuickPickItemKind.Separator },
     { label: `🧱 ${t("From Emkay Blocks")}`, detail: t("The skill you made with blocks on blocks.emkay.ai – the same skill, with all its code."), blocks: true },
-  ], { title: t("New skill"), placeHolder: t("What kind of skill?") });
+  ], { title: t("New skill"), placeHolder: t("What kind of skill?"), matchOnDetail: true });
   if (!picked) return;
   if (picked.blocks) return fromBlocks(context);
   const tpl = picked.tpl;

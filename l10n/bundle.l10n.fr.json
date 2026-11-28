@@ -106,5 +106,7 @@
   "Each block is a small Python function – search by what it does": "Chaque bloc est une petite fonction Python – cherchez par ce qu'il fait",
   "{0} is already in my_blocks.py.": "{0} est déjà dans my_blocks.py.",
   "Copy the call": "Copier l'appel",
-  "{0} is in my_blocks.py. Call it as {1} – with “from . import my_blocks” at the top of __init__.py.": "{0} est dans my_blocks.py. Appelez-le avec {1} – avec « from . import my_blocks » en haut de __init__.py."
+  "{0} is in my_blocks.py. Call it as {1} – with “from . import my_blocks” at the top of __init__.py.": "{0} est dans my_blocks.py. Appelez-le avec {1} – avec « from . import my_blocks » en haut de __init__.py.",
+  "Examples made in Emkay Blocks": "Exemples faits dans Emkay Blocks",
+  "Yours": "Les tiens"
 }
