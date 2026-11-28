@@ -1,10 +1,14 @@
-# Publish Emkay Dev on the VS Code Marketplace when a version tag is pushed
-# (v0.1.0, v0.2.0, ...), and attach the .vsix to a GitHub release.
+# Publish Emkay Code on the VS Code Marketplace and on Open VSX (VSCodium,
+# Gitpod, ...) when a version tag is pushed (v0.1.0, v0.2.0, ...), and attach
+# the .vsix to a GitHub release. Run by hand, it publishes the version in
+# package.json where it isn't yet.
 #
-# No token: the Marketplace's Trusted Publishing (GitHub OIDC). The publisher
-# "emkay-voice" has a policy for this repository and this workflow file
-# (marketplace.visualstudio.com/manage -> the publisher -> Trusted publishing).
-# The tag must match the version in package.json.
+# The Marketplace needs no token: Trusted Publishing (GitHub OIDC). The
+# publisher "emkay-voice" has a policy for this repository and this workflow
+# file (marketplace.visualstudio.com/manage -> the publisher -> Trusted
+# publishing). Open VSX uses the secret OVSX_PAT, an access token of the
+# namespace emkay-voice on open-vsx.org. The tag must match the version in
+# package.json.
 name: Publish
 
 on:
@@ -32,11 +36,17 @@ jobs:
       - run: node tools/build.mjs
       - run: npx --yes @vscode/vsce package --no-dependencies
       - name: VS Code Marketplace
-        run: npx --yes @vscode/vsce publish --no-dependencies --oidc --packagePath *.vsix
+        run: npx --yes @vscode/vsce publish --no-dependencies --oidc --skip-duplicate --packagePath *.vsix
+      - name: Open VSX
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          npx --yes ovsx create-namespace emkay-voice || true   # once; after that it is there
+          npx --yes ovsx publish *.vsix --skip-duplicate
       - name: GitHub release with the .vsix
         if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" *.vsix --title "Emkay Dev $GITHUB_REF_NAME" \
-            --notes "See CHANGELOG.md. On the VS Code Marketplace: https://marketplace.visualstudio.com/items?itemName=emkay-voice.emkay-dev"
+          gh release create "$GITHUB_REF_NAME" *.vsix --title "Emkay Code $GITHUB_REF_NAME" \
+            --notes "See CHANGELOG.md. On the VS Code Marketplace: https://marketplace.visualstudio.com/items?itemName=emkay-voice.emkay-code and on Open VSX: https://open-vsx.org/extension/emkay-voice/emkay-code"
