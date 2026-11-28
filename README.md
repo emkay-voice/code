@@ -1,4 +1,4 @@
-# Emkay Code
+# <img src='media/icon.png' width='50' height='50' style='vertical-align:bottom'/> Emkay Code
 
 Write an [OpenVoiceOS](https://openvoiceos.org) skill and talk to it a
 second later. [Emkay](https://emkay.ai) – a full OpenVoiceOS that runs in a
