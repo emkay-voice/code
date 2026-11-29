@@ -26,6 +26,11 @@ clicks that install Emkay Code in vscode.dev, then you're writing a skill.
   skill on the clipboard and opens code.emkay.ai; **Emkay: Open the skill
   you came with** (also in the status bar for a while after the start) opens
   it – from GitHub without an account, your own copy kept in the browser.
+- **Emkay: Put the skill on GitHub…** – keeps a skill from the browser safe
+  on GitHub, with your own account (it helps you make one): a new
+  repository of yours, or – for someone else's skill – a fork with your
+  changes on a branch, and **Emkay: Suggest my changes…** sends them to
+  the author as a pull request. Then it opens from GitHub, anywhere.
 - **Emkay: New skill…** – pick a template (a plain skill, a reading
   provider, …), name it, and get a working skill in the open folder. The
   templates come from [dev.emkay.ai](https://dev.emkay.ai), one repository

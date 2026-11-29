@@ -31,5 +31,8 @@
   "view.browserSkill": "Din skill (i denne browser)",
   "cmd.browserNewFile": "Ny fil i skillen…",
   "cmd.browserDelete": "Fjern fra skillen",
-  "cmd.openChosen": "Åbn den skill, du kom med (butik, Blocks)…"
+  "cmd.openChosen": "Åbn den skill, du kom med (butik, Blocks)…",
+  "cmd.putOnGitHub": "Læg skillen på GitHub…",
+  "cmd.suggestChanges": "Foreslå mine ændringer til originalen…",
+  "cmd.keepSkill": "Pas på skillen…"
 }

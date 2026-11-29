@@ -31,5 +31,8 @@
   "view.browserSkill": "Votre skill (dans ce navigateur)",
   "cmd.browserNewFile": "Nouveau fichier dans la skill…",
   "cmd.browserDelete": "Supprimer de la skill",
-  "cmd.openChosen": "Ouvrir la skill que vous apportez (boutique, Blocks)…"
+  "cmd.openChosen": "Ouvrir la skill que vous apportez (boutique, Blocks)…",
+  "cmd.putOnGitHub": "Mettre la skill sur GitHub…",
+  "cmd.suggestChanges": "Proposer mes modifications à l'original…",
+  "cmd.keepSkill": "Mettre la skill à l'abri…"
 }

@@ -31,5 +31,8 @@
   "view.browserSkill": "Zure skilla (nabigatzaile honetan)",
   "cmd.browserNewFile": "Fitxategi berria skillean…",
   "cmd.browserDelete": "Kendu skilletik",
-  "cmd.openChosen": "Ireki ekarri duzun skilla (denda, Blocks)…"
+  "cmd.openChosen": "Ireki ekarri duzun skilla (denda, Blocks)…",
+  "cmd.putOnGitHub": "Jarri skilla GitHub-en…",
+  "cmd.suggestChanges": "Proposatu nire aldaketak jatorrizkoari…",
+  "cmd.keepSkill": "Gorde skilla seguru…"
 }

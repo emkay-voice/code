@@ -507,7 +507,7 @@ async function sendToEmkay(context) {
     const pick = await vscode.window.showInformationMessage(
       t("Your skill has to be on GitHub first: your Emkay fetches it from there."), publish, how);
     if (pick === publish) {
-      vscode.commands.executeCommand("github.publish").then(undefined, () =>
+      vscode.commands.executeCommand("emkay.putOnGitHub").then(undefined, () =>
         vscode.env.openExternal(vscode.Uri.parse("https://dev.emkay.ai/#github")));
     } else if (pick === how) {
       vscode.env.openExternal(vscode.Uri.parse("https://dev.emkay.ai/#github"));
@@ -592,7 +592,7 @@ async function showInGallery() {
     const pick = await vscode.window.showInformationMessage(
       t("Your skill has to be on GitHub first: See my skill finds it there."), publish, how);
     if (pick === publish) {
-      vscode.commands.executeCommand("github.publish").then(undefined, () =>
+      vscode.commands.executeCommand("emkay.putOnGitHub").then(undefined, () =>
         vscode.env.openExternal(vscode.Uri.parse("https://dev.emkay.ai/#github")));
     } else if (pick === how) {
       vscode.env.openExternal(vscode.Uri.parse("https://dev.emkay.ai/#github"));
@@ -817,8 +817,9 @@ async function chosenOnClipboard() {
 }
 
 /**
- * A public GitHub repository's files, {path: bytes}, with no account: its
- * tree from GitHub's API (two calls), the files from raw.githubusercontent.com.
+ * A public GitHub repository's files, {files: {path: bytes}, sha, ref}, with no
+ * account: its commit and tree from GitHub's API, the files from
+ * raw.githubusercontent.com.
  */
 async function fetchRepo(repo, ref, progress) {
   const api = `https://api.github.com/repos/${repo}`;
@@ -827,7 +828,11 @@ async function fetchRepo(repo, ref, progress) {
     if (!r.ok) throw new Error(t("{0} is not on GitHub, or not public ({1}).", repo, r.status));
     ref = (await r.json()).default_branch;
   }
-  const r = await fetch(`${api}/git/trees/${encodeURIComponent(ref)}?recursive=1`);
+  // the exact commit: Put it on GitHub builds on it (a fork's branch, a pull request)
+  const c = await fetch(`${api}/commits/${encodeURIComponent(ref)}`);
+  if (!c.ok) throw new Error(t("{0} is not on GitHub, or not public ({1}).", repo, c.status));
+  const commit = await c.json();
+  const r = await fetch(`${api}/git/trees/${commit.commit.tree.sha}?recursive=1`);
   if (!r.ok) throw new Error(t("{0} is not on GitHub, or not public ({1}).", repo, r.status));
   const blobs = (await r.json()).tree.filter((x) => x.type === "blob" && !x.path.startsWith(".git/"));
   if (blobs.reduce((n, x) => n + (x.size || 0), 0) > 20e6) throw new Error(t("{0} is too big to open here (over 20 MB).", repo));
@@ -836,14 +841,14 @@ async function fetchRepo(repo, ref, progress) {
   await Promise.all(Array.from({ length: 6 }, async () => {
     while (queue.length) {
       const x = queue.shift();
-      const url = `https://raw.githubusercontent.com/${repo}/${encodeURIComponent(ref)}/${x.path.split("/").map(encodeURIComponent).join("/")}`;
+      const url = `https://raw.githubusercontent.com/${repo}/${commit.sha}/${x.path.split("/").map(encodeURIComponent).join("/")}`;
       const f = await fetch(url);
       if (!f.ok) throw new Error(`${x.path}: HTTP ${f.status}`);
       files[x.path] = new Uint8Array(await f.arrayBuffer());
       progress?.(++done, blobs.length);
     }
   }));
-  return files;
+  return { files, sha: commit.sha, ref };
 }
 
 /** Emkay: Open the skill you came with – from the clipboard: Blocks' skill, or one from GitHub. */
@@ -861,9 +866,9 @@ async function openChosen(context) {
     await vscode.commands.executeCommand("git.clone", `https://github.com/${chosen.repo}`);
     return;
   }
-  let files;
+  let got;
   try {
-    files = await vscode.window.withProgress(
+    got = await vscode.window.withProgress(
       { location: vscode.ProgressLocation.Notification, title: t("Fetching {0} from GitHub…", chosen.repo) },
       (p) => fetchRepo(chosen.repo, chosen.ref, (n, of) => p.report({ message: `${n}/${of}`, increment: 100 / of })));
   } catch (e) {
@@ -872,11 +877,13 @@ async function openChosen(context) {
   }
   await vscode.env.clipboard.writeText("");
   cameButton?.dispose();
+  const files = got.files;
   const main = Object.keys(files).filter((p) => p.endsWith("__init__.py") && !/(^|\/)tests?\//.test(p))
     .sort((a, b) => a.split("/").length - b.split("/").length)[0];
   await openNewBrowserSkill(context, name, files, {
     open: main ? [main] : [],
     message: t("{0} is here – your own copy, kept in this browser. Emkay starts next to it now: try it, change it, make it yours.", chosen.name || name),
+    origin: { repo: chosen.repo, sha: got.sha, ref: got.ref },
   });
 }
 
@@ -1325,9 +1332,9 @@ async function setBrowserRoot(context, uri) {
   if (uri) {
     browserView.description = uri.path.slice(1);
     browserStatus.text = "$(warning) " + t("Only in this browser");
-    browserStatus.tooltip = t("Your skill is kept in this browser only – clearing the browser's data removes it. Click to save it on your computer.");
+    browserStatus.tooltip = t("Your skill is kept in this browser only – clearing the browser's data removes it. Click to save it on your computer or put it on GitHub.");
     browserStatus.backgroundColor = new vscode.ThemeColor("statusBarItem.warningBackground");
-    browserStatus.command = "emkay.saveToComputer";
+    browserStatus.command = "emkay.keepSkill";
     browserStatus.show();
   } else {
     browserStatus.hide();
@@ -1361,19 +1368,20 @@ async function openBrowserFolder(context, uri, open = null) {
 }
 
 /** A new browser skill from files; its files open and Emkay starts next to them. */
-async function openNewBrowserSkill(context, name, files, { open = [], message } = {}) {
+async function openNewBrowserSkill(context, name, files, { open = [], message, origin = null } = {}) {
   const folder = await freeBrowserFolder(name);
   for (const [path, bytes] of Object.entries(files)) {
     await vscode.workspace.fs.writeFile(vscode.Uri.joinPath(folder, ...path.split("/")), bytes);
   }
+  await setOrigin(context, folder, origin);   // someone else's skill: Put it on GitHub makes a fork
   await openBrowserFolder(context, folder, open);
   if (message) vscode.window.showInformationMessage(message);
   if (!context.globalState.get(TOLD_BROWSER)) {
     await context.globalState.update(TOLD_BROWSER, true);
-    const save = t("Save on my computer");
+    const save = t("Save on my computer"), gh = t("Put it on GitHub");
     vscode.window.showInformationMessage(
-      t("Your skill is kept in this browser for now – nothing to set up. To keep it safe, save it on your computer (or put it on GitHub)."), save)
-      .then((x) => x && vscode.commands.executeCommand("emkay.saveToComputer"));
+      t("Your skill is kept in this browser for now – nothing to set up. To keep it safe, save it on your computer (or put it on GitHub)."), save, gh)
+      .then((x) => x && vscode.commands.executeCommand(x === save ? "emkay.saveToComputer" : "emkay.putOnGitHub"));
   }
   await vscode.commands.executeCommand("emkay.run");
 }
@@ -1490,6 +1498,7 @@ async function openBrowserSkill(context) {
     const yes = t("Remove");
     if (await vscode.window.showWarningMessage(t("Remove {0} from this browser? It can't be brought back.", name), { modal: true }, yes) !== yes) return;
     await vscode.workspace.fs.delete(item.uri, { recursive: true, useTrash: false });
+    await setOrigin(context, item.uri, null);
     if (browserRoot?.toString() === item.uri.toString()) await setBrowserRoot(context, null);
     const left = await browserSkills();
     if (!left.length) qp.hide(); else fill(left);
@@ -1532,6 +1541,274 @@ async function startInBrowser(context) {
   if (pick === make) await vscode.commands.executeCommand("emkay.newSkill");
   else if (pick === chosen) await vscode.commands.executeCommand("emkay.openChosen");
   return true;
+}
+
+// ------------------------------------------------ put it on GitHub (#6)
+// A skill kept in the browser goes to GitHub with the user's own GitHub
+// sign-in, through GitHub's API – no git, no server of ours. A new skill gets
+// a repository of its own; someone else's skill (Open the skill you came
+// with) a fork, with the changes on a branch made from the exact commit it
+// was fetched at, and – if the user asks – a pull request back; a skill the
+// user may push to gets the changes straight on it.
+const ORIGINS = "emkay.origins";        // {browser folder: {repo, sha, ref}} – where a skill came from
+const TOLD_COMMIT = "emkay.toldCommit";
+const COMMIT_MESSAGE = "My skill, made in Emkay Code";
+
+function originOf(context, uri) { return (context.globalState.get(ORIGINS) || {})[uri.toString()] || null; }
+async function setOrigin(context, uri, origin) {
+  const all = { ...(context.globalState.get(ORIGINS) || {}) };
+  if (origin) all[uri.toString()] = origin; else delete all[uri.toString()];
+  await context.globalState.update(ORIGINS, all);
+}
+
+/** GitHub's REST API with the user's own sign-in. */
+function githubApi(session) {
+  return async (method, path, body) => {
+    const r = await fetch(`https://api.github.com${path}`, {
+      method,
+      headers: { accept: "application/vnd.github+json", authorization: `Bearer ${session.accessToken}`,
+                 "content-type": "application/json", "x-github-api-version": "2022-11-28" },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    if (r.status === 204) return null;
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      const e = new Error((j.errors?.[0]?.message ? `${j.message}: ${j.errors[0].message}` : j.message) || `HTTP ${r.status}`);
+      e.status = r.status;
+      throw e;
+    }
+    return j;
+  };
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const stamp = () => new Date().toISOString().slice(0, 16).replace(/[-:]/g, "").replace("T", "-");
+
+/** A folder's files, {path: bytes}. */
+async function bytesOf(dir, rel = "", out = {}) {
+  for (const [name, type] of await vscode.workspace.fs.readDirectory(dir)) {
+    const uri = vscode.Uri.joinPath(dir, name), path = rel ? `${rel}/${name}` : name;
+    if (type & vscode.FileType.Directory) await bytesOf(uri, path, out);
+    else if (type & vscode.FileType.File) out[path] = await vscode.workspace.fs.readFile(uri);
+  }
+  return out;
+}
+
+/** One commit holding exactly these files, on top of parent (if any); its sha. */
+async function commitFiles(api, full, files, parent, progress) {
+  const entries = [], queue = Object.entries(files), n = queue.length;
+  let done = 0;
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    while (queue.length) {
+      const [path, bytes] = queue.shift();
+      const blob = await api("POST", `/repos/${full}/git/blobs`, { content: base64(bytes), encoding: "base64" });
+      entries.push({ path, mode: "100644", type: "blob", sha: blob.sha });
+      progress?.(++done, n);
+    }
+  }));
+  const tree = await api("POST", `/repos/${full}/git/trees`, { tree: entries });
+  return (await api("POST", `/repos/${full}/git/commits`, { message: COMMIT_MESSAGE, tree: tree.sha, parents: parent ? [parent] : [] })).sha;
+}
+
+/** A branch's head, waiting a little for a repository GitHub is still making. */
+async function headOf(api, full, branch) {
+  for (let i = 0; ; i++) {
+    try { return (await api("GET", `/repos/${full}/git/ref/heads/${encodeURIComponent(branch)}`)).object.sha; }
+    catch (e) { if (i >= 20) throw e; await sleep(1500); }
+  }
+}
+
+/** A new skill: a repository of its own (GitHub's first commit replaced by the skill), with topics. */
+async function toNewRepo(api, name, files, kind, progress) {
+  const toml = files["pyproject.toml"] ? new TextDecoder().decode(files["pyproject.toml"]) : "";
+  const description = ((toml.match(/^description\s*=\s*["'](.*)["']\s*$/m) || [])[1] || "").slice(0, 300);
+  const repo = await api("POST", "/user/repos", { name, description, auto_init: true, has_wiki: false });
+  const branch = repo.default_branch || "main";
+  // the Git Data API needs a repository with a commit: auto_init's README, which ours replaces
+  const head = await headOf(api, repo.full_name, branch);
+  const sha = await commitFiles(api, repo.full_name, files, head, progress);
+  await api("PATCH", `/repos/${repo.full_name}/git/refs/heads/${branch}`, { sha, force: true });
+  // Klondike finds skills by their topics; See my skill (emkay-skill) stays the owner's own choice
+  await api("PUT", `/repos/${repo.full_name}/topics`, { names: ["openvoiceos", kind === "plugin" ? "ovos-plugin" : "ovos-skill"] }).catch(() => {});
+  return { full: repo.full_name, branch, isDefault: true };
+}
+
+/** Someone else's skill: a fork, the changes on a branch made from the commit it was fetched at. */
+async function toFork(api, origin, upstream, files, progress) {
+  const fork = await api("POST", `/repos/${origin.repo}/forks`, { default_branch_only: true });
+  const forkHead = await headOf(api, fork.full_name, fork.default_branch);
+  let sha;
+  // the exact commit the skill was fetched at, so the difference is only what was changed
+  try { sha = await commitFiles(api, fork.full_name, files, origin.sha, progress); }
+  catch { sha = await commitFiles(api, fork.full_name, files, forkHead, progress); }
+  const branch = `emkay-${stamp()}`;
+  await api("POST", `/repos/${fork.full_name}/git/refs`, { ref: `refs/heads/${branch}`, sha });
+  return { full: fork.full_name, branch, fork: true, upstream: origin.repo, base: upstream.default_branch, owner: upstream.owner.login };
+}
+
+/** A skill the user may push to: straight on it – on a branch of its own if it has moved on since. */
+async function toOwnRepo(api, origin, upstream, files, progress) {
+  const sha = await commitFiles(api, origin.repo, files, origin.sha, progress);
+  try {
+    await api("PATCH", `/repos/${origin.repo}/git/refs/heads/${upstream.default_branch}`, { sha, force: false });
+    return { full: origin.repo, branch: upstream.default_branch, isDefault: true };
+  } catch {
+    const branch = `emkay-${stamp()}`;
+    await api("POST", `/repos/${origin.repo}/git/refs`, { ref: `refs/heads/${branch}`, sha });
+    return { full: origin.repo, branch, moved: true };
+  }
+}
+
+/** The repository's name: the skill's folder name, or another the user picks; null if cancelled. */
+async function askRepoName(api, me, wanted) {
+  let value = wanted.replace(/[^A-Za-z0-9._-]/g, "-");
+  for (;;) {
+    const name = await vscode.window.showInputBox({
+      title: t("Put it on GitHub"), prompt: t("Name of the repository on GitHub"), value, ignoreFocusOut: true,
+      validateInput: (v) => /^[A-Za-z0-9._-]{1,100}$/.test(v.trim()) ? null : t("Letters, numbers, dots, dashes and underscores"),
+    });
+    if (!name) return null;
+    try { await api("GET", `/repos/${me}/${name.trim()}`); }
+    catch (e) { if (e.status === 404) return name.trim(); throw e; }
+    vscode.window.showWarningMessage(t("You have a repository called {0} already – choose another name.", name.trim()));
+    value = `${name.trim()}-2`;
+  }
+}
+
+/** The user's GitHub sign-in (VS Code's own), after saying why – null if they stop. */
+async function githubSignIn() {
+  const have = t("I have a GitHub account"), make = t("Make one (free)");
+  const pick = await vscode.window.showInformationMessage(t("Put your skill on GitHub?"), {
+    modal: true,
+    detail: t("GitHub keeps your skill safe, and you can open it anywhere. Send to my Emkay and See my skill take it from there, and the Emkay store finds skills there. An account is free."),
+  }, have, make);
+  if (!pick) return null;
+  if (pick === make) {
+    await vscode.env.openExternal(vscode.Uri.parse("https://github.com/signup"));
+    const go = t("Done – go on");
+    if (await vscode.window.showInformationMessage(t("Make your GitHub account in the new tab – then come back here."), { modal: true }, go) !== go) return null;
+  }
+  try { return await vscode.authentication.getSession("github", ["public_repo"], { createIfNone: true }); }
+  catch { return null; }
+}
+
+/** Emkay: Put the skill on GitHub… */
+async function putOnGitHub(context) {
+  if (!browserRoot || vscode.workspace.workspaceFolders?.length) {
+    const ws = vscode.workspace.workspaceFolders?.[0];
+    if (ws && await githubOf(ws.uri)) { vscode.window.showInformationMessage(t("This skill is on GitHub already.")); return; }
+    return vscode.commands.executeCommand("github.publish");   // a real folder: VS Code's own Publish to GitHub
+  }
+  const session = await githubSignIn();
+  if (!session) return;
+  const api = githubApi(session);
+  const from = browserRoot, name = from.path.slice(1);
+  const origin = originOf(context, from);
+  let result;
+  try {
+    const me = (await api("GET", "/user")).login;
+    const upstream = origin ? await api("GET", `/repos/${origin.repo}`).catch(() => null) : null;
+    const repoName = upstream ? null : await askRepoName(api, me, name);
+    if (!upstream && !repoName) return;
+    await vscode.workspace.saveAll(false);
+    const files = await bytesOf(from);
+    const kind = (await findSkill())?.kind;
+    result = await vscode.window.withProgress(
+      { location: vscode.ProgressLocation.Notification, title: t("Putting {0} on GitHub…", name) },
+      (p) => {
+        const progress = (n, of) => p.report({ message: `${n}/${of}`, increment: 100 / of });
+        if (!upstream) return toNewRepo(api, repoName, files, kind, progress);
+        if (upstream.permissions?.push) return toOwnRepo(api, origin, upstream, files, progress);
+        return toFork(api, origin, upstream, files, progress);
+      });
+    result.me = me;
+  } catch (e) {
+    vscode.window.showErrorMessage(t("Could not put the skill on GitHub: {0}", e.message || String(e)));
+    return;
+  }
+  out.appendLine(`🐙 https://github.com/${result.full}/tree/${result.branch}`);
+  // it lives on GitHub now: the browser's copy goes, with its open editors
+  const mine = vscode.window.tabGroups.all.flatMap((g) => g.tabs)
+    .filter((tab) => tab.input?.uri?.scheme === SCHEME && tab.input.uri.path.startsWith(from.path + "/"));
+  await vscode.window.tabGroups.close(mine).then(undefined, () => {});
+  await setOrigin(context, from, null);
+  await setBrowserRoot(context, null);
+  await vscode.workspace.fs.delete(from, { recursive: true, useTrash: false }).then(undefined, () => {});
+  const url = `https://vscode.dev/github/${result.full}${result.isDefault ? "" : `/tree/${result.branch}`}`;
+  if (result.moved) vscode.window.showWarningMessage(t("{0} had changed since you opened the skill, so your changes are on a branch of their own: {1}.", result.full, result.branch));
+  if (result.fork) {
+    const yes = t("Suggest them");
+    const pick = await vscode.window.showInformationMessage(
+      t("Your copy is a fork of {0}: it remembers where it came from. Suggest your changes to {1}? They decide whether to take them.", result.upstream, result.owner),
+      yes, t("Not now"));
+    if (pick === yes) await suggest(api, result.upstream, `${result.me}:${result.branch}`, result.base, result.owner);
+  }
+  const open = t("Open it from GitHub");
+  vscode.window.showInformationMessage(
+    t("{0} is on GitHub now: {1}. The copy in this browser is removed – open it from GitHub to go on.", name, result.full), open)
+    .then((x) => x && vscode.env.openExternal(vscode.Uri.parse(url)));
+}
+
+/** A pull request: the user's changes, suggested to the original's owner. */
+async function suggest(api, upstream, head, base, owner) {
+  const sentence = await vscode.window.showInputBox({
+    title: t("Suggest them"), prompt: t("What did you change? One sentence for {0}", owner), ignoreFocusOut: true,
+    validateInput: (v) => v.trim().length >= 3 ? null : t("What did you change? One sentence for {0}", owner),
+  });
+  if (!sentence) return;
+  try {
+    const pr = await api("POST", `/repos/${upstream}/pulls`, {
+      title: sentence.trim(), head, base, maintainer_can_modify: true,
+      body: `${sentence.trim()}\n\nMade with Emkay Code – https://dev.emkay.ai/code`,
+    });
+    const open = t("Open it");
+    vscode.window.showInformationMessage(t("Your suggestion is sent to {0}: pull request #{1}.", owner, pr.number), open)
+      .then((x) => x && vscode.env.openExternal(vscode.Uri.parse(pr.html_url)));
+  } catch (e) {
+    if (e.status === 422 && /no commits/i.test(e.message)) vscode.window.showInformationMessage(t("There is nothing to suggest yet – the skill is the same as the original."));
+    else vscode.window.showErrorMessage(t("Could not send the suggestion: {0}", e.message || String(e)));
+  }
+}
+
+/** The branch a vscode.dev/github workspace is on, if its address says so. */
+function branchOf(root) {
+  const extra = root.authority.split("+")[1];
+  if (!extra) return "";
+  for (const decode of [(s) => decodeURIComponent(s.replace(/[0-9a-f]{2}/gi, "%$&")), (s) => atob(s)]) {
+    try { const j = JSON.parse(decode(extra)); if (j?.ref?.id) return j.ref.id; } catch {}
+  }
+  return "";
+}
+
+/** Emkay: Suggest my changes to the original… – from a fork open from GitHub. */
+async function suggestChanges() {
+  const ws = vscode.workspace.workspaceFolders?.[0];
+  const gh = ws && await githubOf(ws.uri);
+  if (!gh) { vscode.window.showInformationMessage(t("Open a skill from GitHub first – the fork you put there.")); return; }
+  let session;
+  try { session = await vscode.authentication.getSession("github", ["public_repo"], { createIfNone: true }); } catch { return; }
+  const api = githubApi(session);
+  try {
+    const repo = await api("GET", `/repos/${gh.owner}/${gh.repo}`);
+    if (!repo.fork || !repo.parent) { vscode.window.showInformationMessage(t("This is not a fork of someone else's skill – there is nothing to suggest to.")); return; }
+    const waiting = await unpushed(ws.uri);
+    if (waiting) {
+      vscode.window.showWarningMessage(t("Your skill is on GitHub. Your changes get there when you commit them: Source Control (Ctrl+Shift+G) → ✓ Commit."));
+      return;
+    }
+    const branch = gh.ref || branchOf(ws.uri) || repo.default_branch;
+    await suggest(api, repo.parent.full_name, `${repo.owner.login}:${branch}`, repo.parent.default_branch, repo.parent.owner.login);
+  } catch (e) {
+    vscode.window.showErrorMessage(t("Could not send the suggestion: {0}", e.message || String(e)));
+  }
+}
+
+/** The status bar's "Only in this browser": save it on the computer, or put it on GitHub. */
+async function keepSkill() {
+  const save = t("Save on my computer"), gh = t("Put it on GitHub");
+  const pick = await vscode.window.showInformationMessage(t("Keep your skill safe:"), save, gh);
+  if (pick === save) await vscode.commands.executeCommand("emkay.saveToComputer");
+  else if (pick === gh) await vscode.commands.executeCommand("emkay.putOnGitHub");
 }
 
 // ----------------------------------------------------------- status, setup
@@ -1734,6 +2011,9 @@ function activate(context) {
   reg("emkay.openBrowserSkill", () => openBrowserSkill(context));
   reg("emkay.browserNewFile", (dir) => newBrowserFile(dir));
   reg("emkay.browserDelete", (uri) => deleteBrowserFile(uri));
+  reg("emkay.putOnGitHub", () => putOnGitHub(context));
+  reg("emkay.suggestChanges", () => suggestChanges());
+  reg("emkay.keepSkill", () => keepSkill());
   // Help (emkay-voice/dev#3): dev.emkay.ai's help, in VS Code's language
   reg("emkay.help", () => vscode.env.openExternal(vscode.Uri.parse(
     `https://dev.emkay.ai/?lang=${encodeURIComponent(vscode.env.language)}#help`)));
@@ -1772,6 +2052,11 @@ function activate(context) {
     setStatus();
     if (skill) refreshTests();
   });
+  const ws0 = vscode.workspace.workspaceFolders?.[0];
+  if (isWeb() && ws0?.uri.scheme === "vscode-vfs" && !context.globalState.get(TOLD_COMMIT)) {
+    context.globalState.update(TOLD_COMMIT, true);
+    vscode.window.showInformationMessage(t("Your skill is on GitHub. Your changes get there when you commit them: Source Control (Ctrl+Shift+G) → ✓ Commit."));
+  }
   vscode.workspace.fs.createDirectory(store).then(undefined, () => {})
     .then(() => startInBrowser(context))
     .then((handled) => handled || offerBlocks(context))

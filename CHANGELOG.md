@@ -1,7 +1,11 @@
 # Changelog
 
-## Next
+## 0.5.0
 
+- **Emkay: Put the skill on GitHub…** (#6). A skill kept in the browser goes on GitHub with your own sign-in – no account yet, and it shows you where to make one (free). Your own skill becomes a new public repository of yours, with the topics `openvoiceos` and `ovos-skill` (the Emkay gallery stays something you choose). Someone else's skill, opened from the store or See my skill, becomes your fork, with your changes on a branch of their own, made from exactly the version you started from – and Emkay Code offers to suggest them to the author as a pull request. A skill of your own from GitHub gets the changes on top. Afterwards it opens from GitHub, and the browser's copy is removed.
+- **Emkay: Suggest my changes to the author…** – a pull request from your fork's branch, with a sentence of your own.
+- *Only in this browser* in the status bar now asks how to keep the skill safe: on your computer or on GitHub. In VS Code on a PC, or with a folder open, *Put it on GitHub* is VS Code's own *Publish to GitHub*.
+- In vscode.dev, a skill opened from GitHub says once that saving there is a commit.
 - **Every block as a snippet** (emkay-voice/blocks#40). Type `emkay-` in a skill's Python: every block of Emkay Blocks is there, with the Python it writes. The functions it calls (`_show_text`, `_next_time` …) and its imports go in at the top of the file, where they aren't yet. Fetched from blocks.emkay.ai/snippets.json, which is made from the blocks themselves, and kept for when you're offline. The names and descriptions are in VS Code's language.
 
 ## 0.4.1

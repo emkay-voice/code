@@ -31,5 +31,8 @@
   "view.browserSkill": "Dein Skill (in diesem Browser)",
   "cmd.browserNewFile": "Neue Datei im Skill…",
   "cmd.browserDelete": "Aus dem Skill entfernen",
-  "cmd.openChosen": "Den mitgebrachten Skill öffnen (Store, Blocks)…"
+  "cmd.openChosen": "Den mitgebrachten Skill öffnen (Store, Blocks)…",
+  "cmd.putOnGitHub": "Den Skill auf GitHub legen…",
+  "cmd.suggestChanges": "Meine Änderungen dem Original vorschlagen…",
+  "cmd.keepSkill": "Den Skill sicher aufbewahren…"
 }

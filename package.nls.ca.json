@@ -31,5 +31,8 @@
   "view.browserSkill": "La teva skill (en aquest navegador)",
   "cmd.browserNewFile": "Fitxer nou a la skill…",
   "cmd.browserDelete": "Elimina de la skill",
-  "cmd.openChosen": "Obre la skill que portes (botiga, Blocks)…"
+  "cmd.openChosen": "Obre la skill que portes (botiga, Blocks)…",
+  "cmd.putOnGitHub": "Posa la skill a GitHub…",
+  "cmd.suggestChanges": "Proposa els meus canvis a l'original…",
+  "cmd.keepSkill": "Guarda la skill en un lloc segur…"
 }
