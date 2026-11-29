@@ -25,5 +25,7 @@
   "cmd.help": "Obter ajuda",
   "cmd.showInGallery": "Mostrar em “Veja minha skill” (dev.emkay.ai)",
   "cmd.fromBlocks": "Abrir uma skill do Emkay Blocks…",
-  "cmd.insertBlock": "Inserir um bloco…"
+  "cmd.insertBlock": "Inserir um bloco…",
+  "cmd.saveToComputer": "Salvar a skill no meu computador…",
+  "cmd.openBrowserSkill": "Abrir uma skill guardada neste navegador…"
 }

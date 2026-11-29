@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- **From a link to writing a skill, with no folder to pick** (#5). In vscode.dev with nothing open, Emkay Code opens its walkthrough and offers *New skill…* (or the skill from Emkay Blocks) – the skill is kept in the browser, in Emkay Code's own storage (`emkay:/`), its files open, and Emkay starts next to them. *Only in this browser* in the status bar says where it is; **Emkay: Save the skill on my computer…** copies it to a folder on your computer and goes on working there (the browser's copy is then removed). **Emkay: Open a skill kept in this browser…** lists them, with a button to remove one, and next time Emkay Code offers to continue with the last one. VS Code on a PC works as before. Pairs with <https://code.emkay.ai> – vscode.dev with an Emkay profile.
+
 ## 0.2.2
 
 - *New skill…* lists Emkay Blocks' examples – a counter, a dice, a quiz, bedtime stories, music, the house … – under their own heading, after the templates. Each comes from its own repository, which Blocks keeps in step, and has its `blocks.json`, so it opens as blocks again.

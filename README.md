@@ -6,10 +6,20 @@ web page – opens next to your code, runs your skill, and runs it again
 every time you save. Works in VS Code on your PC, in Codespaces, and in the
 browser: [vscode.dev](https://vscode.dev) and github.dev.
 
-**👉 Getting started, step by step: <https://dev.emkay.ai/code>**
+**👉 Getting started, step by step: <https://dev.emkay.ai/code>** – or
+just go to **<https://code.emkay.ai>**: vscode.dev with an Emkay profile
+(Emkay Code and a few calm settings), one click and you're writing a skill.
 
 ## What it does
 
+- **No folder needed in the browser** – in vscode.dev with nothing open,
+  Emkay Code opens its walkthrough, and *New skill…* (or a skill from
+  Blocks) is kept in the browser, in Emkay Code's own storage (`emkay:/`).
+  *Only in this browser* in the status bar says so: clearing the
+  browser's data removes it. **Emkay: Save the skill on my computer…**
+  copies it to a folder on your computer (Chrome and Edge) and goes on
+  there; **Emkay: Open a skill kept in this browser…** lists them. Next
+  time, Emkay Code offers to continue with the last one.
 - **Emkay: New skill…** – pick a template (a plain skill, a reading
   provider, …), name it, and get a working skill in the open folder. The
   templates come from [dev.emkay.ai](https://dev.emkay.ai), one repository

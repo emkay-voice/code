@@ -25,5 +25,7 @@
   "cmd.help": "Hulp krijgen",
   "cmd.showInGallery": "Tonen in Bekijk mijn skill (dev.emkay.ai)",
   "cmd.fromBlocks": "Een skill uit Emkay Blocks openen…",
-  "cmd.insertBlock": "Blok invoegen…"
+  "cmd.insertBlock": "Blok invoegen…",
+  "cmd.saveToComputer": "De skill op mijn computer opslaan…",
+  "cmd.openBrowserSkill": "Een skill uit deze browser openen…"
 }

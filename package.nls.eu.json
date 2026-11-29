@@ -25,5 +25,7 @@
   "cmd.help": "Lortu laguntza",
   "cmd.showInGallery": "Erakutsi «Ikusi nire skill-a» atalean (dev.emkay.ai)",
   "cmd.fromBlocks": "Ireki Emkay Blocks-eko skill bat…",
-  "cmd.insertBlock": "Txertatu bloke bat…"
+  "cmd.insertBlock": "Txertatu bloke bat…",
+  "cmd.saveToComputer": "Gorde skilla nire ordenagailuan…",
+  "cmd.openBrowserSkill": "Ireki nabigatzaile honetan gordetako skill bat…"
 }
