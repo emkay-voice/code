@@ -34,5 +34,7 @@
   "cmd.openChosen": "Apri la skill che hai portato (store, Blocks)…",
   "cmd.putOnGitHub": "Metti la skill su GitHub…",
   "cmd.suggestChanges": "Proponi le mie modifiche all'originale…",
-  "cmd.keepSkill": "Tieni al sicuro la skill…"
+  "cmd.keepSkill": "Tieni al sicuro la skill…",
+  "cmd.openInCodespaces": "Apri la skill in Codespaces",
+  "cmd.setupPython": "Configura Python per questa skill…"
 }

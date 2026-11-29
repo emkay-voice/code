@@ -190,5 +190,13 @@
   "Write the sentences people say in {0}, one per line. (a|b) means a or b.": "Schreib die Sätze, die man sagt, in {0}, einen pro Zeile. (a|b) heißt a oder b.",
   "Write what the skill says in {0}, one line each – Emkay picks one at random.": "Schreib, was der Skill sagt, in {0}, eine Zeile pro Antwort – Emkay wählt eine zufällig.",
   "a new intent": "ein neuer Intent",
-  "A new intent: what people say goes in name.intent, the answer in name.dialog – the quick fix makes both.": "Ein neuer Intent: was man sagt, kommt in name.intent, die Antwort in name.dialog – die Schnellkorrektur legt beide an."
+  "A new intent: what people say goes in name.intent, the answer in name.dialog – the quick fix makes both.": "Ein neuer Intent: was man sagt, kommt in name.intent, die Antwort in name.dialog – die Schnellkorrektur legt beide an.",
+  "Start Emkay to see this file.": "Starte Emkay, um diese Datei zu sehen.",
+  "Open in Codespaces": "In Codespaces öffnen",
+  "A codespace is made from a repository on GitHub – put the skill there first.": "Ein Codespace entsteht aus einem Repository auf GitHub – leg den Skill zuerst dort ab.",
+  "Here Python is set up already, or can't be: this is for a skill in a folder on your PC.": "Hier ist Python schon eingerichtet oder geht nicht: das ist für einen Skill in einem Ordner auf deinem PC.",
+  "Make a .venv": ".venv anlegen",
+  "Reopen in Container": "Im Container erneut öffnen",
+  "Go to definition, completion and the tests need Python with the skill's packages (ovos-workshop …). Make a .venv in the skill's folder?": "Zur Definition, Vervollständigung und die Tests brauchen Python mit den Paketen des Skills (ovos-workshop …). Eine .venv im Ordner des Skills anlegen?",
+  "The .venv is being made in the terminal (a minute or two). VS Code uses it for this skill from now on.": "Die .venv wird im Terminal angelegt (ein, zwei Minuten). VS Code nutzt sie ab jetzt für diesen Skill."
 }

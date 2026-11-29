@@ -48,6 +48,13 @@ clicks that install Emkay Code in vscode.dev, then you're writing a skill.
   missing in one of the skill's languages gets a squiggle and a quick fix
   that makes it; *emkay-intent* writes a new intent handler. Hovering on
   `speak_dialog`, `intent_handler` and friends says what they do.
+- **Go to definition and completion in the browser** – with Emkay running,
+  F12, hover, completion and parameter hints ask Emkay, whose Python has
+  the skill's packages (ovos-workshop …) in the versions it runs with.
+- **The full setup when you want it** – **Emkay: Open the skill in
+  Codespaces** (Pylance, tests and debugging in the template's dev
+  container), or on a PC **Emkay: Set up Python for this skill…** (a
+  `.venv` with the skill installed).
 - **Emkay: Insert a block from Emkay Blocks…** – Blocks' function blocks
   (from the web, days until, today's date, remember …) are small Python
   functions, like a block you make in Blocks. Pick one – search by what it

@@ -34,5 +34,7 @@
   "cmd.openChosen": "Ireki ekarri duzun skilla (denda, Blocks)…",
   "cmd.putOnGitHub": "Jarri skilla GitHub-en…",
   "cmd.suggestChanges": "Proposatu nire aldaketak jatorrizkoari…",
-  "cmd.keepSkill": "Gorde skilla seguru…"
+  "cmd.keepSkill": "Gorde skilla seguru…",
+  "cmd.openInCodespaces": "Ireki skilla Codespaces-en",
+  "cmd.setupPython": "Konfiguratu Python skill honetarako…"
 }

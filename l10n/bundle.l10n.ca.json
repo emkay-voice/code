@@ -190,5 +190,13 @@
   "Write the sentences people say in {0}, one per line. (a|b) means a or b.": "Escriu les frases que diu la gent a {0}, una per línia. (a|b) vol dir a o b.",
   "Write what the skill says in {0}, one line each – Emkay picks one at random.": "Escriu el que diu la skill a {0}, una línia per resposta – l'Emkay en tria una a l'atzar.",
   "a new intent": "un intent nou",
-  "A new intent: what people say goes in name.intent, the answer in name.dialog – the quick fix makes both.": "Un intent nou: el que diu la gent va a name.intent, la resposta a name.dialog – la correcció ràpida crea tots dos."
+  "A new intent: what people say goes in name.intent, the answer in name.dialog – the quick fix makes both.": "Un intent nou: el que diu la gent va a name.intent, la resposta a name.dialog – la correcció ràpida crea tots dos.",
+  "Start Emkay to see this file.": "Inicia l'Emkay per veure aquest fitxer.",
+  "Open in Codespaces": "Obre a Codespaces",
+  "A codespace is made from a repository on GitHub – put the skill there first.": "Un codespace es crea a partir d'un repositori a GitHub: posa-hi la skill primer.",
+  "Here Python is set up already, or can't be: this is for a skill in a folder on your PC.": "Aquí Python ja està configurat, o no es pot: això és per a una skill en una carpeta del teu PC.",
+  "Make a .venv": "Crea un .venv",
+  "Reopen in Container": "Torna a obrir al contenidor",
+  "Go to definition, completion and the tests need Python with the skill's packages (ovos-workshop …). Make a .venv in the skill's folder?": "Anar a la definició, l'autocompleció i les proves necessiten Python amb els paquets de la skill (ovos-workshop …). Vols crear un .venv a la carpeta de la skill?",
+  "The .venv is being made in the terminal (a minute or two). VS Code uses it for this skill from now on.": "El .venv s'està creant al terminal (un minut o dos). D'ara endavant el VS Code el fa servir per a aquesta skill."
 }

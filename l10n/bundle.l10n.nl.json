@@ -190,5 +190,13 @@
   "Write the sentences people say in {0}, one per line. (a|b) means a or b.": "Schrijf de zinnen die mensen zeggen in {0}, één per regel. (a|b) betekent a of b.",
   "Write what the skill says in {0}, one line each – Emkay picks one at random.": "Schrijf wat de skill zegt in {0}, één regel per antwoord – Emkay kiest er willekeurig een.",
   "a new intent": "een nieuwe intent",
-  "A new intent: what people say goes in name.intent, the answer in name.dialog – the quick fix makes both.": "Een nieuwe intent: wat mensen zeggen gaat in name.intent, het antwoord in name.dialog – de snelle oplossing maakt ze allebei."
+  "A new intent: what people say goes in name.intent, the answer in name.dialog – the quick fix makes both.": "Een nieuwe intent: wat mensen zeggen gaat in name.intent, het antwoord in name.dialog – de snelle oplossing maakt ze allebei.",
+  "Start Emkay to see this file.": "Start Emkay om dit bestand te zien.",
+  "Open in Codespaces": "Openen in Codespaces",
+  "A codespace is made from a repository on GitHub – put the skill there first.": "Een codespace wordt gemaakt van een repository op GitHub – zet de skill daar eerst.",
+  "Here Python is set up already, or can't be: this is for a skill in a folder on your PC.": "Hier is Python al ingesteld, of kan het niet: dit is voor een skill in een map op je pc.",
+  "Make a .venv": "Een .venv maken",
+  "Reopen in Container": "Opnieuw openen in container",
+  "Go to definition, completion and the tests need Python with the skill's packages (ovos-workshop …). Make a .venv in the skill's folder?": "Naar definitie, aanvullen en de tests hebben Python nodig met de pakketten van de skill (ovos-workshop …). Een .venv maken in de map van de skill?",
+  "The .venv is being made in the terminal (a minute or two). VS Code uses it for this skill from now on.": "De .venv wordt gemaakt in de terminal (een minuut of twee). VS Code gebruikt hem vanaf nu voor deze skill."
 }

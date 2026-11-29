@@ -34,5 +34,7 @@
   "cmd.openChosen": "Ouvrir la skill que vous apportez (boutique, Blocks)…",
   "cmd.putOnGitHub": "Mettre la skill sur GitHub…",
   "cmd.suggestChanges": "Proposer mes modifications à l'original…",
-  "cmd.keepSkill": "Mettre la skill à l'abri…"
+  "cmd.keepSkill": "Mettre la skill à l'abri…",
+  "cmd.openInCodespaces": "Ouvrir la skill dans Codespaces",
+  "cmd.setupPython": "Configurer Python pour cette skill…"
 }

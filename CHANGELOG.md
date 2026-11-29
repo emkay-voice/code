@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0
+
+- **Go to definition, hover, completion and parameter hints in the browser** (#10). vscode.dev has no Python environment, but the Emkay panel next to the code has one – ovos-workshop and the rest, in exactly the versions the skill runs with. So with Emkay running, Emkay Code asks it, and Jedi answers there: F12 on `OVOSSkill` opens ovos-workshop's own source (read-only), `self.` lists what a skill has, and `speak_dialog(` shows its parameters. Jedi is only fetched the first time, and only in Emkay's dev mode. In VS Code on a PC with Pylance, Pylance does this as before.
+- **The way to the full setup** (#11). **Emkay: Open the skill in Codespaces** makes a codespace from the skill on GitHub (the template's dev container: Python, ovos-workshop, Pylance, the tests), and *Put it on GitHub* offers it at the end. On a PC, Emkay Code offers once to make a `.venv` with the skill installed (or to reopen in the template's dev container) – also as **Emkay: Set up Python for this skill…**.
+- *New skill…*'s built-in template can be debugged (#12): in Codespaces or the dev container, F5 → **Debug the skill in OpenVoiceOS** runs OpenVoiceOS' skills service under the debugger, so a breakpoint in the skill stops when you say its sentence in `ovos-tui`; **Debug the tests** does the same for pytest. The templates on dev.emkay.ai have it too.
+
 ## 0.6.0
 
 - **Help with the skill's own files** (#9), in vscode.dev as on a PC. In the skill's Python, Ctrl+click on `"hello.intent"` or `speak_dialog("hello")` opens the file under `locale/` (in your language first); hovering shows its lines and which languages have it. A squiggle when a `.intent`, `.dialog` or `.voc` the code names is missing in one of the skill's languages – the quick fix makes it (copied from a language that has it, to put in that language's words) and opens it – and a faint hint on a file in `locale/` that nothing uses. Hovering on `intent_handler`, `speak_dialog`, `get_response`, `ask_yesno`, `voc_match`, `settings`, `schedule_event` and `IntentBuilder` says what they do, in VS Code's language.

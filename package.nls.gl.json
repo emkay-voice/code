@@ -34,5 +34,7 @@
   "cmd.openChosen": "Abrir a skill que traes (tenda, Blocks)…",
   "cmd.putOnGitHub": "Poñer a skill en GitHub…",
   "cmd.suggestChanges": "Propoñer os meus cambios ao orixinal…",
-  "cmd.keepSkill": "Gardar a skill en lugar seguro…"
+  "cmd.keepSkill": "Gardar a skill en lugar seguro…",
+  "cmd.openInCodespaces": "Abrir a skill en Codespaces",
+  "cmd.setupPython": "Configurar Python para esta skill…"
 }

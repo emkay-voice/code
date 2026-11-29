@@ -15,7 +15,9 @@ const vscode = require("vscode");
 const template = require("./template.js");
 const qrcode = require("./vendor/qrcode.js");   // qrcode-generator 1.4.4 (MIT, Kazuhiko Arase)
 const skillFiles = require("./skillfiles.js");   // links, checks and hovers for the skill's own files (#9)
+const codeHelp = require("./codehelp.js");   // go to definition, hover, completion – asked of Emkay (#10)
 let refreshSkillFiles = () => {};
+let warmCodeHelp = () => {};
 
 const t = (msg, ...args) => vscode.l10n.t(msg, ...args);
 
@@ -312,6 +314,7 @@ class Panel {
             (this.lang ? " " + t("It speaks {0}.", this.lang) : ""));
           for (const r of this.readyWaiters.splice(0)) r();
           setStatus();
+          warmCodeHelp();
         }
         break;
       case "result": {
@@ -1746,10 +1749,10 @@ async function putOnGitHub(context) {
       yes, t("Not now"));
     if (pick === yes) await suggest(api, result.upstream, `${result.me}:${result.branch}`, result.base, result.owner);
   }
-  const open = t("Open it from GitHub");
+  const open = t("Open it from GitHub"), cs = t("Open in Codespaces");
   vscode.window.showInformationMessage(
-    t("{0} is on GitHub now: {1}. The copy in this browser is removed – open it from GitHub to go on.", name, result.full), open)
-    .then((x) => x && vscode.env.openExternal(vscode.Uri.parse(url)));
+    t("{0} is on GitHub now: {1}. The copy in this browser is removed – open it from GitHub to go on.", name, result.full), open, cs)
+    .then((x) => x && vscode.env.openExternal(vscode.Uri.parse(x === cs ? codespacesUrl(result.full, result.isDefault ? "" : result.branch) : url)));
 }
 
 /** A pull request: the user's changes, suggested to the original's owner. */
@@ -1812,6 +1815,72 @@ async function keepSkill() {
   const pick = await vscode.window.showInformationMessage(t("Keep your skill safe:"), save, gh);
   if (pick === save) await vscode.commands.executeCommand("emkay.saveToComputer");
   else if (pick === gh) await vscode.commands.executeCommand("emkay.putOnGitHub");
+}
+
+// ------------------------------------------- the full setup (#11)
+//
+// The browser is the easy way in; Pylance, the tests and debugging need
+// Python with the skill's packages: a codespace (the template's
+// .devcontainer), the same container on a PC, or a .venv on a PC.
+
+/** A new codespace for a repository (and branch), with its .devcontainer. */
+function codespacesUrl(full, branch) {
+  return `https://codespaces.new/${full}${branch ? `?ref=${encodeURIComponent(branch)}` : ""}`;
+}
+
+/** Emkay: Open the skill in Codespaces */
+async function openInCodespaces(context) {
+  const ws = vscode.workspace.workspaceFolders?.[0];
+  const gh = ws && await githubOf(ws.uri);
+  if (!gh) {
+    const put = t("Put it on GitHub");
+    if (await vscode.window.showInformationMessage(t("A codespace is made from a repository on GitHub – put the skill there first."), put) === put) {
+      await vscode.commands.executeCommand("emkay.putOnGitHub");
+    }
+    return;
+  }
+  await vscode.env.openExternal(vscode.Uri.parse(codespacesUrl(`${gh.owner}/${gh.repo}`, gh.ref)));
+}
+
+const ASKED_PYTHON = "emkay.askedPython";
+
+/** On a PC without Python for the skill: offer a .venv, or the template's dev container. */
+async function offerPython(context, skill, { asked = false } = {}) {
+  if (isWeb() || vscode.env.remoteName || !skill || skill.root.scheme !== "file") {
+    if (asked) vscode.window.showInformationMessage(t("Here Python is set up already, or can't be: this is for a skill in a folder on your PC."));
+    return;
+  }
+  // without the Python extension, a .venv helps nothing in the editor
+  if (!asked && (context.workspaceState.get(ASKED_PYTHON) || !vscode.extensions.getExtension("ms-python.python"))) return;
+  for (const name of [".venv", "venv"]) if (await exists(vscode.Uri.joinPath(skill.root, name))) { if (asked) await useVenv(skill.root, name); return; }
+  await context.workspaceState.update(ASKED_PYTHON, true);
+  const venv = t("Make a .venv"), container = t("Reopen in Container");
+  const canContainer = vscode.extensions.getExtension("ms-vscode-remote.remote-containers")
+    && await exists(vscode.Uri.joinPath(skill.root, ".devcontainer", "devcontainer.json"));
+  const pick = await vscode.window.showInformationMessage(
+    t("Go to definition, completion and the tests need Python with the skill's packages (ovos-workshop …). Make a .venv in the skill's folder?"),
+    ...(canContainer ? [venv, container] : [venv]));
+  if (pick === container) await vscode.commands.executeCommand("remote-containers.reopenInContainer");
+  else if (pick === venv) await makeVenv(skill.root);
+}
+
+/** python -m venv .venv, the skill installed in it (editable, with its tests' packages), and chosen as the interpreter. */
+async function makeVenv(root) {
+  const win = process.platform === "win32";
+  const python = win ? "py -3" : "python3";
+  const pip = win ? ".venv\\Scripts\\python -m pip" : ".venv/bin/python -m pip";
+  const hasTest = /\[project\.optional-dependencies\][\s\S]*?^test\s*=/m.test((await readText(vscode.Uri.joinPath(root, "pyproject.toml"))) || "");
+  const term = vscode.window.createTerminal({ name: "Emkay: Python", cwd: root });
+  term.show();
+  term.sendText(`${python} -m venv .venv && ${pip} install --upgrade pip && ${pip} install -e "${hasTest ? ".[test]" : "."}"`);
+  await useVenv(root, ".venv");
+  vscode.window.showInformationMessage(t("The .venv is being made in the terminal (a minute or two). VS Code uses it for this skill from now on."));
+}
+
+async function useVenv(root, name) {
+  const win = process.platform === "win32";
+  const path = win ? `\${workspaceFolder}\\${name}\\Scripts\\python.exe` : `\${workspaceFolder}/${name}/bin/python`;
+  await vscode.workspace.getConfiguration("python", root).update("defaultInterpreterPath", path, vscode.ConfigurationTarget.Workspace);
 }
 
 // ----------------------------------------------------------- status, setup
@@ -1988,6 +2057,10 @@ function activate(context) {
   browserTree = new BrowserTree();
   browserView = vscode.window.createTreeView("emkay.browserSkill", { treeDataProvider: browserTree, showCollapseAll: true });
   refreshSkillFiles = skillFiles.register(context, findSkill);
+  // on a PC with Pylance, Pylance knows the packages already
+  if (isWeb() || !vscode.extensions.getExtension("ms-python.vscode-pylance")) {
+    warmCodeHelp = codeHelp.register(context, { findSkill, ask: (op, args) => (panel && panel.ready ? panel.op(op, args) : null) });
+  }
   context.subscriptions.push(browserStatus, browserView, browserFS.onDidChangeFile(() => { browserTree.refresh(); refreshSkillFiles(); }));
   out = vscode.window.createOutputChannel("Emkay");
   busOut = vscode.window.createOutputChannel("Emkay bus");
@@ -2018,6 +2091,8 @@ function activate(context) {
   reg("emkay.putOnGitHub", () => putOnGitHub(context));
   reg("emkay.suggestChanges", () => suggestChanges());
   reg("emkay.keepSkill", () => keepSkill());
+  reg("emkay.openInCodespaces", () => openInCodespaces(context));
+  reg("emkay.setupPython", async () => offerPython(context, await findSkill(), { asked: true }));
   // Help (emkay-voice/dev#3): dev.emkay.ai's help, in VS Code's language
   reg("emkay.help", () => vscode.env.openExternal(vscode.Uri.parse(
     `https://dev.emkay.ai/?lang=${encodeURIComponent(vscode.env.language)}#help`)));
@@ -2055,6 +2130,7 @@ function activate(context) {
   updateContext().then((skill) => {
     setStatus();
     if (skill) refreshTests();
+    offerPython(context, skill).catch(() => {});
   });
   const ws0 = vscode.workspace.workspaceFolders?.[0];
   if (isWeb() && ws0?.uri.scheme === "vscode-vfs" && !context.globalState.get(TOLD_COMMIT)) {
