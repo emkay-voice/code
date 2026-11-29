@@ -42,6 +42,13 @@ clicks that install Emkay Code in vscode.dev, then you're writing a skill.
   functions, like a block you make in Blocks. Pick one – search by what it
   does, in your language – and it goes into the skill's `my_blocks.py`,
   its packages into `pyproject.toml`. Call it as `my_blocks.<name>(self, …)`.
+- **Every block as a snippet** – type `emkay-` in a skill's Python and pick
+  a block: when Emkay starts, every day at, when Emkay hears the wake word,
+  when a setting is changed, write in the log, show, play … You get the
+  Python the block writes in Emkay Blocks. The functions it calls and what it
+  needs imported go in at the top of the file, where they aren't yet. The
+  snippets are made from the blocks themselves (blocks.emkay.ai/snippets.json),
+  with their names and descriptions in VS Code's language.
 - **Emkay: Run the skill in Emkay** (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd>,
   or ▷ in the editor title) – Emkay opens in a panel next to the code and
   loads the skill from its files, the way ovos-core loads a skill from a

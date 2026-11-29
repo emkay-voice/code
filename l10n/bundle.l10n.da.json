@@ -138,5 +138,6 @@
   "{0} is too big to open here (over 20 MB).": "{0} er for stor til at åbne her (over 20 MB).",
   "Fetching {0} from GitHub…": "Henter {0} fra GitHub…",
   "Could not fetch {0}: {1}": "Kunne ikke hente {0}: {1}",
-  "{0} is here – your own copy, kept in this browser. Emkay starts next to it now: try it, change it, make it yours.": "{0} er her – din egen kopi, gemt i denne browser. Emkay starter ved siden af nu: prøv den, ret den, gør den til din egen."
+  "{0} is here – your own copy, kept in this browser. Emkay starts next to it now: try it, change it, make it yours.": "{0} er her – din egen kopi, gemt i denne browser. Emkay starter ved siden af nu: prøv den, ret den, gør den til din egen.",
+  "and at the top of the file:": "og øverst i filen:"
 }

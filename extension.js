@@ -1626,6 +1626,79 @@ async function insertBlock() {
   if (answer === copy) await vscode.env.clipboard.writeText(call);
 }
 
+// Every block as a snippet (emkay-voice/blocks#40): blocks.emkay.ai/snippets.json is
+// each block as the Python it writes, made from the blocks themselves. Type
+// "emkay-" in a skill's Python and pick one; the functions it calls and what it
+// needs imported come along at the top of the file, where they aren't yet.
+const BLOCKS_SNIPPETS = "https://blocks.emkay.ai/snippets.json";
+let blockSnippets = null;   // the last snippets.json, or a promise of it
+
+function loadBlockSnippets(context) {
+  if (!blockSnippets) {
+    blockSnippets = fetch(BLOCKS_SNIPPETS, { cache: "no-cache" })
+      .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+      .then((d) => { context.globalState.update("emkay.blockSnippets", d); return d; })
+      .catch((e) => {
+        out?.appendLine(`Emkay Blocks' snippets: ${e.message || e}`);
+        blockSnippets = null;   // try again next time
+        return context.globalState.get("emkay.blockSnippets") || { snippets: [] };
+      });
+  }
+  return blockSnippets;
+}
+
+/** Lines to put in at the top of `doc` for a snippet: its imports and functions that aren't there yet. */
+function snippetEdits(doc, s) {
+  const text = doc.getText();
+  const lines = text.split("\n");
+  const edits = [];
+  const imports = (s.imports || []).filter((l) => !lines.some((x) => x.trim() === l.trim()));
+  if (imports.length) {
+    let at = 0;
+    for (let i = 0; i < lines.length; i++) if (/^(from|import) /.test(lines[i])) at = i + 1;
+    edits.push(vscode.TextEdit.insert(new vscode.Position(at, 0), imports.join("\n") + "\n"));
+  }
+  const helper = s.helper || [];
+  const fns = [];
+  let cur = null;
+  for (const l of helper) {
+    const m = l.match(/^def (\w+)\(/);
+    if (m) { cur = { name: m[1], lines: [] }; fns.push(cur); }
+    if (cur) cur.lines.push(l);
+  }
+  const missing = fns.filter((f) => !new RegExp(`^def ${f.name}\\s*\\(`, "m").test(text));
+  if (missing.length) {
+    const cls = lines.findIndex((l) => /^class \w+/.test(l));
+    const at = cls >= 0 ? cls : lines.length;
+    const block = missing.map((f) => f.lines.join("\n").replace(/\s+$/, "")).join("\n\n\n");
+    edits.push(vscode.TextEdit.insert(new vscode.Position(at, 0), `${block}\n\n\n`));
+  }
+  return edits;
+}
+
+class BlockSnippets {
+  constructor(context) { this.context = context; }
+  async provideCompletionItems(doc, pos) {
+    const word = doc.getText(doc.getWordRangeAtPosition(pos, /[\w-]+/) || new vscode.Range(pos, pos));
+    if (!/^e(m(k(a(y(-[\w-]*)?)?)?)?)?$/.test(word)) return [];
+    const range = doc.getWordRangeAtPosition(pos, /[\w-]+/);
+    const lib = await loadBlockSnippets(this.context);
+    return (lib.snippets || []).map((s) => {
+      const name = inOurLanguage(s.name);
+      const item = new vscode.CompletionItem({ label: s.prefix, description: name }, vscode.CompletionItemKind.Snippet);
+      item.insertText = new vscode.SnippetString().appendText(s.body.join("\n")).appendTabstop(0);
+      item.filterText = s.prefix;
+      item.detail = `Emkay Blocks – ${name}`;
+      const extra = [...(s.imports || []), ...(s.helper || [])].join("\n");
+      item.documentation = new vscode.MarkdownString().appendText(inOurLanguage(s.description) || "")
+        .appendCodeblock(s.body.join("\n") + (extra ? `\n\n# ${t("and at the top of the file:")}\n${extra}` : ""), "python");
+      item.additionalTextEdits = snippetEdits(doc, s);
+      if (range) item.range = range;
+      return item;
+    });
+  }
+}
+
 function activate(context) {
   // first of all: emkay:/ must be there before VS Code opens a browser skill's files
   const store = vscode.Uri.joinPath(context.globalStorageUri, "skills");
@@ -1655,6 +1728,8 @@ function activate(context) {
   reg("emkay.showInGallery", () => showInGallery());
   reg("emkay.addLanguage", () => addLanguage(context));
   reg("emkay.insertBlock", () => insertBlock());
+  // every block as a snippet: "emkay-…" in a skill's Python (emkay-voice/blocks#40)
+  context.subscriptions.push(vscode.languages.registerCompletionItemProvider({ language: "python" }, new BlockSnippets(context), "-"));
   reg("emkay.saveToComputer", () => saveToComputer(context));
   reg("emkay.openBrowserSkill", () => openBrowserSkill(context));
   reg("emkay.browserNewFile", (dir) => newBrowserFile(dir));

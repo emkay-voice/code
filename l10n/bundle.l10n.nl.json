@@ -138,5 +138,6 @@
   "{0} is too big to open here (over 20 MB).": "{0} is te groot om hier te openen (meer dan 20 MB).",
   "Fetching {0} from GitHub…": "{0} ophalen van GitHub…",
   "Could not fetch {0}: {1}": "Kon {0} niet ophalen: {1}",
-  "{0} is here – your own copy, kept in this browser. Emkay starts next to it now: try it, change it, make it yours.": "{0} is er – je eigen kopie, bewaard in deze browser. Emkay start er nu naast: probeer hem, verander hem, maak hem van jou."
+  "{0} is here – your own copy, kept in this browser. Emkay starts next to it now: try it, change it, make it yours.": "{0} is er – je eigen kopie, bewaard in deze browser. Emkay start er nu naast: probeer hem, verander hem, maak hem van jou.",
+  "and at the top of the file:": "en bovenaan het bestand:"
 }
