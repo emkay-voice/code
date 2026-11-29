@@ -14,12 +14,13 @@ just go to **<https://code.emkay.ai>**: vscode.dev with an Emkay profile
 
 - **No folder needed in the browser** – in vscode.dev with nothing open,
   Emkay Code opens its walkthrough, and *New skill…* (or a skill from
-  Blocks) is kept in the browser, in Emkay Code's own storage (`emkay:/`).
+  Blocks) is kept in the browser, in Emkay Code's own storage (`emkay:/`),
+  its files in the Explorer's *Your skill (in this browser)* view.
   *Only in this browser* in the status bar says so: clearing the
   browser's data removes it. **Emkay: Save the skill on my computer…**
   copies it to a folder on your computer (Chrome and Edge) and goes on
   there; **Emkay: Open a skill kept in this browser…** lists them. Next
-  time, Emkay Code offers to continue with the last one.
+  time, the last one comes back by itself.
 - **Emkay: New skill…** – pick a template (a plain skill, a reading
   provider, …), name it, and get a working skill in the open folder. The
   templates come from [dev.emkay.ai](https://dev.emkay.ai), one repository

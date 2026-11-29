@@ -27,5 +27,8 @@
   "cmd.fromBlocks": "Åbn en skill fra Emkay Blocks…",
   "cmd.insertBlock": "Indsæt en blok…",
   "cmd.saveToComputer": "Gem skillen på min computer…",
-  "cmd.openBrowserSkill": "Åbn en skill i denne browser…"
+  "cmd.openBrowserSkill": "Åbn en skill i denne browser…",
+  "view.browserSkill": "Din skill (i denne browser)",
+  "cmd.browserNewFile": "Ny fil i skillen…",
+  "cmd.browserDelete": "Fjern fra skillen"
 }

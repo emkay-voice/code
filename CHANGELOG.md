@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1
+
+- vscode.dev can't open a folder of an extension's own file system as the window's folder, so a skill kept in the browser no longer tries to: the window stays without a folder, the skill's files are in the Explorer's new **Your skill (in this browser)** view (new file, remove, save on my computer), and Emkay Code works on that skill. Opening vscode.dev again brings the last one back by itself.
+- *New skill…*'s questions stay open when the walkthrough takes the focus.
+
 ## 0.3.0
 
 - **From a link to writing a skill, with no folder to pick** (#5). In vscode.dev with nothing open, Emkay Code opens its walkthrough and offers *New skill…* (or the skill from Emkay Blocks) – the skill is kept in the browser, in Emkay Code's own storage (`emkay:/`), its files open, and Emkay starts next to them. *Only in this browser* in the status bar says where it is; **Emkay: Save the skill on my computer…** copies it to a folder on your computer and goes on working there (the browser's copy is then removed). **Emkay: Open a skill kept in this browser…** lists them, with a button to remove one, and next time Emkay Code offers to continue with the last one. VS Code on a PC works as before. Pairs with <https://code.emkay.ai> – vscode.dev with an Emkay profile.

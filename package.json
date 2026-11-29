@@ -2,7 +2,7 @@
   "name": "emkay-code",
   "displayName": "Emkay Code",
   "description": "Write an OpenVoiceOS skill and talk to it at once: Emkay runs next to your code, in VS Code – also in the browser (vscode.dev, github.dev).",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "publisher": "emkay-voice",
   "license": "Apache-2.0",
   "icon": "media/icon.png",
@@ -122,13 +122,25 @@
         "command": "emkay.saveToComputer",
         "title": "%cmd.saveToComputer%",
         "category": "Emkay",
-        "icon": "$(save-as)"
+        "icon": "$(desktop-download)"
       },
       {
         "command": "emkay.openBrowserSkill",
         "title": "%cmd.openBrowserSkill%",
         "category": "Emkay",
         "icon": "$(browser)"
+      },
+      {
+        "command": "emkay.browserNewFile",
+        "title": "%cmd.browserNewFile%",
+        "category": "Emkay",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "emkay.browserDelete",
+        "title": "%cmd.browserDelete%",
+        "category": "Emkay",
+        "icon": "$(trash)"
       }
     ],
     "menus": {
@@ -142,11 +154,53 @@
       "commandPalette": [
         {
           "command": "emkay.saveToComputer",
-          "when": "emkay.inBrowser"
+          "when": "emkay.hasBrowserSkill"
         },
         {
           "command": "emkay.openBrowserSkill",
           "when": "isWeb"
+        },
+        {
+          "command": "emkay.browserNewFile",
+          "when": "emkay.hasBrowserSkill"
+        },
+        {
+          "command": "emkay.browserDelete",
+          "when": "false"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "emkay.browserNewFile",
+          "when": "view == emkay.browserSkill",
+          "group": "navigation@1"
+        },
+        {
+          "command": "emkay.saveToComputer",
+          "when": "view == emkay.browserSkill",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "emkay.browserNewFile",
+          "when": "view == emkay.browserSkill && viewItem == folder",
+          "group": "inline"
+        },
+        {
+          "command": "emkay.browserDelete",
+          "when": "view == emkay.browserSkill",
+          "group": "7_modification"
+        }
+      ]
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "emkay.browserSkill",
+          "name": "%view.browserSkill%",
+          "when": "emkay.hasBrowserSkill",
+          "icon": "media/icon.png"
         }
       ]
     },

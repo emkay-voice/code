@@ -27,5 +27,8 @@
   "cmd.fromBlocks": "Ouvrir une skill d'Emkay Blocks…",
   "cmd.insertBlock": "Insérer un bloc…",
   "cmd.saveToComputer": "Enregistrer la skill sur mon ordinateur…",
-  "cmd.openBrowserSkill": "Ouvrir une skill gardée dans ce navigateur…"
+  "cmd.openBrowserSkill": "Ouvrir une skill gardée dans ce navigateur…",
+  "view.browserSkill": "Votre skill (dans ce navigateur)",
+  "cmd.browserNewFile": "Nouveau fichier dans la skill…",
+  "cmd.browserDelete": "Supprimer de la skill"
 }

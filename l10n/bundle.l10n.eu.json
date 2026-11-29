@@ -109,9 +109,6 @@
   "{0} is in my_blocks.py. Call it as {1} – with “from . import my_blocks” at the top of __init__.py.": "{0} my_blocks.py-n dago. Deitu {1} gisa, __init__.py-ren goialdean «from . import my_blocks» jarrita.",
   "Examples made in Emkay Blocks": "Emkay Blocks-en egindako adibideak",
   "Yours": "Zureak",
-  "Another one…": "Beste bat…",
-  "Continue": "Jarraitu",
-  "Continue with {0}?": "Jarraitu {0}-rekin?",
   "Could not save the skill there: {0}": "Ezin izan da skilla hor gorde: {0}",
   "Only in this browser": "Nabigatzaile honetan bakarrik",
   "Open it there": "Ireki han",
@@ -130,5 +127,8 @@
   "Where on your computer should {0} go?": "Zure ordenagailuko zein tokitan jarri {0}?",
   "Your skill is kept in this browser for now – nothing to set up. To keep it safe, save it on your computer (or put it on GitHub).": "Oraingoz zure skilla nabigatzaile honetan gordetzen da – ezer konfiguratu gabe. Seguru izateko, gorde zure ordenagailuan (edo jarri GitHub-en).",
   "Your skill is kept in this browser only – clearing the browser's data removes it. Click to save it on your computer.": "Zure skilla nabigatzaile honetan bakarrik dago – nabigatzailearen datuak ezabatzen badituzu, desagertu egingo da. Egin klik zure ordenagailuan gordetzeko.",
-  "{0} is saved on your computer. Go on working on it there? Then the copy in the browser is removed.": "{0} zure ordenagailuan gorde da. Han lanean jarraitu? Orduan nabigatzaileko kopia kenduko da."
+  "{0} is saved on your computer. Go on working on it there? Then the copy in the browser is removed.": "{0} zure ordenagailuan gorde da. Han lanean jarraitu? Orduan nabigatzaileko kopia kenduko da.",
+  "New file": "Fitxategi berria",
+  "The file's name – a path makes folders too, e.g. locale/en-US/goodbye.dialog": "Fitxategiaren izena – bide batek karpetak ere sortzen ditu, adib. locale/eu-ES/agur.dialog",
+  "Letters, numbers, dots, dashes and /": "Hizkiak, zenbakiak, puntuak, marratxoak eta /"
 }

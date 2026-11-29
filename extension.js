@@ -66,8 +66,7 @@ async function exists(uri) {
  * @returns {Promise<Skill | null>}
  */
 async function findSkill() {
-  for (const ws of vscode.workspace.workspaceFolders || []) {
-    const root = ws.uri;
+  for (const root of skillRoots()) {
     let skillId = null, pkg = null, requirements = [], kind = "skill", entry = "";
     const pyproject = await readText(vscode.Uri.joinPath(root, "pyproject.toml"));
     if (pyproject) {
@@ -96,7 +95,7 @@ async function findSkill() {
       folder = (await exists(vscode.Uri.joinPath(root, "__init__.py"))) ? root : null;
     }
     if (!folder) {
-      const inits = await vscode.workspace.findFiles(new vscode.RelativePattern(ws, "**/__init__.py"), "**/{node_modules,.venv,venv,build,dist,tests,test}/**", 50);
+      const inits = await vscode.workspace.findFiles(new vscode.RelativePattern(root, "**/__init__.py"), "**/{node_modules,.venv,venv,build,dist,tests,test}/**", 50);
       for (const f of inits) {
         if (/OVOSSkill|MycroftSkill/.test((await readText(f)) || "")) { folder = vscode.Uri.joinPath(f, ".."); break; }
       }
@@ -944,12 +943,12 @@ async function newSkill(context) {
     ...(examples.length ? [{ label: t("Examples made in Emkay Blocks"), kind: vscode.QuickPickItemKind.Separator }, ...examples.map(item)] : []),
     { label: t("Yours"), kind: vscode.QuickPickItemKind.Separator },
     { label: `🧱 ${t("From Emkay Blocks")}`, detail: t("The skill you made with blocks on blocks.emkay.ai – the same skill, with all its code."), blocks: true },
-  ], { title: t("New skill"), placeHolder: t("What kind of skill?"), matchOnDetail: true });
+  ], { title: t("New skill"), placeHolder: t("What kind of skill?"), matchOnDetail: true, ignoreFocusOut: true });
   if (!picked) return;
   if (picked.blocks) return fromBlocks(context);
   const tpl = picked.tpl;
   const name = await vscode.window.showInputBox({
-    title: t("New skill"),
+    title: t("New skill"), ignoreFocusOut: true,
     prompt: tpl.kind === "plugin" ? t("What does your plugin do? A few words, e.g. \"quiet hours\"")
       : t("What is your skill about? A few words, e.g. \"coffee facts\""),
     value: tpl.id === "skill" || !tpl.id ? "hello" : tpl.id,
@@ -957,7 +956,7 @@ async function newSkill(context) {
   });
   if (!name) return;
   const author = await vscode.window.showInputBox({
-    title: t("New skill"),
+    title: t("New skill"), ignoreFocusOut: true,
     prompt: t("Your name or GitHub user name (it goes into the skill's id)"),
     value: "",
     validateInput: (v) => /^[A-Za-z0-9-]{1,39}$/.test(v.trim()) ? null : t("Letters, numbers and dashes"),
@@ -1131,13 +1130,26 @@ async function addLanguage(context) {
 // code.emkay.ai (#5): in vscode.dev nobody should have to pick a folder to
 // begin. A skill made with no folder open goes in emkay:/<skill>, a file
 // system of Emkay Code's own, kept in VS Code's storage for the extension
-// (in the browser: its IndexedDB; on a PC: a folder). Save on my computer
-// copies it to a real folder when you want to keep it.
+// (in the browser: its IndexedDB). vscode.dev can't open a folder of an
+// extension's own file system as the window's folder, so the window stays
+// without one: the skill's files are shown in the Explorer's "Your skill"
+// view, and Emkay Code works on that skill. Save on my computer copies it to
+// a real folder when you want to keep it.
 const SCHEME = "emkay";
-const AFTER_OPEN = "emkay.afterOpen";   // what to do once the window has opened the new folder
-const MOVED = "emkay.moved";            // a browser skill copied to a real folder, to remove when that opens
 const LAST = "emkay.lastBrowserSkill";
 const TOLD_BROWSER = "emkay.toldBrowser";
+
+/** @type {vscode.Uri | null} the browser skill being worked on, when no folder is open */
+let browserRoot = null;
+/** @type {vscode.StatusBarItem} */ let browserStatus;
+/** @type {BrowserTree} */ let browserTree;
+/** @type {vscode.TreeView} */ let browserView;
+
+/** Where the skill is: the window's folders, else the browser skill being worked on. */
+function skillRoots() {
+  const folders = (vscode.workspace.workspaceFolders || []).map((ws) => ws.uri);
+  return folders.length ? folders : browserRoot ? [browserRoot] : [];
+}
 
 /** emkay:/<path> kept under the extension's global storage. */
 class BrowserFS {
@@ -1179,7 +1191,30 @@ class BrowserFS {
   }
 }
 
-const inBrowser = (uri) => uri?.scheme === SCHEME;
+/** The Explorer's "Your skill" view: the browser skill's files. */
+class BrowserTree {
+  constructor() {
+    this.emitter = new vscode.EventEmitter();
+    this.onDidChangeTreeData = this.emitter.event;
+  }
+  refresh() { this.emitter.fire(undefined); }
+  async getChildren(uri) {
+    const dir = uri || browserRoot;
+    if (!dir) return [];
+    let entries = [];
+    try { entries = await vscode.workspace.fs.readDirectory(dir); } catch { return []; }
+    const isDir = ([, ty]) => !!(ty & vscode.FileType.Directory);
+    entries.sort((a, b) => (isDir(b) - isDir(a)) || a[0].localeCompare(b[0]));
+    return entries.map(([name, ty]) => Object.assign(vscode.Uri.joinPath(dir, name), { isDir: !!(ty & vscode.FileType.Directory) }));
+  }
+  getTreeItem(uri) {
+    const item = new vscode.TreeItem(uri, uri.isDir ? vscode.TreeItemCollapsibleState.Collapsed : vscode.TreeItemCollapsibleState.None);
+    if (!uri.isDir) item.command = { command: "vscode.open", title: "", arguments: [uri] };
+    item.contextValue = uri.isDir ? "folder" : "file";
+    return item;
+  }
+}
+
 const isWeb = () => vscode.env.uiKind === vscode.UIKind.Web;
 
 /** The skills kept in the browser: their emkay:/ folders. */
@@ -1200,30 +1235,54 @@ async function freeBrowserFolder(name) {
   return vscode.Uri.from({ scheme: SCHEME, path: `/${n}` });
 }
 
-/**
- * Put files in a new browser folder and open it; the window starts again, and
- * finishBrowserOpen() carries on there (open the files, start Emkay).
- */
-async function openNewBrowserSkill(context, name, files, after) {
+/** Work on a browser skill (or none): the view, the status bar, Emkay Code's commands. */
+async function setBrowserRoot(context, uri) {
+  browserRoot = uri;
+  await context.globalState.update(LAST, uri ? uri.toString() : undefined);
+  await vscode.commands.executeCommand("setContext", "emkay.hasBrowserSkill", !!uri);
+  browserTree.refresh();
+  if (uri) {
+    browserView.description = uri.path.slice(1);
+    browserStatus.text = "$(warning) " + t("Only in this browser");
+    browserStatus.tooltip = t("Your skill is kept in this browser only – clearing the browser's data removes it. Click to save it on your computer.");
+    browserStatus.backgroundColor = new vscode.ThemeColor("statusBarItem.warningBackground");
+    browserStatus.command = "emkay.saveToComputer";
+    browserStatus.show();
+  } else {
+    browserStatus.hide();
+  }
+  const skill = await updateContext();
+  if (skill) await refreshTests();
+}
+
+/** Open a browser skill: its main files in the editor, the view revealed. */
+async function openBrowserFolder(context, uri, open = null) {
+  if (vscode.workspace.workspaceFolders?.length) {
+    // a window with a folder: an empty window takes the browser skill (it is remembered meanwhile)
+    await context.globalState.update(LAST, uri.toString());
+    await vscode.commands.executeCommand("workbench.action.closeFolder");
+    return;
+  }
+  await setBrowserRoot(context, uri);
+  if (open === null) {   // its __init__.py, unless told which files (or none)
+    const skill = await findSkill();
+    open = skill ? [vscode.Uri.joinPath(skill.folder, "__init__.py").path.slice(uri.path.length + 1)] : [];
+  }
+  for (const p of open) {
+    await vscode.window.showTextDocument(vscode.Uri.joinPath(uri, ...p.split("/")), { preview: false, viewColumn: vscode.ViewColumn.One })
+      .then(undefined, () => {});
+  }
+  vscode.commands.executeCommand("emkay.browserSkill.focus").then(undefined, () => {});
+}
+
+/** A new browser skill from files; its files open and Emkay starts next to them. */
+async function openNewBrowserSkill(context, name, files, { open = [], message } = {}) {
   const folder = await freeBrowserFolder(name);
   for (const [path, bytes] of Object.entries(files)) {
     await vscode.workspace.fs.writeFile(vscode.Uri.joinPath(folder, ...path.split("/")), bytes);
   }
-  await context.globalState.update(AFTER_OPEN, { folder: folder.toString(), at: Date.now(), ...after });
-  await vscode.commands.executeCommand("vscode.openFolder", folder);
-}
-
-/** After the window opened a new browser skill: its files, Emkay next to them, a word on keeping it. */
-async function finishBrowserOpen(context, ws) {
-  const after = context.globalState.get(AFTER_OPEN);
-  if (!after || after.folder !== ws.uri.toString() || Date.now() - after.at > 10 * 60 * 1000) return false;
-  await context.globalState.update(AFTER_OPEN, undefined);
-  for (const p of after.open || []) {
-    await vscode.window.showTextDocument(vscode.Uri.joinPath(ws.uri, ...p.split("/")), { preview: false, viewColumn: vscode.ViewColumn.One })
-      .then(undefined, () => {});
-  }
-  await updateContext();
-  if (after.message) vscode.window.showInformationMessage(after.message);
+  await openBrowserFolder(context, folder, open);
+  if (message) vscode.window.showInformationMessage(message);
   if (!context.globalState.get(TOLD_BROWSER)) {
     await context.globalState.update(TOLD_BROWSER, true);
     const save = t("Save on my computer");
@@ -1232,7 +1291,6 @@ async function finishBrowserOpen(context, ws) {
       .then((x) => x && vscode.commands.executeCommand("emkay.saveToComputer"));
   }
   await vscode.commands.executeCommand("emkay.run");
-  return true;
 }
 
 /** Copy a folder's files to another place, through any file system. */
@@ -1247,12 +1305,12 @@ async function copyTree(from, to) {
 
 /** Emkay: Save the skill on my computer… – from the browser to a real folder. */
 async function saveToComputer(context) {
-  const ws = vscode.workspace.workspaceFolders?.[0];
-  if (!ws || !inBrowser(ws.uri)) {
+  if (!browserRoot || vscode.workspace.workspaceFolders?.length) {
     vscode.window.showInformationMessage(t("This skill is in a folder of its own already – nothing to save."));
     return;
   }
-  const name = ws.uri.path.split("/").filter(Boolean).pop();
+  const from = browserRoot;
+  const name = from.path.split("/").filter(Boolean).pop();
   const picked = await vscode.window.showOpenDialog({
     canSelectFolders: true, canSelectFiles: false, canSelectMany: false,
     // a file: address makes vscode.dev use the browser's own folder picker
@@ -1271,7 +1329,7 @@ async function saveToComputer(context) {
   }
   try {
     await vscode.workspace.saveAll(false);
-    await copyTree(ws.uri, target);
+    await copyTree(from, target);
   } catch (e) {
     vscode.window.showErrorMessage(t("Could not save the skill there: {0}", e.message || String(e)));
     return;
@@ -1286,12 +1344,50 @@ async function saveToComputer(context) {
     vscode.window.showInformationMessage(t("Saved. The copy in the browser is kept as well – the one you work on is still the browser's."));
     return;
   }
-  await context.globalState.update(MOVED, { from: ws.uri.toString(), to: target.toString(), at: Date.now() });
-  await vscode.commands.executeCommand("vscode.openFolder", target);
+  // the copy on the computer is the one now: the browser's goes, with its open editors
+  const mine = vscode.window.tabGroups.all.flatMap((g) => g.tabs)
+    .filter((tab) => tab.input?.uri?.scheme === SCHEME && tab.input.uri.path.startsWith(from.path + "/"));
+  const opened = mine.map((tab) => tab.input.uri.path.slice(from.path.length + 1));
+  await vscode.tabGroups.close(mine).then(undefined, () => {});
+  await setBrowserRoot(context, null);
+  await vscode.workspace.fs.delete(from, { recursive: true, useTrash: false }).then(undefined, () => {});
+  await vscode.commands.executeCommand("vscode.openFolder", target, { forceReuseWindow: true });
+  // an empty window may take the folder without starting again: the same files open from there
+  if (vscode.workspace.workspaceFolders?.length) {
+    for (const p of opened) {
+      await vscode.window.showTextDocument(vscode.Uri.joinPath(target, ...p.split("/")), { preview: false }).then(undefined, () => {});
+    }
+    await updateContext();
+  }
+}
+
+/** Emkay: New file in the skill… – a file in the browser skill (or its folder). */
+async function newBrowserFile(dir) {
+  const base = dir && dir.isDir ? dir : browserRoot;
+  if (!base) return;
+  const rel = await vscode.window.showInputBox({
+    title: t("New file"), prompt: t("The file's name – a path makes folders too, e.g. locale/en-US/goodbye.dialog"),
+    validateInput: (v) => /^[^\\:*?"<>|]+$/.test(v.trim()) && !v.includes("..") ? null : t("Letters, numbers, dots, dashes and /"),
+  });
+  if (!rel) return;
+  const uri = vscode.Uri.joinPath(base, ...rel.trim().split("/").filter(Boolean));
+  if (!(await exists(uri))) await vscode.workspace.fs.writeFile(uri, new Uint8Array());
+  browserTree.refresh();
+  await vscode.window.showTextDocument(uri, { preview: false });
+}
+
+/** Delete a file or folder in the browser skill (the view's context menu). */
+async function deleteBrowserFile(uri) {
+  if (!uri || !browserRoot) return;
+  const yes = t("Remove");
+  const name = uri.path.slice(browserRoot.path.length + 1);
+  if (await vscode.window.showWarningMessage(t("Remove {0} from this browser? It can't be brought back.", name), { modal: true }, yes) !== yes) return;
+  await vscode.workspace.fs.delete(uri, { recursive: true, useTrash: false });
+  browserTree.refresh();
 }
 
 /** Emkay: Open a skill kept in this browser… – the list, with a button to remove one. */
-async function openBrowserSkill() {
+async function openBrowserSkill(context) {
   const skills = await browserSkills();
   if (!skills.length) {
     const make = t("New skill…");
@@ -1309,53 +1405,38 @@ async function openBrowserSkill() {
     const yes = t("Remove");
     if (await vscode.window.showWarningMessage(t("Remove {0} from this browser? It can't be brought back.", name), { modal: true }, yes) !== yes) return;
     await vscode.workspace.fs.delete(item.uri, { recursive: true, useTrash: false });
+    if (browserRoot?.toString() === item.uri.toString()) await setBrowserRoot(context, null);
     const left = await browserSkills();
     if (!left.length) qp.hide(); else fill(left);
   });
   qp.onDidAccept(() => {
     const item = qp.selectedItems[0];
     qp.hide();
-    if (item) vscode.commands.executeCommand("vscode.openFolder", item.uri);
+    if (item) openBrowserFolder(context, item.uri);
   });
   qp.onDidHide(() => qp.dispose());
   qp.show();
 }
 
 /**
- * When Emkay Code starts. In a real folder a browser skill just moved to: the
- * browser's copy goes. In a browser skill: remember it, show that it is kept
- * in the browser. In vscode.dev with nothing open: carry on with the last
- * skill, or the walkthrough and a new one – no folder to pick.
+ * When Emkay Code starts in vscode.dev with no folder open: carry on with the
+ * last browser skill, or the walkthrough and a new one – no folder to pick.
+ * @returns {Promise<boolean>} whether it took care of the start
  */
-async function startInBrowser(context, browserStatus) {
-  const ws = vscode.workspace.workspaceFolders?.[0];
-  const moved = context.globalState.get(MOVED);
-  if (moved && ws && moved.to === ws.uri.toString()) {
-    await context.globalState.update(MOVED, undefined);
-    await vscode.workspace.fs.delete(vscode.Uri.parse(moved.from), { recursive: true, useTrash: false }).then(undefined, () => {});
-    if (context.globalState.get(LAST) === moved.from) await context.globalState.update(LAST, undefined);
-  }
-  if (ws && inBrowser(ws.uri)) {
-    await context.globalState.update(LAST, ws.uri.toString());
-    browserStatus.text = "$(warning) " + t("Only in this browser");
-    browserStatus.tooltip = t("Your skill is kept in this browser only – clearing the browser's data removes it. Click to save it on your computer.");
-    browserStatus.backgroundColor = new vscode.ThemeColor("statusBarItem.warningBackground");
-    browserStatus.command = "emkay.saveToComputer";
-    browserStatus.show();
-    if (await finishBrowserOpen(context, ws)) return true;
-    return false;
-  }
-  if (ws || !isWeb()) return false;
-  vscode.commands.executeCommand("workbench.action.openWalkthrough", "emkay-voice.emkay-code#emkay.start", false).then(undefined, () => {});
+async function startInBrowser(context) {
+  if (vscode.workspace.workspaceFolders?.length || !isWeb()) return false;
   const last = context.globalState.get(LAST);
   const lastUri = last && (await browserSkills()).find((u) => u.toString() === last);
-  const cont = t("Continue"), make = t("New skill…"), other = t("Another one…"), blocks = t("Open the skill from Blocks");
-  const choices = lastUri ? [cont, make, other] : [make, blocks];
+  if (lastUri) {
+    // the skill you worked on comes back by itself, as a folder would
+    await openBrowserFolder(context, lastUri, vscode.window.visibleTextEditors.length ? [] : null);
+    return true;
+  }
+  vscode.commands.executeCommand("workbench.action.openWalkthrough", "emkay-voice.emkay-code#emkay.start", false).then(undefined, () => {});
+  const make = t("New skill…"), blocks = t("Open the skill from Blocks");
   const pick = await vscode.window.showInformationMessage(
-    lastUri ? t("Continue with {0}?", lastUri.path.slice(1)) : t("Welcome to Emkay Code! Make a skill – it is kept here in the browser, nothing to set up."), ...choices);
-  if (pick === cont) await vscode.commands.executeCommand("vscode.openFolder", lastUri);
-  else if (pick === make) await vscode.commands.executeCommand("emkay.newSkill");
-  else if (pick === other) await openBrowserSkill();
+    t("Welcome to Emkay Code! Make a skill – it is kept here in the browser, nothing to set up."), make, blocks);
+  if (pick === make) await vscode.commands.executeCommand("emkay.newSkill");
   else if (pick === blocks) await vscode.commands.executeCommand("emkay.fromBlocks");
   return true;
 }
@@ -1455,9 +1536,12 @@ async function insertBlock() {
 function activate(context) {
   // first of all: emkay:/ must be there before VS Code opens a browser skill's files
   const store = vscode.Uri.joinPath(context.globalStorageUri, "skills");
-  context.subscriptions.push(vscode.workspace.registerFileSystemProvider(SCHEME, new BrowserFS(store), { isCaseSensitive: true }));
-  const browserStatus = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 49);
-  context.subscriptions.push(browserStatus);
+  const browserFS = new BrowserFS(store);
+  context.subscriptions.push(vscode.workspace.registerFileSystemProvider(SCHEME, browserFS, { isCaseSensitive: true }));
+  browserStatus = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 49);
+  browserTree = new BrowserTree();
+  browserView = vscode.window.createTreeView("emkay.browserSkill", { treeDataProvider: browserTree, showCollapseAll: true });
+  context.subscriptions.push(browserStatus, browserView, browserFS.onDidChangeFile(() => browserTree.refresh()));
   out = vscode.window.createOutputChannel("Emkay");
   busOut = vscode.window.createOutputChannel("Emkay bus");
   status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 50);
@@ -1478,7 +1562,9 @@ function activate(context) {
   reg("emkay.addLanguage", () => addLanguage(context));
   reg("emkay.insertBlock", () => insertBlock());
   reg("emkay.saveToComputer", () => saveToComputer(context));
-  reg("emkay.openBrowserSkill", () => openBrowserSkill());
+  reg("emkay.openBrowserSkill", () => openBrowserSkill(context));
+  reg("emkay.browserNewFile", (dir) => newBrowserFile(dir));
+  reg("emkay.browserDelete", (uri) => deleteBrowserFile(uri));
   // Help (emkay-voice/dev#3): dev.emkay.ai's help, in VS Code's language
   reg("emkay.help", () => vscode.env.openExternal(vscode.Uri.parse(
     `https://dev.emkay.ai/?lang=${encodeURIComponent(vscode.env.language)}#help`)));
@@ -1517,9 +1603,8 @@ function activate(context) {
     setStatus();
     if (skill) refreshTests();
   });
-  vscode.commands.executeCommand("setContext", "emkay.inBrowser", inBrowser(vscode.workspace.workspaceFolders?.[0]?.uri));
   vscode.workspace.fs.createDirectory(store).then(undefined, () => {})
-    .then(() => startInBrowser(context, browserStatus))
+    .then(() => startInBrowser(context))
     .then((handled) => handled || offerBlocks(context))
     .catch((e) => out.appendLine(`Emkay Code: ${e.message || e}`));
 }

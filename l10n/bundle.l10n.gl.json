@@ -109,9 +109,6 @@
   "{0} is in my_blocks.py. Call it as {1} – with “from . import my_blocks” at the top of __init__.py.": "{0} está en my_blocks.py. Chámao como {1}, con «from . import my_blocks» ao comezo de __init__.py.",
   "Examples made in Emkay Blocks": "Exemplos feitos en Emkay Blocks",
   "Yours": "Os teus",
-  "Another one…": "Outra…",
-  "Continue": "Continuar",
-  "Continue with {0}?": "Continuar con {0}?",
   "Could not save the skill there: {0}": "Non se puido gardar a skill aí: {0}",
   "Only in this browser": "Só neste navegador",
   "Open it there": "Abrila alí",
@@ -130,5 +127,8 @@
   "Where on your computer should {0} go?": "Onde do teu ordenador vai {0}?",
   "Your skill is kept in this browser for now – nothing to set up. To keep it safe, save it on your computer (or put it on GitHub).": "Polo de agora a túa skill gárdase neste navegador – nada que configurar. Para tela segura, gárdaa no teu ordenador (ou ponla en GitHub).",
   "Your skill is kept in this browser only – clearing the browser's data removes it. Click to save it on your computer.": "A túa skill só está neste navegador – se borras os datos do navegador, desaparece. Preme para gardala no teu ordenador.",
-  "{0} is saved on your computer. Go on working on it there? Then the copy in the browser is removed.": "{0} está gardada no teu ordenador. Seguir traballando nela alí? Entón quítase a copia do navegador."
+  "{0} is saved on your computer. Go on working on it there? Then the copy in the browser is removed.": "{0} está gardada no teu ordenador. Seguir traballando nela alí? Entón quítase a copia do navegador.",
+  "New file": "Ficheiro novo",
+  "The file's name – a path makes folders too, e.g. locale/en-US/goodbye.dialog": "O nome do ficheiro – un camiño crea tamén cartafoles, p. ex. locale/gl-ES/adeus.dialog",
+  "Letters, numbers, dots, dashes and /": "Letras, números, puntos, guións e /"
 }

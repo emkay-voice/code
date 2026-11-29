@@ -109,9 +109,6 @@
   "{0} is in my_blocks.py. Call it as {1} – with “from . import my_blocks” at the top of __init__.py.": "{0} és a my_blocks.py. Crida'l com a {1}, amb «from . import my_blocks» al principi de __init__.py.",
   "Examples made in Emkay Blocks": "Exemples fets a Emkay Blocks",
   "Yours": "Els teus",
-  "Another one…": "Una altra…",
-  "Continue": "Continua",
-  "Continue with {0}?": "Vols continuar amb {0}?",
   "Could not save the skill there: {0}": "No s'ha pogut desar la skill allà: {0}",
   "Only in this browser": "Només en aquest navegador",
   "Open it there": "Obre-la allà",
@@ -130,5 +127,8 @@
   "Where on your computer should {0} go?": "On de l'ordinador ha d'anar {0}?",
   "Your skill is kept in this browser for now – nothing to set up. To keep it safe, save it on your computer (or put it on GitHub).": "De moment la teva skill es desa en aquest navegador – res a configurar. Per tenir-la segura, desa-la a l'ordinador (o posa-la a GitHub).",
   "Your skill is kept in this browser only – clearing the browser's data removes it. Click to save it on your computer.": "La teva skill només és en aquest navegador – si esborres les dades del navegador, desapareix. Fes clic per desar-la a l'ordinador.",
-  "{0} is saved on your computer. Go on working on it there? Then the copy in the browser is removed.": "{0} s'ha desat a l'ordinador. Vols continuar treballant-hi allà? Aleshores s'elimina la còpia del navegador."
+  "{0} is saved on your computer. Go on working on it there? Then the copy in the browser is removed.": "{0} s'ha desat a l'ordinador. Vols continuar treballant-hi allà? Aleshores s'elimina la còpia del navegador.",
+  "New file": "Fitxer nou",
+  "The file's name – a path makes folders too, e.g. locale/en-US/goodbye.dialog": "El nom del fitxer – un camí també crea carpetes, p. ex. locale/ca-ES/adeu.dialog",
+  "Letters, numbers, dots, dashes and /": "Lletres, números, punts, guions i /"
 }

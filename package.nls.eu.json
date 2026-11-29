@@ -27,5 +27,8 @@
   "cmd.fromBlocks": "Ireki Emkay Blocks-eko skill bat…",
   "cmd.insertBlock": "Txertatu bloke bat…",
   "cmd.saveToComputer": "Gorde skilla nire ordenagailuan…",
-  "cmd.openBrowserSkill": "Ireki nabigatzaile honetan gordetako skill bat…"
+  "cmd.openBrowserSkill": "Ireki nabigatzaile honetan gordetako skill bat…",
+  "view.browserSkill": "Zure skilla (nabigatzaile honetan)",
+  "cmd.browserNewFile": "Fitxategi berria skillean…",
+  "cmd.browserDelete": "Kendu skilletik"
 }
