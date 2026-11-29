@@ -138,5 +138,6 @@
   "{0} is too big to open here (over 20 MB).": "{0} ist zu groß, um es hier zu öffnen (über 20 MB).",
   "Fetching {0} from GitHub…": "Hole {0} von GitHub…",
   "Could not fetch {0}: {1}": "{0} konnte nicht geholt werden: {1}",
-  "{0} is here – your own copy, kept in this browser. Emkay starts next to it now: try it, change it, make it yours.": "{0} ist da – deine eigene Kopie, in diesem Browser aufbewahrt. Emkay startet jetzt daneben: probier ihn aus, ändere ihn, mach ihn zu deinem."
+  "{0} is here – your own copy, kept in this browser. Emkay starts next to it now: try it, change it, make it yours.": "{0} ist da – deine eigene Kopie, in diesem Browser aufbewahrt. Emkay startet jetzt daneben: probier ihn aus, ändere ihn, mach ihn zu deinem.",
+  "and at the top of the file:": "und oben in der Datei:"
 }

@@ -138,5 +138,6 @@
   "{0} is too big to open here (over 20 MB).": "{0} és massa gran per obrir-lo aquí (més de 20 MB).",
   "Fetching {0} from GitHub…": "S'està portant {0} de GitHub…",
   "Could not fetch {0}: {1}": "No s'ha pogut portar {0}: {1}",
-  "{0} is here – your own copy, kept in this browser. Emkay starts next to it now: try it, change it, make it yours.": "{0} ja és aquí – la teva pròpia còpia, desada en aquest navegador. L'Emkay s'engega al costat ara: prova-la, canvia-la, fes-la teva."
+  "{0} is here – your own copy, kept in this browser. Emkay starts next to it now: try it, change it, make it yours.": "{0} ja és aquí – la teva pròpia còpia, desada en aquest navegador. L'Emkay s'engega al costat ara: prova-la, canvia-la, fes-la teva.",
+  "and at the top of the file:": "i a dalt del fitxer:"
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## Next
+
+- **Every block as a snippet** (emkay-voice/blocks#40). Type `emkay-` in a skill's Python: every block of Emkay Blocks is there, with the Python it writes. The functions it calls (`_show_text`, `_next_time` …) and its imports go in at the top of the file, where they aren't yet. Fetched from blocks.emkay.ai/snippets.json, which is made from the blocks themselves, and kept for when you're offline. The names and descriptions are in VS Code's language.
+
 ## 0.4.1
 
 - Opening another skill kept in the browser closes the last one's files, as opening another folder would.

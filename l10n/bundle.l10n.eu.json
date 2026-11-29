@@ -138,5 +138,6 @@
   "{0} is too big to open here (over 20 MB).": "{0} handiegia da hemen irekitzeko (20 MB baino gehiago).",
   "Fetching {0} from GitHub…": "{0} GitHub-etik ekartzen…",
   "Could not fetch {0}: {1}": "Ezin izan da {0} ekarri: {1}",
-  "{0} is here – your own copy, kept in this browser. Emkay starts next to it now: try it, change it, make it yours.": "{0} hemen dago – zure kopia propioa, nabigatzaile honetan gordeta. Emkay ondoan abiatzen da orain: probatu, aldatu, egin zurea."
+  "{0} is here – your own copy, kept in this browser. Emkay starts next to it now: try it, change it, make it yours.": "{0} hemen dago – zure kopia propioa, nabigatzaile honetan gordeta. Emkay ondoan abiatzen da orain: probatu, aldatu, egin zurea.",
+  "and at the top of the file:": "eta fitxategiaren goialdean:"
 }
