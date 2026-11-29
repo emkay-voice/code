@@ -130,5 +130,13 @@
   "{0} is saved on your computer. Go on working on it there? Then the copy in the browser is removed.": "{0} est enregistrée sur votre ordinateur. Continuer à y travailler là-bas ? La copie dans le navigateur sera alors supprimée.",
   "New file": "Nouveau fichier",
   "The file's name – a path makes folders too, e.g. locale/en-US/goodbye.dialog": "Le nom du fichier – un chemin crée aussi les dossiers, p. ex. locale/fr-FR/au-revoir.dialog",
-  "Letters, numbers, dots, dashes and /": "Lettres, chiffres, points, tirets et /"
+  "Letters, numbers, dots, dashes and /": "Lettres, chiffres, points, tirets et /",
+  "Open the skill you came with": "Ouvrir la skill que vous apportez",
+  "A skill you chose in the Emkay store, See my skill or Emkay Blocks: it is on the clipboard, and opens here.": "Une skill choisie dans la boutique Emkay, « Regarde ma skill » ou Emkay Blocks : elle est dans le presse-papiers et s'ouvre ici.",
+  "There is no skill on the clipboard. Click Open in Emkay Code in the Emkay store, See my skill or Emkay Blocks again – then this.": "Il n'y a pas de skill dans le presse-papiers. Cliquez de nouveau sur Ouvrir dans Emkay Code dans la boutique Emkay, « Regarde ma skill » ou Emkay Blocks – puis ceci.",
+  "{0} is not on GitHub, or not public ({1}).": "{0} n'est pas sur GitHub, ou n'est pas public ({1}).",
+  "{0} is too big to open here (over 20 MB).": "{0} est trop gros pour être ouvert ici (plus de 20 Mo).",
+  "Fetching {0} from GitHub…": "Récupération de {0} depuis GitHub…",
+  "Could not fetch {0}: {1}": "Impossible de récupérer {0} : {1}",
+  "{0} is here – your own copy, kept in this browser. Emkay starts next to it now: try it, change it, make it yours.": "{0} est là – votre propre copie, gardée dans ce navigateur. Emkay démarre à côté : essayez-la, changez-la, faites-en la vôtre."
 }

@@ -130,5 +130,13 @@
   "{0} is saved on your computer. Go on working on it there? Then the copy in the browser is removed.": "{0} s'ha desat a l'ordinador. Vols continuar treballant-hi allà? Aleshores s'elimina la còpia del navegador.",
   "New file": "Fitxer nou",
   "The file's name – a path makes folders too, e.g. locale/en-US/goodbye.dialog": "El nom del fitxer – un camí també crea carpetes, p. ex. locale/ca-ES/adeu.dialog",
-  "Letters, numbers, dots, dashes and /": "Lletres, números, punts, guions i /"
+  "Letters, numbers, dots, dashes and /": "Lletres, números, punts, guions i /",
+  "Open the skill you came with": "Obre la skill que portes",
+  "A skill you chose in the Emkay store, See my skill or Emkay Blocks: it is on the clipboard, and opens here.": "Una skill que has triat a la botiga de l'Emkay, a «Mira la meva skill» o a l'Emkay Blocks: és al porta-retalls i s'obre aquí.",
+  "There is no skill on the clipboard. Click Open in Emkay Code in the Emkay store, See my skill or Emkay Blocks again – then this.": "No hi ha cap skill al porta-retalls. Torna a fer clic a Obre a l'Emkay Code a la botiga de l'Emkay, a «Mira la meva skill» o a l'Emkay Blocks – i després això.",
+  "{0} is not on GitHub, or not public ({1}).": "{0} no és a GitHub, o no és públic ({1}).",
+  "{0} is too big to open here (over 20 MB).": "{0} és massa gran per obrir-lo aquí (més de 20 MB).",
+  "Fetching {0} from GitHub…": "S'està portant {0} de GitHub…",
+  "Could not fetch {0}: {1}": "No s'ha pogut portar {0}: {1}",
+  "{0} is here – your own copy, kept in this browser. Emkay starts next to it now: try it, change it, make it yours.": "{0} ja és aquí – la teva pròpia còpia, desada en aquest navegador. L'Emkay s'engega al costat ara: prova-la, canvia-la, fes-la teva."
 }

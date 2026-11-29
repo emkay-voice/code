@@ -2,7 +2,7 @@
   "name": "emkay-code",
   "displayName": "Emkay Code",
   "description": "Write an OpenVoiceOS skill and talk to it at once: Emkay runs next to your code, in VS Code – also in the browser (vscode.dev, github.dev).",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "publisher": "emkay-voice",
   "license": "Apache-2.0",
   "icon": "media/icon.png",
@@ -57,6 +57,12 @@
         "title": "%cmd.fromBlocks%",
         "category": "Emkay",
         "icon": "$(package)"
+      },
+      {
+        "command": "emkay.openChosen",
+        "title": "%cmd.openChosen%",
+        "category": "Emkay",
+        "icon": "$(cloud-download)"
       },
       {
         "command": "emkay.run",

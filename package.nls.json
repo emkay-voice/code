@@ -30,5 +30,6 @@
   "cmd.openBrowserSkill": "Open a skill kept in this browser…",
   "view.browserSkill": "Your skill (in this browser)",
   "cmd.browserNewFile": "New file in the skill…",
-  "cmd.browserDelete": "Remove from the skill"
+  "cmd.browserDelete": "Remove from the skill",
+  "cmd.openChosen": "Open the skill you came with (store, Blocks)…"
 }

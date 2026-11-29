@@ -30,5 +30,6 @@
   "cmd.openBrowserSkill": "Obre una skill desada en aquest navegador…",
   "view.browserSkill": "La teva skill (en aquest navegador)",
   "cmd.browserNewFile": "Fitxer nou a la skill…",
-  "cmd.browserDelete": "Elimina de la skill"
+  "cmd.browserDelete": "Elimina de la skill",
+  "cmd.openChosen": "Obre la skill que portes (botiga, Blocks)…"
 }

@@ -800,6 +800,86 @@ async function blocksOnClipboard() {
   return null;
 }
 
+// ------------------------------------------- the skill you came with
+// The Emkay store, See my skill and Emkay Blocks send you to code.emkay.ai with
+// the skill on the clipboard – vscode.dev can't hand an extension a link (#5):
+// {emkaySkill: 1, repo: "owner/repo", ref?, name?} for a skill on GitHub,
+// fetched without an account, or Blocks' {emkayBlocksSkill: 1, …}.
+
+/** The skill on the clipboard: one from GitHub or from Emkay Blocks, or null. */
+async function chosenOnClipboard() {
+  try {
+    const j = JSON.parse(await vscode.env.clipboard.readText());
+    if (j && j.emkaySkill && /^[\w.-]+\/[\w.-]+$/.test(j.repo || "")) return j;
+    if (j && j.emkayBlocksSkill && j.files && typeof j.files === "object") return j;
+  } catch {}
+  return null;
+}
+
+/**
+ * A public GitHub repository's files, {path: bytes}, with no account: its
+ * tree from GitHub's API (two calls), the files from raw.githubusercontent.com.
+ */
+async function fetchRepo(repo, ref, progress) {
+  const api = `https://api.github.com/repos/${repo}`;
+  if (!ref) {
+    const r = await fetch(api);
+    if (!r.ok) throw new Error(t("{0} is not on GitHub, or not public ({1}).", repo, r.status));
+    ref = (await r.json()).default_branch;
+  }
+  const r = await fetch(`${api}/git/trees/${encodeURIComponent(ref)}?recursive=1`);
+  if (!r.ok) throw new Error(t("{0} is not on GitHub, or not public ({1}).", repo, r.status));
+  const blobs = (await r.json()).tree.filter((x) => x.type === "blob" && !x.path.startsWith(".git/"));
+  if (blobs.reduce((n, x) => n + (x.size || 0), 0) > 20e6) throw new Error(t("{0} is too big to open here (over 20 MB).", repo));
+  const files = {}, queue = [...blobs];
+  let done = 0;
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    while (queue.length) {
+      const x = queue.shift();
+      const url = `https://raw.githubusercontent.com/${repo}/${encodeURIComponent(ref)}/${x.path.split("/").map(encodeURIComponent).join("/")}`;
+      const f = await fetch(url);
+      if (!f.ok) throw new Error(`${x.path}: HTTP ${f.status}`);
+      files[x.path] = new Uint8Array(await f.arrayBuffer());
+      progress?.(++done, blobs.length);
+    }
+  }));
+  return files;
+}
+
+/** Emkay: Open the skill you came with – from the clipboard: Blocks' skill, or one from GitHub. */
+async function openChosen(context) {
+  const chosen = await chosenOnClipboard();
+  if (!chosen) {
+    vscode.window.showInformationMessage(t("There is no skill on the clipboard. Click Open in Emkay Code in the Emkay store, See my skill or Emkay Blocks again – then this."));
+    return;
+  }
+  if (chosen.emkayBlocksSkill) return fromBlocks(context);
+  const name = chosen.repo.split("/")[1];
+  if (!isWeb()) {
+    // VS Code on a PC: a real clone, with git
+    await vscode.env.clipboard.writeText("");
+    await vscode.commands.executeCommand("git.clone", `https://github.com/${chosen.repo}`);
+    return;
+  }
+  let files;
+  try {
+    files = await vscode.window.withProgress(
+      { location: vscode.ProgressLocation.Notification, title: t("Fetching {0} from GitHub…", chosen.repo) },
+      (p) => fetchRepo(chosen.repo, chosen.ref, (n, of) => p.report({ message: `${n}/${of}`, increment: 100 / of })));
+  } catch (e) {
+    vscode.window.showErrorMessage(t("Could not fetch {0}: {1}", chosen.repo, e.message || String(e)));
+    return;
+  }
+  await vscode.env.clipboard.writeText("");
+  cameButton?.dispose();
+  const main = Object.keys(files).filter((p) => p.endsWith("__init__.py") && !/(^|\/)tests?\//.test(p))
+    .sort((a, b) => a.split("/").length - b.split("/").length)[0];
+  await openNewBrowserSkill(context, name, files, {
+    open: main ? [main] : [],
+    message: t("{0} is here – your own copy, kept in this browser. Emkay starts next to it now: try it, change it, make it yours.", chosen.name || name),
+  });
+}
+
 /** A zip's text files: {path: text}. Stored or deflated, as Blocks and most zip tools make them. */
 async function unzip(bytes) {
   const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
@@ -1144,6 +1224,7 @@ let browserRoot = null;
 /** @type {vscode.StatusBarItem} */ let browserStatus;
 /** @type {BrowserTree} */ let browserTree;
 /** @type {vscode.TreeView} */ let browserView;
+/** @type {vscode.StatusBarItem | null} */ let cameButton = null;   // "Open the skill you came with", for a while after the start
 
 /** Where the skill is: the window's folders, else the browser skill being worked on. */
 function skillRoots() {
@@ -1425,6 +1506,14 @@ async function openBrowserSkill(context) {
  */
 async function startInBrowser(context) {
   if (vscode.workspace.workspaceFolders?.length || !isWeb()) return false;
+  // came from the store, See my skill or Blocks? the button is there for a while
+  const came = cameButton = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 48);
+  came.text = "$(cloud-download) " + t("Open the skill you came with");
+  came.tooltip = t("A skill you chose in the Emkay store, See my skill or Emkay Blocks: it is on the clipboard, and opens here.");
+  came.command = "emkay.openChosen";
+  came.show();
+  context.subscriptions.push(came);
+  setTimeout(() => came.dispose(), 3 * 60 * 1000);
   const last = context.globalState.get(LAST);
   const lastUri = last && (await browserSkills()).find((u) => u.toString() === last);
   if (lastUri) {
@@ -1433,11 +1522,11 @@ async function startInBrowser(context) {
     return true;
   }
   vscode.commands.executeCommand("workbench.action.openWalkthrough", "emkay-voice.emkay-code#emkay.start", false).then(undefined, () => {});
-  const make = t("New skill…"), blocks = t("Open the skill from Blocks");
+  const make = t("New skill…"), chosen = t("Open the skill you came with");
   const pick = await vscode.window.showInformationMessage(
-    t("Welcome to Emkay Code! Make a skill – it is kept here in the browser, nothing to set up."), make, blocks);
+    t("Welcome to Emkay Code! Make a skill – it is kept here in the browser, nothing to set up."), make, chosen);
   if (pick === make) await vscode.commands.executeCommand("emkay.newSkill");
-  else if (pick === blocks) await vscode.commands.executeCommand("emkay.fromBlocks");
+  else if (pick === chosen) await vscode.commands.executeCommand("emkay.openChosen");
   return true;
 }
 
@@ -1555,6 +1644,7 @@ function activate(context) {
   reg("emkay.run", () => run(context));
   reg("emkay.newSkill", () => newSkill(context));
   reg("emkay.fromBlocks", () => fromBlocks(context));
+  reg("emkay.openChosen", () => openChosen(context));
   reg("emkay.stop", () => stop());
   reg("emkay.showLog", () => out.show());
   reg("emkay.send", () => sendToEmkay(context));

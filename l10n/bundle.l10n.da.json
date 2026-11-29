@@ -130,5 +130,13 @@
   "{0} is saved on your computer. Go on working on it there? Then the copy in the browser is removed.": "{0} er gemt på din computer. Arbejde videre med den der? Så fjernes kopien i browseren.",
   "New file": "Ny fil",
   "The file's name – a path makes folders too, e.g. locale/en-US/goodbye.dialog": "Filens navn – en sti laver også mapper, fx locale/da-DK/farvel.dialog",
-  "Letters, numbers, dots, dashes and /": "Bogstaver, tal, punktummer, bindestreger og /"
+  "Letters, numbers, dots, dashes and /": "Bogstaver, tal, punktummer, bindestreger og /",
+  "Open the skill you came with": "Åbn den skill, du kom med",
+  "A skill you chose in the Emkay store, See my skill or Emkay Blocks: it is on the clipboard, and opens here.": "En skill, du valgte i Emkay-butikken, Se min skill eller Emkay Blocks: den ligger på udklipsholderen og åbner her.",
+  "There is no skill on the clipboard. Click Open in Emkay Code in the Emkay store, See my skill or Emkay Blocks again – then this.": "Der er ingen skill på udklipsholderen. Klik Åbn i Emkay Code i Emkay-butikken, Se min skill eller Emkay Blocks igen – og så det her.",
+  "{0} is not on GitHub, or not public ({1}).": "{0} findes ikke på GitHub, eller er ikke offentlig ({1}).",
+  "{0} is too big to open here (over 20 MB).": "{0} er for stor til at åbne her (over 20 MB).",
+  "Fetching {0} from GitHub…": "Henter {0} fra GitHub…",
+  "Could not fetch {0}: {1}": "Kunne ikke hente {0}: {1}",
+  "{0} is here – your own copy, kept in this browser. Emkay starts next to it now: try it, change it, make it yours.": "{0} er her – din egen kopi, gemt i denne browser. Emkay starter ved siden af nu: prøv den, ret den, gør den til din egen."
 }

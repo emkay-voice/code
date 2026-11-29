@@ -130,5 +130,13 @@
   "{0} is saved on your computer. Go on working on it there? Then the copy in the browser is removed.": "{0} is op je computer opgeslagen. Daar verder werken? Dan wordt de kopie in de browser verwijderd.",
   "New file": "Nieuw bestand",
   "The file's name – a path makes folders too, e.g. locale/en-US/goodbye.dialog": "De naam van het bestand – een pad maakt ook mappen, bijv. locale/nl-NL/dag.dialog",
-  "Letters, numbers, dots, dashes and /": "Letters, cijfers, punten, streepjes en /"
+  "Letters, numbers, dots, dashes and /": "Letters, cijfers, punten, streepjes en /",
+  "Open the skill you came with": "De meegebrachte skill openen",
+  "A skill you chose in the Emkay store, See my skill or Emkay Blocks: it is on the clipboard, and opens here.": "Een skill die je koos in de Emkay-winkel, Bekijk mijn skill of Emkay Blocks: hij staat op het klembord en gaat hier open.",
+  "There is no skill on the clipboard. Click Open in Emkay Code in the Emkay store, See my skill or Emkay Blocks again – then this.": "Er staat geen skill op het klembord. Klik nog eens op Openen in Emkay Code in de Emkay-winkel, Bekijk mijn skill of Emkay Blocks – en dan dit.",
+  "{0} is not on GitHub, or not public ({1}).": "{0} staat niet op GitHub, of is niet openbaar ({1}).",
+  "{0} is too big to open here (over 20 MB).": "{0} is te groot om hier te openen (meer dan 20 MB).",
+  "Fetching {0} from GitHub…": "{0} ophalen van GitHub…",
+  "Could not fetch {0}: {1}": "Kon {0} niet ophalen: {1}",
+  "{0} is here – your own copy, kept in this browser. Emkay starts next to it now: try it, change it, make it yours.": "{0} is er – je eigen kopie, bewaard in deze browser. Emkay start er nu naast: probeer hem, verander hem, maak hem van jou."
 }

@@ -21,6 +21,11 @@ just go to **<https://code.emkay.ai>**: vscode.dev with an Emkay profile
   copies it to a folder on your computer (Chrome and Edge) and goes on
   there; **Emkay: Open a skill kept in this browser…** lists them. Next
   time, the last one comes back by itself.
+- **Open in Emkay Code** in the [Emkay store](https://store.emkay.ai),
+  [See my skill](https://dev.emkay.ai/gallery/) and Emkay Blocks puts the
+  skill on the clipboard and opens code.emkay.ai; **Emkay: Open the skill
+  you came with** (also in the status bar for a while after the start) opens
+  it – from GitHub without an account, your own copy kept in the browser.
 - **Emkay: New skill…** – pick a template (a plain skill, a reading
   provider, …), name it, and get a working skill in the open folder. The
   templates come from [dev.emkay.ai](https://dev.emkay.ai), one repository

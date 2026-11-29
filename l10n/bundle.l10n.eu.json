@@ -130,5 +130,13 @@
   "{0} is saved on your computer. Go on working on it there? Then the copy in the browser is removed.": "{0} zure ordenagailuan gorde da. Han lanean jarraitu? Orduan nabigatzaileko kopia kenduko da.",
   "New file": "Fitxategi berria",
   "The file's name – a path makes folders too, e.g. locale/en-US/goodbye.dialog": "Fitxategiaren izena – bide batek karpetak ere sortzen ditu, adib. locale/eu-ES/agur.dialog",
-  "Letters, numbers, dots, dashes and /": "Hizkiak, zenbakiak, puntuak, marratxoak eta /"
+  "Letters, numbers, dots, dashes and /": "Hizkiak, zenbakiak, puntuak, marratxoak eta /",
+  "Open the skill you came with": "Ireki ekarri duzun skilla",
+  "A skill you chose in the Emkay store, See my skill or Emkay Blocks: it is on the clipboard, and opens here.": "Emkay dendan, «Ikusi nire skill-a»-n edo Emkay Blocks-en aukeratu duzun skilla: arbelean dago eta hemen irekitzen da.",
+  "There is no skill on the clipboard. Click Open in Emkay Code in the Emkay store, See my skill or Emkay Blocks again – then this.": "Ez dago skillik arbelean. Egin klik berriro Ireki Emkay Code-n Emkay dendan, «Ikusi nire skill-a»-n edo Emkay Blocks-en – eta gero hau.",
+  "{0} is not on GitHub, or not public ({1}).": "{0} ez dago GitHub-en, edo ez da publikoa ({1}).",
+  "{0} is too big to open here (over 20 MB).": "{0} handiegia da hemen irekitzeko (20 MB baino gehiago).",
+  "Fetching {0} from GitHub…": "{0} GitHub-etik ekartzen…",
+  "Could not fetch {0}: {1}": "Ezin izan da {0} ekarri: {1}",
+  "{0} is here – your own copy, kept in this browser. Emkay starts next to it now: try it, change it, make it yours.": "{0} hemen dago – zure kopia propioa, nabigatzaile honetan gordeta. Emkay ondoan abiatzen da orain: probatu, aldatu, egin zurea."
 }

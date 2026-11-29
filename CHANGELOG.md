@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+- **Emkay: Open the skill you came with** (#5). The Emkay store, See my skill and Emkay Blocks send you to code.emkay.ai with the skill on the clipboard (vscode.dev can't hand an extension a link). Here, the button in the status bar (for a few minutes after the start), the welcome or the command opens it: a skill from GitHub is fetched without an account, from its public repository, into your own copy in the browser; a skill from Blocks opens as before. In VS Code on a PC, a skill from GitHub is cloned with git.
+
 ## 0.3.1
 
 - vscode.dev can't open a folder of an extension's own file system as the window's folder, so a skill kept in the browser no longer tries to: the window stays without a folder, the skill's files are in the Explorer's new **Your skill (in this browser)** view (new file, remove, save on my computer), and Emkay Code works on that skill. Opening vscode.dev again brings the last one back by itself.

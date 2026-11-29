@@ -130,5 +130,13 @@
   "{0} is saved on your computer. Go on working on it there? Then the copy in the browser is removed.": "{0} está gardada no teu ordenador. Seguir traballando nela alí? Entón quítase a copia do navegador.",
   "New file": "Ficheiro novo",
   "The file's name – a path makes folders too, e.g. locale/en-US/goodbye.dialog": "O nome do ficheiro – un camiño crea tamén cartafoles, p. ex. locale/gl-ES/adeus.dialog",
-  "Letters, numbers, dots, dashes and /": "Letras, números, puntos, guións e /"
+  "Letters, numbers, dots, dashes and /": "Letras, números, puntos, guións e /",
+  "Open the skill you came with": "Abrir a skill que traes",
+  "A skill you chose in the Emkay store, See my skill or Emkay Blocks: it is on the clipboard, and opens here.": "Unha skill que escolliches na tenda do Emkay, en «Mira a miña skill» ou no Emkay Blocks: está no portapapeis e ábrese aquí.",
+  "There is no skill on the clipboard. Click Open in Emkay Code in the Emkay store, See my skill or Emkay Blocks again – then this.": "Non hai ningunha skill no portapapeis. Preme de novo en Abrir no Emkay Code na tenda do Emkay, en «Mira a miña skill» ou no Emkay Blocks – e despois isto.",
+  "{0} is not on GitHub, or not public ({1}).": "{0} non está en GitHub, ou non é público ({1}).",
+  "{0} is too big to open here (over 20 MB).": "{0} é grande de máis para abrilo aquí (máis de 20 MB).",
+  "Fetching {0} from GitHub…": "Traendo {0} de GitHub…",
+  "Could not fetch {0}: {1}": "Non se puido traer {0}: {1}",
+  "{0} is here – your own copy, kept in this browser. Emkay starts next to it now: try it, change it, make it yours.": "{0} xa está aquí – a túa propia copia, gardada neste navegador. O Emkay arrinca ao lado agora: próbaa, cámbiaa, faina túa."
 }

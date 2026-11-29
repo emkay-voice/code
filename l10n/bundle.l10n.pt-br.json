@@ -130,5 +130,13 @@
   "{0} is saved on your computer. Go on working on it there? Then the copy in the browser is removed.": "{0} está salva no seu computador. Continuar trabalhando nela lá? Aí a cópia no navegador é removida.",
   "New file": "Novo arquivo",
   "The file's name – a path makes folders too, e.g. locale/en-US/goodbye.dialog": "O nome do arquivo – um caminho cria pastas também, ex.: locale/pt-BR/tchau.dialog",
-  "Letters, numbers, dots, dashes and /": "Letras, números, pontos, hífens e /"
+  "Letters, numbers, dots, dashes and /": "Letras, números, pontos, hífens e /",
+  "Open the skill you came with": "Abrir a skill que você trouxe",
+  "A skill you chose in the Emkay store, See my skill or Emkay Blocks: it is on the clipboard, and opens here.": "Uma skill que você escolheu na loja do Emkay, em “Veja minha skill” ou no Emkay Blocks: ela está na área de transferência e abre aqui.",
+  "There is no skill on the clipboard. Click Open in Emkay Code in the Emkay store, See my skill or Emkay Blocks again – then this.": "Não há skill na área de transferência. Clique de novo em Abrir no Emkay Code na loja do Emkay, em “Veja minha skill” ou no Emkay Blocks – e depois aqui.",
+  "{0} is not on GitHub, or not public ({1}).": "{0} não está no GitHub, ou não é público ({1}).",
+  "{0} is too big to open here (over 20 MB).": "{0} é grande demais para abrir aqui (mais de 20 MB).",
+  "Fetching {0} from GitHub…": "Buscando {0} no GitHub…",
+  "Could not fetch {0}: {1}": "Não foi possível buscar {0}: {1}",
+  "{0} is here – your own copy, kept in this browser. Emkay starts next to it now: try it, change it, make it yours.": "{0} chegou – sua própria cópia, guardada neste navegador. O Emkay inicia ao lado agora: experimente, mude, faça dela sua."
 }
