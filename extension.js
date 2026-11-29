@@ -14,6 +14,8 @@
 const vscode = require("vscode");
 const template = require("./template.js");
 const qrcode = require("./vendor/qrcode.js");   // qrcode-generator 1.4.4 (MIT, Kazuhiko Arase)
+const skillFiles = require("./skillfiles.js");   // links, checks and hovers for the skill's own files (#9)
+let refreshSkillFiles = () => {};
 
 const t = (msg, ...args) => vscode.l10n.t(msg, ...args);
 
@@ -1326,6 +1328,7 @@ async function freeBrowserFolder(name) {
 /** Work on a browser skill (or none): the view, the status bar, Emkay Code's commands. */
 async function setBrowserRoot(context, uri) {
   browserRoot = uri;
+  refreshSkillFiles();
   await context.globalState.update(LAST, uri ? uri.toString() : undefined);
   await vscode.commands.executeCommand("setContext", "emkay.hasBrowserSkill", !!uri);
   browserTree.refresh();
@@ -1984,7 +1987,8 @@ function activate(context) {
   browserStatus = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 49);
   browserTree = new BrowserTree();
   browserView = vscode.window.createTreeView("emkay.browserSkill", { treeDataProvider: browserTree, showCollapseAll: true });
-  context.subscriptions.push(browserStatus, browserView, browserFS.onDidChangeFile(() => browserTree.refresh()));
+  refreshSkillFiles = skillFiles.register(context, findSkill);
+  context.subscriptions.push(browserStatus, browserView, browserFS.onDidChangeFile(() => { browserTree.refresh(); refreshSkillFiles(); }));
   out = vscode.window.createOutputChannel("Emkay");
   busOut = vscode.window.createOutputChannel("Emkay bus");
   status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 50);

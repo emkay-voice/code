@@ -17,6 +17,7 @@ const outerRequire = typeof require === "function" ? require : undefined;
 const sources = {
 ${wrap("./vendor/qrcode.js", read("vendor/qrcode.js"))}
 ${wrap("./template.js", read("template.js"))}
+${wrap("./skillfiles.js", read("skillfiles.js"))}
 ${wrap("./extension.js", read("extension.js"))}
 };
 const cache = {};

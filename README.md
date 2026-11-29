@@ -42,6 +42,12 @@ clicks that install Emkay Code in vscode.dev, then you're writing a skill.
   *New skill…* (*From Emkay Blocks*) and as **Emkay: Open a skill from
   Emkay Blocks…**, which takes the zip too. Your own blocks are in
   `my_blocks.py`; the blocks themselves in `blocks.json`.
+- **The skill's own files, at hand** – in the Python, Ctrl+click on
+  `"hello.intent"` or `speak_dialog("hello")` opens the file under
+  `locale/`, and hovering shows its lines. A `.intent`, `.dialog` or `.voc`
+  missing in one of the skill's languages gets a squiggle and a quick fix
+  that makes it; *emkay-intent* writes a new intent handler. Hovering on
+  `speak_dialog`, `intent_handler` and friends says what they do.
 - **Emkay: Insert a block from Emkay Blocks…** – Blocks' function blocks
   (from the web, days until, today's date, remember …) are small Python
   functions, like a block you make in Blocks. Pick one – search by what it
