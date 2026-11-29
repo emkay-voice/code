@@ -36,5 +36,9 @@
   "cmd.suggestChanges": "Mijn wijzigingen voorstellen aan het origineel…",
   "cmd.keepSkill": "De skill veilig bewaren…",
   "cmd.openInCodespaces": "De skill openen in Codespaces",
-  "cmd.setupPython": "Python instellen voor deze skill…"
+  "cmd.setupPython": "Python instellen voor deze skill…",
+  "cmd.debug": "De skill debuggen in Emkay",
+  "cmd.evaluate": "Evalueren in de skill…",
+  "dbg.name": "De skill debuggen in Emkay",
+  "dbg.description": "Breakpoints in de skill die in het Emkay-paneel draait"
 }

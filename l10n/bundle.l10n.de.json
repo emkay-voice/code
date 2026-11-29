@@ -198,5 +198,15 @@
   "Make a .venv": ".venv anlegen",
   "Reopen in Container": "Im Container erneut öffnen",
   "Go to definition, completion and the tests need Python with the skill's packages (ovos-workshop …). Make a .venv in the skill's folder?": "Zur Definition, Vervollständigung und die Tests brauchen Python mit den Paketen des Skills (ovos-workshop …). Eine .venv im Ordner des Skills anlegen?",
-  "The .venv is being made in the terminal (a minute or two). VS Code uses it for this skill from now on.": "Die .venv wird im Terminal angelegt (ein, zwei Minuten). VS Code nutzt sie ab jetzt für diesen Skill."
+  "The .venv is being made in the terminal (a minute or two). VS Code uses it for this skill from now on.": "Die .venv wird im Terminal angelegt (ein, zwei Minuten). VS Code nutzt sie ab jetzt für diesen Skill.",
+  "Open a skill first.": "Öffne zuerst einen Skill.",
+  "This browser can't pause Emkay (it needs JSPI: Chrome or Edge, or a newer Firefox or Safari). Breakpoints are passed and noted; Emkay: Evaluate in the skill… still works.": "Dieser Browser kann Emkay nicht anhalten (dafür braucht es JSPI: Chrome oder Edge, oder ein neueres Firefox oder Safari). Haltepunkte werden übergangen und notiert; Emkay: Im Skill auswerten… funktioniert trotzdem.",
+  "Only the skill's own files can stop in Emkay.": "Nur die eigenen Dateien des Skills können in Emkay anhalten.",
+  "Say or type something to the skill – it stops at your breakpoints.": "Sag oder tipp etwas zum Skill – er hält an deinen Haltepunkten an.",
+  "Locals": "Lokal",
+  "Globals": "Global",
+  "Set a breakpoint – Emkay stops there.": "Setz einen Haltepunkt – Emkay hält dort an.",
+  "Debug the skill in Emkay": "Den Skill in Emkay debuggen",
+  "Evaluate in the skill": "Im Skill auswerten",
+  "A Python expression – self is your running skill, e.g. self.settings": "Ein Python-Ausdruck – self ist dein laufender Skill, z. B. self.settings"
 }

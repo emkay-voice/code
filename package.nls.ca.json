@@ -36,5 +36,9 @@
   "cmd.suggestChanges": "Proposa els meus canvis a l'original…",
   "cmd.keepSkill": "Guarda la skill en un lloc segur…",
   "cmd.openInCodespaces": "Obre la skill a Codespaces",
-  "cmd.setupPython": "Configura Python per a aquesta skill…"
+  "cmd.setupPython": "Configura Python per a aquesta skill…",
+  "cmd.debug": "Depura la skill a l'Emkay",
+  "cmd.evaluate": "Avalua a la skill…",
+  "dbg.name": "Depura la skill a l'Emkay",
+  "dbg.description": "Punts d'interrupció a la skill que funciona al tauler de l'Emkay"
 }

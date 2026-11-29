@@ -36,5 +36,9 @@
   "cmd.suggestChanges": "Proposatu nire aldaketak jatorrizkoari…",
   "cmd.keepSkill": "Gorde skilla seguru…",
   "cmd.openInCodespaces": "Ireki skilla Codespaces-en",
-  "cmd.setupPython": "Konfiguratu Python skill honetarako…"
+  "cmd.setupPython": "Konfiguratu Python skill honetarako…",
+  "cmd.debug": "Araztu skilla Emkayn",
+  "cmd.evaluate": "Ebaluatu skillean…",
+  "dbg.name": "Araztu skilla Emkayn",
+  "dbg.description": "Eten-puntuak Emkay panelean dabilen skillean"
 }

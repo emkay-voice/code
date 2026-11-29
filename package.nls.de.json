@@ -36,5 +36,9 @@
   "cmd.suggestChanges": "Meine Änderungen dem Original vorschlagen…",
   "cmd.keepSkill": "Den Skill sicher aufbewahren…",
   "cmd.openInCodespaces": "Den Skill in Codespaces öffnen",
-  "cmd.setupPython": "Python für diesen Skill einrichten…"
+  "cmd.setupPython": "Python für diesen Skill einrichten…",
+  "cmd.debug": "Den Skill in Emkay debuggen",
+  "cmd.evaluate": "Im Skill auswerten…",
+  "dbg.name": "Den Skill in Emkay debuggen",
+  "dbg.description": "Haltepunkte im Skill, der im Emkay-Panel läuft"
 }

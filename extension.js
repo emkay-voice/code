@@ -16,6 +16,8 @@ const template = require("./template.js");
 const qrcode = require("./vendor/qrcode.js");   // qrcode-generator 1.4.4 (MIT, Kazuhiko Arase)
 const skillFiles = require("./skillfiles.js");   // links, checks and hovers for the skill's own files (#9)
 const codeHelp = require("./codehelp.js");   // go to definition, hover, completion – asked of Emkay (#10)
+const debugAdapter = require("./debugadapter.js");   // Debug the skill in Emkay (#13)
+const debugListeners = new Set();   // Emkay's debugger events (stopped, continued …), for the debug adapter
 let refreshSkillFiles = () => {};
 let warmCodeHelp = () => {};
 
@@ -323,6 +325,9 @@ class Panel {
         if (w) m.ok ? w.resolve(m.result) : w.reject(new Error(m.error));
         break;
       }
+      case "debug":
+        for (const fn of debugListeners) fn(m);
+        break;
       case "log": {
         const r = m.record;
         if (!r) break;
@@ -2092,6 +2097,13 @@ function activate(context) {
   reg("emkay.suggestChanges", () => suggestChanges());
   reg("emkay.keepSkill", () => keepSkill());
   reg("emkay.openInCodespaces", () => openInCodespaces(context));
+  debugAdapter.register(context, {
+    findSkill,
+    run: () => run(context, { quiet: true }),
+    op: async (op, args) => { if (!panel) await run(context, { quiet: true }); return panel.op(op, args); },
+    onEvent: (fn) => { debugListeners.add(fn); return () => debugListeners.delete(fn); },
+    out: (text) => { out.appendLine(text); out.show(true); },
+  });
   reg("emkay.setupPython", async () => offerPython(context, await findSkill(), { asked: true }));
   // Help (emkay-voice/dev#3): dev.emkay.ai's help, in VS Code's language
   reg("emkay.help", () => vscode.env.openExternal(vscode.Uri.parse(

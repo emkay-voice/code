@@ -8,3 +8,4 @@ template.js
 vendor/**
 skillfiles.js
 codehelp.js
+debugadapter.js

@@ -198,5 +198,15 @@
   "Make a .venv": "Sortu .venv bat",
   "Reopen in Container": "Berrireki edukiontzian",
   "Go to definition, completion and the tests need Python with the skill's packages (ovos-workshop …). Make a .venv in the skill's folder?": "Definiziora joateko, osatzeko eta probetarako, skillaren paketeak dituen Python behar da (ovos-workshop …). .venv bat sortu skillaren karpetan?",
-  "The .venv is being made in the terminal (a minute or two). VS Code uses it for this skill from now on.": ".venv terminalean sortzen ari da (minutu bat edo bi). Hemendik aurrera VS Code-k skill honetarako erabiltzen du."
+  "The .venv is being made in the terminal (a minute or two). VS Code uses it for this skill from now on.": ".venv terminalean sortzen ari da (minutu bat edo bi). Hemendik aurrera VS Code-k skill honetarako erabiltzen du.",
+  "Open a skill first.": "Ireki skill bat lehenik.",
+  "This browser can't pause Emkay (it needs JSPI: Chrome or Edge, or a newer Firefox or Safari). Breakpoints are passed and noted; Emkay: Evaluate in the skill… still works.": "Nabigatzaile honek ezin du Emkay pausatu (JSPI behar du: Chrome edo Edge, edo Firefox edo Safari berriagoa). Eten-puntuak saltatu eta idatzi egiten dira; Emkay: Ebaluatu skillean… dabil oraindik.",
+  "Only the skill's own files can stop in Emkay.": "Skillaren fitxategiak bakarrik gelditu daitezke Emkayn.",
+  "Say or type something to the skill – it stops at your breakpoints.": "Esan edo idatzi zerbait skillari – zure eten-puntuetan gelditzen da.",
+  "Locals": "Lokalak",
+  "Globals": "Globalak",
+  "Set a breakpoint – Emkay stops there.": "Jarri eten-puntu bat – Emkay han gelditzen da.",
+  "Debug the skill in Emkay": "Araztu skilla Emkayn",
+  "Evaluate in the skill": "Ebaluatu skillean",
+  "A Python expression – self is your running skill, e.g. self.settings": "Python adierazpen bat – self martxan dagoen zure skilla da, adib. self.settings"
 }

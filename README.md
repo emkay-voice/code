@@ -51,6 +51,10 @@ clicks that install Emkay Code in vscode.dev, then you're writing a skill.
 - **Go to definition and completion in the browser** – with Emkay running,
   F12, hover, completion and parameter hints ask Emkay, whose Python has
   the skill's packages (ovos-workshop …) in the versions it runs with.
+- **Debug the skill in Emkay** – F5: breakpoints, stepping and the
+  variables, for the skill as it runs in Emkay, in vscode.dev too (Chrome,
+  Edge). **Emkay: Evaluate in the skill…** looks at `self.settings` and
+  friends without stopping it.
 - **The full setup when you want it** – **Emkay: Open the skill in
   Codespaces** (Pylance, tests and debugging in the template's dev
   container), or on a PC **Emkay: Set up Python for this skill…** (a

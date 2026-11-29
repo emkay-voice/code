@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0
+
+- **Debug the skill in Emkay** (#13): breakpoints, step over/in/out, the variables and watch – VS Code's own debugger, for the skill as it runs in the Emkay panel, also in vscode.dev. F5 (or **Emkay: Debug the skill in Emkay**), set a breakpoint, say the sentence to Emkay, and it stops on your line; the DEV badge in Emkay says where. Emkay follows only the skill's own files, so OpenVoiceOS keeps its speed. Stopping needs JSPI in the browser (Chrome and Edge; newer Firefox and Safari) – without it, breakpoints are passed and noted.
+- **Emkay: Evaluate in the skill…** – a Python expression with `self` the running skill (`self.settings`, `self.lang` …), without stopping it.
+- The templates' `launch.json` has **Debug the skill in Emkay** first, so F5 works in the browser too.
+
 ## 0.7.0
 
 - **Go to definition, hover, completion and parameter hints in the browser** (#10). vscode.dev has no Python environment, but the Emkay panel next to the code has one – ovos-workshop and the rest, in exactly the versions the skill runs with. So with Emkay running, Emkay Code asks it, and Jedi answers there: F12 on `OVOSSkill` opens ovos-workshop's own source (read-only), `self.` lists what a skill has, and `speak_dialog(` shows its parameters. Jedi is only fetched the first time, and only in Emkay's dev mode. In VS Code on a PC with Pylance, Pylance does this as before.

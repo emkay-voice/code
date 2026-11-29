@@ -36,5 +36,9 @@
   "cmd.suggestChanges": "Proposer mes modifications à l'original…",
   "cmd.keepSkill": "Mettre la skill à l'abri…",
   "cmd.openInCodespaces": "Ouvrir la skill dans Codespaces",
-  "cmd.setupPython": "Configurer Python pour cette skill…"
+  "cmd.setupPython": "Configurer Python pour cette skill…",
+  "cmd.debug": "Déboguer la skill dans Emkay",
+  "cmd.evaluate": "Évaluer dans la skill…",
+  "dbg.name": "Déboguer la skill dans Emkay",
+  "dbg.description": "Points d'arrêt dans la skill qui tourne dans le panneau Emkay"
 }
