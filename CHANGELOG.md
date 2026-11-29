@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1
+
+- Opening another skill kept in the browser closes the last one's files, as opening another folder would.
+- code.emkay.ai installs Emkay Code from vscode.dev's Extensions view now (a profile of its own doesn't stick in vscode.dev); the README says so, and its icon shows on the Marketplace.
+
 ## 0.4.0
 
 - **Emkay: Open the skill you came with** (#5). The Emkay store, See my skill and Emkay Blocks send you to code.emkay.ai with the skill on the clipboard (vscode.dev can't hand an extension a link). Here, the button in the status bar (for a few minutes after the start), the welcome or the command opens it: a skill from GitHub is fetched without an account, from its public repository, into your own copy in the browser; a skill from Blocks opens as before. In VS Code on a PC, a skill from GitHub is cloned with git.

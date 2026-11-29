@@ -1344,6 +1344,10 @@ async function openBrowserFolder(context, uri, open = null) {
     await vscode.commands.executeCommand("workbench.action.closeFolder");
     return;
   }
+  // another browser skill's files go: one skill at a time, as with a folder
+  const others = vscode.window.tabGroups.all.flatMap((g) => g.tabs)
+    .filter((tab) => tab.input?.uri?.scheme === SCHEME && !tab.input.uri.path.startsWith(uri.path + "/"));
+  if (others.length) await vscode.window.tabGroups.close(others).then(undefined, () => {});
   await setBrowserRoot(context, uri);
   if (open === null) {   // its __init__.py, unless told which files (or none)
     const skill = await findSkill();

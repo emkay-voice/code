@@ -1,4 +1,4 @@
-# <img src='media/icon.png' width='50' height='50' style='vertical-align:bottom'/> Emkay Code
+# <img src='https://raw.githubusercontent.com/emkay-voice/code/main/media/icon.png' width='50' height='50' style='vertical-align:bottom'/> Emkay Code
 
 Write an [OpenVoiceOS](https://openvoiceos.org) skill and talk to it a
 second later. [Emkay](https://emkay.ai) – a full OpenVoiceOS that runs in a
@@ -7,8 +7,8 @@ every time you save. Works in VS Code on your PC, in Codespaces, and in the
 browser: [vscode.dev](https://vscode.dev) and github.dev.
 
 **👉 Getting started, step by step: <https://dev.emkay.ai/code>** – or
-just go to **<https://code.emkay.ai>**: vscode.dev with an Emkay profile
-(Emkay Code and a few calm settings), one click and you're writing a skill.
+just go to **<https://code.emkay.ai>**: the first time it shows the three
+clicks that install Emkay Code in vscode.dev, then you're writing a skill.
 
 ## What it does
 
