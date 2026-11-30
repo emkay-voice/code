@@ -208,5 +208,10 @@
   "Set a breakpoint – Emkay stops there.": "Setz einen Haltepunkt – Emkay hält dort an.",
   "Debug the skill in Emkay": "Den Skill in Emkay debuggen",
   "Evaluate in the skill": "Im Skill auswerten",
-  "A Python expression – self is your running skill, e.g. self.settings": "Ein Python-Ausdruck – self ist dein laufender Skill, z. B. self.settings"
+  "A Python expression – self is your running skill, e.g. self.settings": "Ein Python-Ausdruck – self ist dein laufender Skill, z. B. self.settings",
+  "What happened?": "Was ist passiert?",
+  "Your skill answered": "Dein Skill hat geantwortet",
+  "not your skill": "nicht dein Skill",
+  "Nobody understood it": "Niemand hat es verstanden",
+  "Something went wrong": "Etwas ist schiefgelaufen"
 }

@@ -208,5 +208,10 @@
   "Set a breakpoint – Emkay stops there.": "Jarri eten-puntu bat – Emkay han gelditzen da.",
   "Debug the skill in Emkay": "Araztu skilla Emkayn",
   "Evaluate in the skill": "Ebaluatu skillean",
-  "A Python expression – self is your running skill, e.g. self.settings": "Python adierazpen bat – self martxan dagoen zure skilla da, adib. self.settings"
+  "A Python expression – self is your running skill, e.g. self.settings": "Python adierazpen bat – self martxan dagoen zure skilla da, adib. self.settings",
+  "What happened?": "Zer gertatu da?",
+  "Your skill answered": "Zure skillak erantzun du",
+  "not your skill": "ez zure skilla",
+  "Nobody understood it": "Inork ez du ulertu",
+  "Something went wrong": "Zerbaitek huts egin du"
 }
