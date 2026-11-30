@@ -259,6 +259,11 @@ class Panel {
       placeholder: t("Type what you would say, and press Enter"),
       starting: t("Emkay is starting – the first time takes a few minutes (it downloads OpenVoiceOS into this browser). Tap Start when it shows."),
       send: t("Send"),
+      happened: t("What happened?"),
+      yours: t("Your skill answered"),
+      other: t("not your skill"),
+      unmatched: t("Nobody understood it"),
+      error: t("Something went wrong"),
     };
     return `<!DOCTYPE html><html><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src ${origin}; style-src 'unsafe-inline'; script-src 'nonce-${nonce}';">
@@ -271,15 +276,58 @@ class Panel {
     background: var(--vscode-input-background, #222); color: var(--vscode-input-foreground, #eee); font: inherit; }
   button { padding: 7px 14px; border: 0; border-radius: 6px; background: #22a7f0; color: #001018; font-weight: 600; cursor: pointer; }
   #note { padding: 4px 10px 8px; color: #8aa; font-size: 12px; background: var(--vscode-sideBar-background, #181818); }
+  /* What happened? (emkay-voice/code#15): how each question went, newest first; a tap unfolds the way */
+  #happened { background: var(--vscode-sideBar-background, #181818); padding: 0 10px 8px; max-height: 32vh; overflow-y: auto; }
+  #happened > summary { cursor: pointer; color: #8aa; font-size: 12px; padding: 2px 0 6px; }
+  #hlist details { border-left: 3px solid #4ade80; padding: 2px 8px; margin: 4px 0; font-size: 12px; color: #bbb; }
+  #hlist details.yours { color: #7ee0a0; }
+  #hlist details.unmatched { border-color: #f0b429; color: #f0b429; }
+  #hlist details.error { border-color: #f08a8a; color: #f08a8a; }
+  #hlist summary { cursor: pointer; }
+  #hlist pre { margin: 4px 0; white-space: pre-wrap; font: 11px var(--vscode-editor-font-family, monospace); color: #aaa; }
 </style></head><body>
 <iframe id="emkay" src="${url}" allow="autoplay; microphone; fullscreen; screen-wake-lock"></iframe>
 <form id="f"><input id="q" placeholder="${L.placeholder}" autocomplete="off"><button>${L.send}</button></form>
 <div id="note">${L.starting}</div>
+<details id="happened" open hidden><summary>${L.happened}</summary><div id="hlist"></div></details>
 <script nonce="${nonce}">
   const vscode = acquireVsCodeApi();
   const frame = document.getElementById("emkay");
   const ORIGIN = ${JSON.stringify(origin)};
   let ready = false;
+  const L = ${JSON.stringify(L)};
+  // What happened? – the activity since the last question, and the skill being worked on
+  let turn = [], mine = "";
+  const short = (id) => String(id || "").replace(/\\.[^.]+$/, "");
+  function step(ev) {
+    const d = ev.data || {};
+    switch (ev.type) {
+      case "recognizer_loop:utterance": return "💬 “" + (d.utterances || [""])[0] + "”";
+      case "ovos.intent.matched": return "🎯 " + short(d.skill_id) + ": " + String(d.intent_name || "").split(":").pop().replace(/\\.intent$/, "") + (d.pipeline_id ? "  (" + d.pipeline_id + ")" : "");
+      case "question:query.response": return d.answer && !d.searching ? "📥 " + short(d.skill_id) : "";
+      case "question:action": return "🏆 " + short(d.skill_id);
+      case "complete_intent_failure": case "ovos.intent.unmatched": return "✗ —";
+      case "mycroft.skill.handler.error": return "✗ " + (ev.skill_id || d.name || "") + ": " + (d.exception || d.error || "");
+      case "speak": case "ovos.utterance.speak": return "🗣 “" + (d.utterance || "") + "”";
+      default: return /^ovos\\.skills\\.fallback\\..*\\.start$/.test(ev.type) ? "↪ " + ev.type.slice(21, -6) : "";
+    }
+  }
+  function happened(q) {
+    const yours = !!mine && short(q.by && q.by.skill) === short(mine);
+    const mark = { answered: "✓", unmatched: "?", error: "✗" }[q.outcome] || "·";
+    const who = q.outcome !== "answered" ? L[q.outcome] : yours ? L.yours : (q.by_text || "") + (mine ? " – " + L.other : "");
+    const box = document.createElement("details");
+    box.className = q.outcome + (yours ? " yours" : "");
+    const sum = document.createElement("summary");
+    sum.textContent = mark + " “" + (q.text || "") + "” – " + who + (q.seconds != null ? " · " + (+q.seconds).toFixed(1) + " s" : "");
+    const pre = document.createElement("pre");
+    pre.textContent = turn.map(step).filter(Boolean).join("\\n");
+    box.append(sum, pre);
+    const list = document.getElementById("hlist");
+    list.prepend(box);
+    while (list.children.length > 30) list.lastChild.remove();
+    document.getElementById("happened").hidden = false;
+  }
   // Emkay cannot write first: it learns our origin from our first message
   const hello = setInterval(() => frame.contentWindow.postMessage({ emkayDev: 1, op: "hello" }, ORIGIN), 1000);
   addEventListener("message", (e) => {
@@ -287,7 +335,13 @@ class Panel {
       if (e.data.op === "hello" && e.data.ready && !ready) {
         ready = true; clearInterval(hello); document.getElementById("note").hidden = true;
       }
+      if (e.data.op === "activity") {
+        if (e.data.event && e.data.event.type === "recognizer_loop:utterance") turn = [];
+        turn.push(e.data.event || {});
+      } else if (e.data.op === "happened") happened(e.data);
       vscode.postMessage(e.data);
+    } else if (e.data && e.data.mine !== undefined) {
+      mine = e.data.mine;
     } else if (e.data && e.data.hint) {
       document.getElementById("q").placeholder = e.data.hint;
     } else if (e.data && e.data.toEmkay) {
@@ -328,6 +382,15 @@ class Panel {
       case "debug":
         for (const fn of debugListeners) fn(m);
         break;
+      case "happened": {
+        // how a question went, in the output too (code#15)
+        const yours = !!lastRun && String(m.by?.skill || "").replace(/\.[^.]+$/, "") === lastRun.skillId.replace(/\.[^.]+$/, "");
+        const mark = { answered: "✓", unmatched: "?", error: "✗" }[m.outcome] || "·";
+        const who = m.outcome === "unmatched" ? t("Nobody understood it") : m.outcome === "error" ? t("Something went wrong")
+          : yours ? t("Your skill answered") : `${m.by_text || ""}${lastRun ? ` – ${t("not your skill")}` : ""}`;
+        out.appendLine(`${mark}  ${who}${m.seconds != null ? ` · ${(+m.seconds).toFixed(1)} s` : ""}`);
+        break;
+      }
       case "log": {
         const r = m.record;
         if (!r) break;
@@ -405,6 +468,7 @@ async function run(context, { quiet = false } = {}) {
     const r = await p.op("load", { skillId: skill.skillId, files, requirements: skill.requirements,
                                     kind: skill.kind, entry: skill.entry });
     lastRun = { skillId: skill.skillId, ok: r.ok };
+    p.view.webview.postMessage({ mine: skill.skillId });   // What happened? marks it
     for (const line of r.log || []) out.appendLine("   " + line);
     if (r.ok && skill.kind === "plugin") {
       out.appendLine(t("✓ {0} runs in Emkay ({1} s). It handles: {2}", skill.skillId, r.seconds, (r.listens || []).join(", ") || "–"));

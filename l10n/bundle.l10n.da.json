@@ -208,5 +208,10 @@
   "Set a breakpoint – Emkay stops there.": "Sæt et breakpoint – Emkay stopper der.",
   "Debug the skill in Emkay": "Debug skillen i Emkay",
   "Evaluate in the skill": "Evaluer i skillen",
-  "A Python expression – self is your running skill, e.g. self.settings": "Et Python-udtryk – self er din kørende skill, fx self.settings"
+  "A Python expression – self is your running skill, e.g. self.settings": "Et Python-udtryk – self er din kørende skill, fx self.settings",
+  "What happened?": "Hvad skete der?",
+  "Your skill answered": "Din skill svarede",
+  "not your skill": "ikke din skill",
+  "Nobody understood it": "Ingen forstod det",
+  "Something went wrong": "Noget gik galt"
 }

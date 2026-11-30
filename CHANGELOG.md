@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0
+
+- **What happened?** under Emkay in its panel (#15): when a question is done, a line says how it went – **✓ Your skill answered** in green, or who answered instead (*Date time answered – not your skill*), **? Nobody understood it** or **✗ Something went wrong** – and how long it took. A tap unfolds the way it took: heard, understood (skill, intent, pipeline stage), fallbacks tried, answered. The same line goes to the Emkay output. It needs an Emkay from emkay-voice/emkay#157 on (app.emkay.ai has it).
+
 ## 0.8.0
 
 - **Debug the skill in Emkay** (#13): breakpoints, step over/in/out, the variables and watch – VS Code's own debugger, for the skill as it runs in the Emkay panel, also in vscode.dev. F5 (or **Emkay: Debug the skill in Emkay**), set a breakpoint, say the sentence to Emkay, and it stops on your line; the DEV badge in Emkay says where. Emkay follows only the skill's own files, so OpenVoiceOS keeps its speed. Stopping needs JSPI in the browser (Chrome and Edge; newer Firefox and Safari) – without it, breakpoints are passed and noted.
