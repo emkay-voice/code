@@ -213,5 +213,8 @@
   "Your skill answered": "Zure skillak erantzun du",
   "not your skill": "ez zure skilla",
   "Nobody understood it": "Inork ez du ulertu",
-  "Something went wrong": "Zerbaitek huts egin du"
+  "Something went wrong": "Zerbaitek huts egin du",
+  "room": "gela",
+  "{0} in {1}": "{0} – {1}",
+  "scene": "eszena"
 }

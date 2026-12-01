@@ -213,5 +213,8 @@
   "Your skill answered": "Votre skill a répondu",
   "not your skill": "pas votre skill",
   "Nobody understood it": "Personne ne l'a compris",
-  "Something went wrong": "Un problème est survenu"
+  "Something went wrong": "Un problème est survenu",
+  "room": "pièce",
+  "{0} in {1}": "{0} dans {1}",
+  "scene": "scène"
 }
