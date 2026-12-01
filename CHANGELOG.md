@@ -1,5 +1,9 @@
 # Changelog
 
+## Next
+
+- **Your house's names** (emkay-voice/blocks#51): with Emkay connected to an Emkay Home, a string on a line about the home offers the house's rooms, devices and scenes. Needs the `home` op from emkay-voice/emkay#159.
+
 ## 0.9.0
 
 - **What happened?** under Emkay in its panel (#15): when a question is done, a line says how it went – **✓ Your skill answered** in green, or who answered instead (*Date time answered – not your skill*), **? Nobody understood it** or **✗ Something went wrong** – and how long it took. A tap unfolds the way it took: heard, understood (skill, intent, pipeline stage), fallbacks tried, answered. The same line goes to the Emkay output. It needs an Emkay from emkay-voice/emkay#157 on (app.emkay.ai has it).

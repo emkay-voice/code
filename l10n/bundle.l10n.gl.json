@@ -213,5 +213,8 @@
   "Your skill answered": "Respondeu a túa skill",
   "not your skill": "non a túa skill",
   "Nobody understood it": "Ninguén o entendeu",
-  "Something went wrong": "Algo saíu mal"
+  "Something went wrong": "Algo saíu mal",
+  "room": "habitación",
+  "{0} in {1}": "{0} en {1}",
+  "scene": "escena"
 }

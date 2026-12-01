@@ -213,5 +213,8 @@
   "Your skill answered": "Respondió tu skill",
   "not your skill": "no tu skill",
   "Nobody understood it": "Nadie lo entendió",
-  "Something went wrong": "Algo salió mal"
+  "Something went wrong": "Algo salió mal",
+  "room": "habitación",
+  "{0} in {1}": "{0} en {1}",
+  "scene": "escena"
 }

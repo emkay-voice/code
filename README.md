@@ -71,6 +71,10 @@ clicks that install Emkay Code in vscode.dev, then you're writing a skill.
   needs imported go in at the top of the file, where they aren't yet. The
   snippets are made from the blocks themselves (blocks.emkay.ai/snippets.json),
   with their names and descriptions in VS Code's language.
+- **Your house's names** – when Emkay is connected to an Emkay Home, a
+  string on a line about the home (`_home_set(self, "`, `ovos.home.find` …)
+  offers the house's rooms, devices and scenes, the way the house calls
+  them – so the home snippets get a name that is really there.
 - **Emkay: Run the skill in Emkay** (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd>,
   or ▷ in the editor title) – Emkay opens in a panel next to the code and
   loads the skill from its files, the way ovos-core loads a skill from a

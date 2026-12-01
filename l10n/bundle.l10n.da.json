@@ -213,5 +213,8 @@
   "Your skill answered": "Din skill svarede",
   "not your skill": "ikke din skill",
   "Nobody understood it": "Ingen forstod det",
-  "Something went wrong": "Noget gik galt"
+  "Something went wrong": "Noget gik galt",
+  "room": "rum",
+  "{0} in {1}": "{0} i {1}",
+  "scene": "scene"
 }

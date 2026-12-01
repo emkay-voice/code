@@ -2117,6 +2117,45 @@ class BlockSnippets {
   }
 }
 
+// The house's names (emkay-voice/blocks#51): when Emkay talks to an Emkay
+// Home, a string on a line about the home ("_home_set(self, \"…", ovos.home.find
+// …) offers its rooms, devices and scenes – what the house calls them.
+let houseNames = { at: 0, names: null };
+async function houseNamesNow() {
+  if (!panel || !panel.ready) return null;
+  if (Date.now() - houseNames.at > 60000) {
+    let names = null;
+    try { names = await panel.op("home"); } catch { names = null; }
+    houseNames = { at: Date.now(), names };
+  }
+  return houseNames.names;
+}
+
+class HouseNames {
+  async provideCompletionItems(doc, pos) {
+    const line = doc.lineAt(pos.line).text, before = line.slice(0, pos.character);
+    if (!/home/i.test(line)) return [];
+    const open = before.match(/(["'])([^"']*)$/);
+    if (!open) return [];
+    const house = await houseNamesNow();
+    if (!house) return [];
+    const range = new vscode.Range(pos.line, pos.character - open[2].length, pos.line, pos.character);
+    const item = (name, kind, detail, sort) => {
+      const i = new vscode.CompletionItem({ label: name, description: detail }, kind);
+      i.range = range;
+      i.sortText = `${sort}${name.toLowerCase()}`;
+      i.detail = `Emkay Home – ${detail}`;
+      return i;
+    };
+    return [
+      ...(house.rooms || []).map((r) => item(r, vscode.CompletionItemKind.Folder, t("room"), 0)),
+      ...(house.devices || []).map((d) => item(d.name, vscode.CompletionItemKind.Value,
+        d.room ? t("{0} in {1}", d.kind, d.room) : d.kind, 1)),
+      ...(house.scenes || []).map((n) => item(n, vscode.CompletionItemKind.Event, t("scene"), 2)),
+    ];
+  }
+}
+
 function activate(context) {
   // first of all: emkay:/ must be there before VS Code opens a browser skill's files
   const store = vscode.Uri.joinPath(context.globalStorageUri, "skills");
@@ -2153,6 +2192,7 @@ function activate(context) {
   reg("emkay.insertBlock", () => insertBlock());
   // every block as a snippet: "emkay-…" in a skill's Python (emkay-voice/blocks#40)
   context.subscriptions.push(vscode.languages.registerCompletionItemProvider({ language: "python" }, new BlockSnippets(context), "-"));
+  context.subscriptions.push(vscode.languages.registerCompletionItemProvider({ language: "python" }, new HouseNames(), "\"", "'"));
   reg("emkay.saveToComputer", () => saveToComputer(context));
   reg("emkay.openBrowserSkill", () => openBrowserSkill(context));
   reg("emkay.browserNewFile", (dir) => newBrowserFile(dir));

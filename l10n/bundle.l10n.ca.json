@@ -213,5 +213,8 @@
   "Your skill answered": "Ha respost la teva skill",
   "not your skill": "no la teva skill",
   "Nobody understood it": "Ningú ho ha entès",
-  "Something went wrong": "Alguna cosa ha fallat"
+  "Something went wrong": "Alguna cosa ha fallat",
+  "room": "habitació",
+  "{0} in {1}": "{0} a {1}",
+  "scene": "escena"
 }
