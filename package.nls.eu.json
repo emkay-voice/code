@@ -40,5 +40,9 @@
   "cmd.debug": "Araztu skilla Emkayn",
   "cmd.evaluate": "Ebaluatu skillean…",
   "dbg.name": "Araztu skilla Emkayn",
-  "dbg.description": "Eten-puntuak Emkay panelean dabilen skillean"
+  "dbg.description": "Eten-puntuak Emkay panelean dabilen skillean",
+  "cmd.connectHouse": "Konektatu zure Emkay Home-ra…",
+  "cmd.sendToHouse": "Bidali skilla etxera",
+  "cmd.disconnectHouse": "Deskonektatu Emkay Home-tik",
+  "cmd.house": "Emkay Home"
 }

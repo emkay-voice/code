@@ -40,5 +40,9 @@
   "cmd.debug": "Esegui il debug della skill in Emkay",
   "cmd.evaluate": "Valuta nella skill…",
   "dbg.name": "Esegui il debug della skill in Emkay",
-  "dbg.description": "Breakpoint nella skill che gira nel pannello di Emkay"
+  "dbg.description": "Breakpoint nella skill che gira nel pannello di Emkay",
+  "cmd.connectHouse": "Collegati al tuo Emkay Home…",
+  "cmd.sendToHouse": "Invia la skill alla casa",
+  "cmd.disconnectHouse": "Scollega da Emkay Home",
+  "cmd.house": "Emkay Home"
 }

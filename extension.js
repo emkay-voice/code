@@ -17,6 +17,7 @@ const qrcode = require("./vendor/qrcode.js");   // qrcode-generator 1.4.4 (MIT, 
 const skillFiles = require("./skillfiles.js");   // links, checks and hovers for the skill's own files (#9)
 const codeHelp = require("./codehelp.js");   // go to definition, hover, completion – asked of Emkay (#10)
 const debugAdapter = require("./debugadapter.js");   // Debug the skill in Emkay (#13)
+const house = require("./emkayhouse.js");   // Connect to your Emkay Home: its home while you try, Send to the house
 const debugListeners = new Set();   // Emkay's debugger events (stopped, continued …), for the debug adapter
 let refreshSkillFiles = () => {};
 let warmCodeHelp = () => {};
@@ -27,6 +28,7 @@ const t = (msg, ...args) => vscode.l10n.t(msg, ...args);
 /** @type {vscode.OutputChannel} */ let busOut;
 /** @type {Panel | null} */ let panel = null;
 /** @type {vscode.StatusBarItem} */ let status;
+/** @type {vscode.StatusBarItem} */ let houseStatus;
 /** @type {vscode.TestController} */ let tests;
 let lastRun = null;   // {skillId, ok} of the last load
 let toldTests = false;   // the "your tests are in the Testing view" note, once a session
@@ -371,6 +373,7 @@ class Panel {
           for (const r of this.readyWaiters.splice(0)) r();
           setStatus();
           warmCodeHelp();
+          houseToPanel();
         }
         break;
       case "result": {
@@ -439,6 +442,7 @@ function openPanel(context) {
 function onBus(raw) {
   let msg;
   try { msg = JSON.parse(raw); } catch { return; }
+  if (msg.type === "emkay.dev.house.ask") return void askHouse(msg.data || {});
   if (msg.type === "speak" || msg.type === "ovos.utterance.speak") {
     out.appendLine(`🗣  Emkay: ${msg.data?.utterance ?? ""}`);
   } else if (msg.type === "recognizer_loop:utterance") {
@@ -2122,13 +2126,116 @@ class BlockSnippets {
 // …) offers its rooms, devices and scenes – what the house calls them.
 let houseNames = { at: 0, names: null };
 async function houseNamesNow() {
-  if (!panel || !panel.ready) return null;
+  if (!house.connected() && (!panel || !panel.ready)) return null;
   if (Date.now() - houseNames.at > 60000) {
     let names = null;
-    try { names = await panel.op("home"); } catch { names = null; }
+    // Emkay Code connected to a house asks it; else the panel's Emkay, if it is paired with one
+    try { names = house.connected() ? await house.names() : await panel.op("home"); } catch { names = null; }
     houseNames = { at: Date.now(), names };
   }
   return houseNames.names;
+}
+
+// ---------------------------------------------------- Emkay Home (emkayhouse.js)
+
+/** The panel's Emkay asks the house's home through us while we are connected (web/dev.js house ops). */
+let houseEventsOff = null;
+function houseToPanel() {
+  if (!panel || !panel.ready || !house.connected()) return;
+  panel.op("house", { on: true }).then(() => out.appendLine("🏠 " + t("The home is your Emkay Home's ({0}) while you try the skill.", house.info().name)),
+    () => {});
+  if (!houseEventsOff) {
+    houseEventsOff = house.onEvent((ev) => {
+      if (panel && panel.ready && ev && ev.type) panel.op("house_event", { type: ev.type, data: ev.data || {} }).catch(() => {});
+    });
+  }
+}
+
+/** One of the home's questions from the panel's Emkay: to the house, its answer back. */
+async function askHouse({ id, type, data }) {
+  if (!id || !panel) return;
+  const answer = house.connected() ? await house.ask(type, data || {}) : { ok: false, error: "house_unreachable" };
+  if (answer && answer.ok === false) out.appendLine(`🏠 ${type}: ${answer.error}`);
+  panel.op("house_answer", { id, data: answer }).catch(() => {});
+}
+
+function setHouseStatus() {
+  if (!houseStatus) return;
+  houseNames = { at: 0, names: null };
+  if (house.connected()) {
+    houseStatus.text = `$(home) ${house.info().name}`;
+    houseStatus.tooltip = t("Emkay Code is connected to your Emkay Home ({0}). Click for more.", house.info().name);
+  } else {
+    houseStatus.text = "$(home)";
+    houseStatus.tooltip = t("Connect to your Emkay Home…");
+  }
+  houseStatus.command = "emkay.house";
+  houseStatus.show();
+}
+
+/** The house in the status bar: what you can do with it. */
+async function houseMenu() {
+  if (!house.connected()) return house.connect();
+  const send = t("Send the skill to the house"), page = t("Open the house's page"), again = t("Connect to another Emkay Home…"),
+    off = t("Disconnect");
+  const pick = await vscode.window.showQuickPick([send, page, again, off], { title: `Emkay Home – ${house.info().name}` });
+  if (pick === send) return sendToHouse();
+  if (pick === page) return vscode.env.openExternal(vscode.Uri.parse(house.info().url));
+  if (pick === again) return house.connect();
+  if (pick === off) return house.disconnect();
+}
+
+/** Every file of the skill's repository a house needs to install it: text as text, the rest as {b64}. */
+async function repoFiles(root) {
+  const files = {};
+  let total = 0;
+  const skip = new Set(["node_modules", "venv", ".venv", "build", "dist", "__pycache__", "tests", "test", "docs"]);
+  const dec = new TextDecoder("utf-8", { fatal: true });
+  async function walk(dir, rel) {
+    for (const [name, type] of await vscode.workspace.fs.readDirectory(dir)) {
+      if (name.startsWith(".") || name.endsWith(".egg-info") || (type & vscode.FileType.Directory && skip.has(name))) continue;
+      const uri = vscode.Uri.joinPath(dir, name);
+      const path = rel ? `${rel}/${name}` : name;
+      if (type & vscode.FileType.Directory) await walk(uri, path);
+      else if (type & vscode.FileType.File) {
+        const bytes = await vscode.workspace.fs.readFile(uri);
+        total += bytes.length;
+        if (total > 8e6) throw new Error(t("The skill is over 8 MB – too big for the house; leave big files out of it."));
+        try { files[path] = dec.decode(bytes); } catch { files[path] = { b64: base64(bytes) }; }
+      }
+    }
+  }
+  await walk(root, "");
+  return files;
+}
+
+/** Emkay: Send the skill to the house – it is installed in the house's OpenVoiceOS. */
+async function sendToHouse() {
+  if (!house.connected()) {
+    const go = t("Connect to your Emkay Home…");
+    if (await vscode.window.showInformationMessage(t("Connect to your Emkay Home first."), go) === go) await house.connect();
+    return;
+  }
+  const skill = await findSkill();
+  if (!skill) return void vscode.window.showWarningMessage(t("There is no skill in this folder yet."));
+  const pyproject = (await readText(vscode.Uri.joinPath(skill.root, "pyproject.toml"))) || "";
+  const named = (pyproject.match(/^name\s*=\s*["']([^"']+)["']/m) || [])[1] || skill.root.path.split("/").pop();
+  const name = named.toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^[^a-z0-9]+/, "").slice(0, 80) || "skill";
+  const yes = t("Send");
+  const pick = await vscode.window.showInformationMessage(
+    t("Send {0} to {1}? The house installs it in its OpenVoiceOS, which starts again for it (a minute or two).", name, house.info().name),
+    { modal: true }, yes);
+  if (pick !== yes) return;
+  try {
+    await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title: t("Sending {0} to the house…", name) }, async () => {
+      const files = await repoFiles(skill.root);
+      const got = await house.sendSkill(name, files);
+      out.appendLine(`🏠 ${t("Sent to the house")}: ${name}${got && got.skill_id ? ` (${got.skill_id})` : ""}`);
+    });
+    vscode.window.showInformationMessage(t("{0} is in the house – it's ready when the house's OpenVoiceOS has started again.", name));
+  } catch (e) {
+    vscode.window.showErrorMessage(t("The house didn't take it: {0}", e.message || String(e)));
+  }
 }
 
 class HouseNames {
@@ -2187,6 +2294,14 @@ function activate(context) {
   reg("emkay.stop", () => stop());
   reg("emkay.showLog", () => out.show());
   reg("emkay.send", () => sendToEmkay(context));
+  // Emkay Home: connect, the house in the status bar, Send the skill to the house
+  houseStatus = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 48);
+  context.subscriptions.push(houseStatus, house.onDidChange(() => { setHouseStatus(); houseToPanel(); }));
+  house.init(context).then(setHouseStatus, () => {});
+  reg("emkay.connectHouse", () => house.connect());
+  reg("emkay.disconnectHouse", () => house.disconnect());
+  reg("emkay.sendToHouse", () => sendToHouse());
+  reg("emkay.house", () => houseMenu());
   reg("emkay.showInGallery", () => showInGallery());
   reg("emkay.addLanguage", () => addLanguage(context));
   reg("emkay.insertBlock", () => insertBlock());

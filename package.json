@@ -37,6 +37,7 @@
     "workspaceContains:**/locale/**/*.intent",
     "workspaceContains:**/locale/**/*.dialog",
     "onStartupFinished",
+    "onUri",
     "onDebugResolve:emkay",
     "onDebugInitialConfigurations",
     "onCommand:emkay.debug"
@@ -90,6 +91,28 @@
         "title": "%cmd.send%",
         "category": "Emkay",
         "icon": "$(device-mobile)"
+      },
+      {
+        "command": "emkay.connectHouse",
+        "title": "%cmd.connectHouse%",
+        "category": "Emkay",
+        "icon": "$(home)"
+      },
+      {
+        "command": "emkay.sendToHouse",
+        "title": "%cmd.sendToHouse%",
+        "category": "Emkay",
+        "icon": "$(home)"
+      },
+      {
+        "command": "emkay.disconnectHouse",
+        "title": "%cmd.disconnectHouse%",
+        "category": "Emkay"
+      },
+      {
+        "command": "emkay.house",
+        "title": "%cmd.house%",
+        "category": "Emkay"
       },
       {
         "command": "emkay.showInGallery",
@@ -224,6 +247,14 @@
         {
           "command": "emkay.setupPython",
           "when": "!isWeb"
+        },
+        {
+          "command": "emkay.sendToHouse",
+          "when": "emkay.isSkill"
+        },
+        {
+          "command": "emkay.house",
+          "when": "false"
         }
       ],
       "view/title": [
