@@ -71,10 +71,25 @@ clicks that install Emkay Code in vscode.dev, then you're writing a skill.
   needs imported go in at the top of the file, where they aren't yet. The
   snippets are made from the blocks themselves (blocks.emkay.ai/snippets.json),
   with their names and descriptions in VS Code's language.
-- **Your house's names** – when Emkay is connected to an Emkay Home, a
-  string on a line about the home (`_home_set(self, "`, `ovos.home.find` …)
-  offers the house's rooms, devices and scenes, the way the house calls
-  them – so the home snippets get a name that is really there.
+- **Emkay: Connect to your Emkay Home…** (or 🏠 in the status bar) – type
+  the house's address; its page opens in your browser, you sign in and
+  choose *Allow*, and you are back in VS Code, connected. The house lists
+  it with your Emkays as "Emkay Code": remove it there to take the access
+  back. Then:
+  - **The house's names** – a string on a line about the home
+    (`_home_set(self, "`, `ovos.home.find` …) offers the house's rooms,
+    devices and scenes, the way the house calls them.
+  - **The real home while you try** – the skill runs in the panel's Emkay,
+    but what it asks the home (`ovos.home.find`, `set`, `scene.activate` …)
+    goes to the house, and what happens in the home (a door opens, a button
+    is pressed) comes onto the panel's bus as it happens. So you try against
+    your own lights and doors without putting a half-made skill in the house.
+  - **Emkay: Send the skill to the house** – when it's ready: the house
+    installs it in its own OpenVoiceOS (which starts again for it).
+
+  On a PC, Code trusts the house's own certificate (checked against the
+  fingerprint its page shows). In vscode.dev, the browser must trust it
+  already – the house's welcome page shows how.
 - **Emkay: Run the skill in Emkay** (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd>,
   or ▷ in the editor title) – Emkay opens in a panel next to the code and
   loads the skill from its files, the way ovos-core loads a skill from a

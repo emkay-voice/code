@@ -40,5 +40,9 @@
   "cmd.debug": "Den Skill in Emkay debuggen",
   "cmd.evaluate": "Im Skill auswerten…",
   "dbg.name": "Den Skill in Emkay debuggen",
-  "dbg.description": "Haltepunkte im Skill, der im Emkay-Panel läuft"
+  "dbg.description": "Haltepunkte im Skill, der im Emkay-Panel läuft",
+  "cmd.connectHouse": "Mit deinem Emkay Home verbinden…",
+  "cmd.sendToHouse": "Den Skill ans Haus senden",
+  "cmd.disconnectHouse": "Vom Emkay Home trennen",
+  "cmd.house": "Emkay Home"
 }

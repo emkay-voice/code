@@ -20,6 +20,7 @@ ${wrap("./template.js", read("template.js"))}
 ${wrap("./skillfiles.js", read("skillfiles.js"))}
 ${wrap("./codehelp.js", read("codehelp.js"))}
 ${wrap("./debugadapter.js", read("debugadapter.js"))}
+${wrap("./emkayhouse.js", read("emkayhouse.js"))}
 ${wrap("./extension.js", read("extension.js"))}
 };
 const cache = {};

@@ -40,5 +40,9 @@
   "cmd.debug": "Depurar la skill en Emkay",
   "cmd.evaluate": "Evaluar en la skill…",
   "dbg.name": "Depurar la skill en Emkay",
-  "dbg.description": "Puntos de interrupción en la skill que corre en el panel de Emkay"
+  "dbg.description": "Puntos de interrupción en la skill que corre en el panel de Emkay",
+  "cmd.connectHouse": "Conectar con tu Emkay Home…",
+  "cmd.sendToHouse": "Enviar la skill a la casa",
+  "cmd.disconnectHouse": "Desconectar de Emkay Home",
+  "cmd.house": "Emkay Home"
 }

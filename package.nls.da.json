@@ -40,5 +40,9 @@
   "cmd.debug": "Debug skillen i Emkay",
   "cmd.evaluate": "Evaluer i skillen…",
   "dbg.name": "Debug skillen i Emkay",
-  "dbg.description": "Breakpoints i skillen, der kører i Emkay-panelet"
+  "dbg.description": "Breakpoints i skillen, der kører i Emkay-panelet",
+  "cmd.connectHouse": "Forbind til dit Emkay Home…",
+  "cmd.sendToHouse": "Send skillen til huset",
+  "cmd.disconnectHouse": "Afbryd forbindelsen til Emkay Home",
+  "cmd.house": "Emkay Home"
 }

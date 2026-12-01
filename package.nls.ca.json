@@ -40,5 +40,9 @@
   "cmd.debug": "Depura la skill a l'Emkay",
   "cmd.evaluate": "Avalua a la skill…",
   "dbg.name": "Depura la skill a l'Emkay",
-  "dbg.description": "Punts d'interrupció a la skill que funciona al tauler de l'Emkay"
+  "dbg.description": "Punts d'interrupció a la skill que funciona al tauler de l'Emkay",
+  "cmd.connectHouse": "Connecta amb el teu Emkay Home…",
+  "cmd.sendToHouse": "Envia la skill a la casa",
+  "cmd.disconnectHouse": "Desconnecta de l'Emkay Home",
+  "cmd.house": "Emkay Home"
 }

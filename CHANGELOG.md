@@ -2,6 +2,7 @@
 
 ## Next
 
+- **Emkay: Connect to your Emkay Home…** – sign in on the house's page and allow it; then the house's names in the editor, the house's real home while you try a skill in the panel (its questions go to the house, its events come back), and **Emkay: Send the skill to the house**. 🏠 in the status bar. Needs emkay-voice/emkay-home's #/code page and emkay-voice/emkay's `house` ops.
 - **Your house's names** (emkay-voice/blocks#51): with Emkay connected to an Emkay Home, a string on a line about the home offers the house's rooms, devices and scenes. Needs the `home` op from emkay-voice/emkay#159.
 
 ## 0.9.0
