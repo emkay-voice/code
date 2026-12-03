@@ -21,6 +21,7 @@
   "walk.test.description": "Les frases de prova de test/end2end/ s'envien a l'Emkay una a una; cadascuna ha d'arribar a la teva skill. Les mateixes proves que la botiga de l'Emkay i l'ovos-tui-client.\n[Prova-la](command:emkay.test)",
   "cfg.templates": "On troba *Emkay: Skill nova* les plantilles (`index.json` i un fitxer per plantilla). El genera [emkay-voice/dev](https://github.com/emkay-voice/dev) a partir del seu `templates.json`.",
   "cmd.send": "Envia al meu Emkay (codi QR)",
+  "cmd.installOnMy": "Instal·la en un dels meus Emkays…",
   "cmd.addLanguage": "Afegeix una llengua…",
   "cmd.help": "Obtén ajuda",
   "cmd.showInGallery": "Mostra a «Mira la meva skill» (dev.emkay.ai)",

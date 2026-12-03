@@ -566,18 +566,15 @@ async function unpushed(root) {
 }
 
 /**
- * Emkay: Send to my Emkay (emkay-voice/emkay#49): a QR code and a link,
- * app.emkay.ai/?install=github:owner/repo, that the device's camera (or the link) opens in
- * Emkay, which shows the skill and installs it from GitHub after a tap.
- * Only what is pushed goes, and the repo must be public: Emkay fetches it
- * from GitHub without a login.
+ * The skill's GitHub repo ({owner, repo, ref}) when what is going to an
+ * Emkay is on GitHub – an Emkay fetches it from there – else null, after
+ * saying what to do: make a skill, publish it, or push what isn't pushed.
  */
-async function sendToEmkay(context) {
-  const skill = await findSkill();
+async function pushedSkill(skill) {
   if (!skill) {
     vscode.window.showWarningMessage(t("There is no skill in this folder yet. Make one?"), t("New skill…"))
       .then((x) => x && vscode.commands.executeCommand("emkay.newSkill"));
-    return;
+    return null;
   }
   const gh = await githubOf(skill.root);
   if (!gh) {
@@ -590,7 +587,7 @@ async function sendToEmkay(context) {
     } else if (pick === how) {
       vscode.env.openExternal(vscode.Uri.parse("https://dev.emkay.ai/#github"));
     }
-    return;
+    return null;
   }
   const waiting = await unpushed(skill.root);
   if (waiting) {
@@ -598,8 +595,22 @@ async function sendToEmkay(context) {
     const pick = await vscode.window.showWarningMessage(
       t("You have changes that are not on GitHub yet ({0}). Your Emkay gets what is on GitHub – commit and push (Sync) first.", waiting),
       { modal: true }, anyway);
-    if (pick !== anyway) return;
+    if (pick !== anyway) return null;
   }
+  return gh;
+}
+
+/**
+ * Emkay: Send to my Emkay (emkay-voice/emkay#49): a QR code and a link,
+ * app.emkay.ai/?install=github:owner/repo, that the device's camera (or the link) opens in
+ * Emkay, which shows the skill and installs it from GitHub after a tap.
+ * Only what is pushed goes, and the repo must be public: Emkay fetches it
+ * from GitHub without a login.
+ */
+async function sendToEmkay(context) {
+  const skill = await findSkill();
+  const gh = await pushedSkill(skill);
+  if (!gh) return;
   const base = new URL(vscode.workspace.getConfiguration("emkay").get("url") || "https://app.emkay.ai/");
   base.search = "";
   base.searchParams.set("install", `github:${gh.owner}/${gh.repo}${gh.ref ? `@${gh.ref}` : ""}`);
@@ -641,6 +652,25 @@ async function sendToEmkay(context) {
     }
   });
   out.appendLine("📱 " + t("Send to my Emkay") + ": " + link);
+}
+
+/**
+ * Emkay: Install on one of my Emkays (emkay-voice/code#19): my.emkay.ai in
+ * the browser, with the skill's GitHub address. There you tick the Emkays of
+ * My Emkay that should have it – the bedroom one, the work PC – and each
+ * installs it from GitHub the next time it syncs. Like Send to my Emkay,
+ * only what is pushed goes.
+ */
+async function installOnMyEmkays() {
+  const skill = await findSkill();
+  const gh = await pushedSkill(skill);
+  if (!gh) return;
+  const pyproject = (await readText(vscode.Uri.joinPath(skill.root, "pyproject.toml"))) || "";
+  const name = (pyproject.match(/^name\s*=\s*["']([^"']+)["']/m) || [])[1] || gh.repo;
+  // only characters a link keeps as they are (VS Code may encode the rest): my.emkay.ai makes the rest of it
+  const hash = `install=github:${gh.owner}/${gh.repo}${gh.ref ? `@${gh.ref}` : ""}&skill=${name}`;
+  vscode.env.openExternal(vscode.Uri.parse(`https://my.emkay.ai/#${hash}`));
+  out.appendLine(`📲 ${t("Install on one of my Emkays")}: ${gh.owner}/${gh.repo}`);
 }
 
 // ------------------------------------------------------- See my skill
@@ -2294,6 +2324,7 @@ function activate(context) {
   reg("emkay.stop", () => stop());
   reg("emkay.showLog", () => out.show());
   reg("emkay.send", () => sendToEmkay(context));
+  reg("emkay.installOnMy", () => installOnMyEmkays());
   // Emkay Home: connect, the house in the status bar, Send the skill to the house
   houseStatus = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 48);
   context.subscriptions.push(houseStatus, house.onDidChange(() => { setHouseStatus(); houseToPanel(); }));
