@@ -243,5 +243,6 @@
   "The house gave no key.": "A casa non deu ningunha chave.",
   "Emkay Code is connected to your Emkay Home ({0}).": "O Emkay Code está conectado ao teu Emkay Home ({0}).",
   "Couldn't connect to the house: {0}": "Non se puido conectar coa casa: {0}",
-  "Disconnect Emkay Code from {0}? Remove \"Emkay Code\" from the Emkays on the house page too, to take the access back.": "Desconectar o Emkay Code de {0}? Quita tamén «Emkay Code» dos Emkays na páxina da casa para retirar o acceso."
+  "Disconnect Emkay Code from {0}? Remove \"Emkay Code\" from the Emkays on the house page too, to take the access back.": "Desconectar o Emkay Code de {0}? Quita tamén «Emkay Code» dos Emkays na páxina da casa para retirar o acceso.",
+  "Install on one of my Emkays": "Instalar nun dos meus Emkays"
 }

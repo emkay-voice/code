@@ -21,6 +21,7 @@
   "walk.test.description": "The test sentences in test/end2end/ are sent to Emkay one by one; each must reach your skill. The same tests the Emkay store and ovos-tui-client run.\n[Test it](command:emkay.test)",
   "cfg.templates": "Where *Emkay: New skill* finds its templates (`index.json` and one file per template). Made by [emkay-voice/dev](https://github.com/emkay-voice/dev) from its `templates.json`.",
   "cmd.send": "Send to my Emkay (QR code)",
+  "cmd.installOnMy": "Install on one of my Emkays…",
   "cmd.addLanguage": "Add language…",
   "cmd.help": "Get help",
   "cmd.showInGallery": "Show in See my skill (dev.emkay.ai)",

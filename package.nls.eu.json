@@ -21,6 +21,7 @@
   "walk.test.description": "test/end2end/-eko proba-esaldiak banan-banan bidaltzen zaizkio Emkayri; bakoitzak zure skillera iritsi behar du. Emkay dendaren eta ovos-tui-client-en proba berberak.\n[Probatu](command:emkay.test)",
   "cfg.templates": "Non aurkitzen dituen *Emkay: Skill berria*-k txantiloiak (`index.json` eta fitxategi bat txantiloi bakoitzeko). [emkay-voice/dev](https://github.com/emkay-voice/dev)-ek sortzen du bere `templates.json`-etik.",
   "cmd.send": "Bidali nire Emkayra (QR kodea)",
+  "cmd.installOnMy": "Instalatu nire Emkay batean…",
   "cmd.addLanguage": "Gehitu hizkuntza…",
   "cmd.help": "Lortu laguntza",
   "cmd.showInGallery": "Erakutsi «Ikusi nire skill-a» atalean (dev.emkay.ai)",

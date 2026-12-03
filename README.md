@@ -90,6 +90,11 @@ clicks that install Emkay Code in vscode.dev, then you're writing a skill.
   On a PC, Code trusts the house's own certificate (checked against the
   fingerprint its page shows). In vscode.dev, the browser must trust it
   already – the house's welcome page shows how.
+- **Emkay: Install on one of my Emkays…** – my.emkay.ai opens with your
+  skill's GitHub repository; tick the Emkays of
+  [My Emkay](https://github.com/emkay-voice/my) that should have it (the
+  bedroom one, the work PC), and each installs it the next time it syncs.
+  Only what is pushed goes, and the repository must be public.
 - **Emkay: Run the skill in Emkay** (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd>,
   or ▷ in the editor title) – Emkay opens in a panel next to the code and
   loads the skill from its files, the way ovos-core loads a skill from a

@@ -93,6 +93,12 @@
         "icon": "$(device-mobile)"
       },
       {
+        "command": "emkay.installOnMy",
+        "title": "%cmd.installOnMy%",
+        "category": "Emkay",
+        "icon": "$(devices)"
+      },
+      {
         "command": "emkay.connectHouse",
         "title": "%cmd.connectHouse%",
         "category": "Emkay",
@@ -250,6 +256,10 @@
         },
         {
           "command": "emkay.sendToHouse",
+          "when": "emkay.isSkill"
+        },
+        {
+          "command": "emkay.installOnMy",
           "when": "emkay.isSkill"
         },
         {

@@ -243,5 +243,6 @@
   "The house gave no key.": "Het huis gaf geen sleutel.",
   "Emkay Code is connected to your Emkay Home ({0}).": "Emkay Code is verbonden met je Emkay Home ({0}).",
   "Couldn't connect to the house: {0}": "Kon geen verbinding maken met het huis: {0}",
-  "Disconnect Emkay Code from {0}? Remove \"Emkay Code\" from the Emkays on the house page too, to take the access back.": "Emkay Code loskoppelen van {0}? Verwijder ook ‘Emkay Code’ bij de Emkays op de pagina van het huis om de toegang in te trekken."
+  "Disconnect Emkay Code from {0}? Remove \"Emkay Code\" from the Emkays on the house page too, to take the access back.": "Emkay Code loskoppelen van {0}? Verwijder ook ‘Emkay Code’ bij de Emkays op de pagina van het huis om de toegang in te trekken.",
+  "Install on one of my Emkays": "Installeren op een van mijn Emkays"
 }

@@ -21,6 +21,7 @@
   "walk.test.description": "Le frasi di prova in test/end2end/ vengono inviate a Emkay una alla volta; ognuna deve arrivare alla tua skill. Gli stessi test dello store di Emkay e di ovos-tui-client.\n[Provala](command:emkay.test)",
   "cfg.templates": "Dove *Emkay: Nuova skill* trova i suoi modelli (`index.json` e un file per modello). Generato da [emkay-voice/dev](https://github.com/emkay-voice/dev) dal suo `templates.json`.",
   "cmd.send": "Invia al mio Emkay (codice QR)",
+  "cmd.installOnMy": "Installa su uno dei miei Emkay…",
   "cmd.addLanguage": "Aggiungi lingua…",
   "cmd.help": "Ottieni aiuto",
   "cmd.showInGallery": "Mostra in «Guarda la mia skill» (dev.emkay.ai)",
