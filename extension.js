@@ -1205,7 +1205,7 @@ async function newSkill(context) {
 // ------------------------------------------------------------ add language
 
 /** Emkay's languages, as locale folder names (OVOS' own spelling). */
-const EMKAY_LANGS = ["en-US", "da-DK", "de-DE", "nl-NL", "fr-FR", "es-ES", "it-IT", "pt-BR", "pt-PT", "ca-ES", "gl-ES", "eu-ES"];
+const EMKAY_LANGS = ["en-US", "da-DK", "de-DE", "nl-NL", "fr-FR", "es-ES", "it-IT", "pt-BR", "pt-PT", "ca-ES", "gl-ES", "eu-ES", "sv-SE", "nb-NO"];
 
 /** A language's name in the language VS Code speaks: "Danish", "dansk" … */
 function langName(code) {
