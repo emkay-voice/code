@@ -136,6 +136,8 @@ let skillId = null;
 const turns = Learn.listener({
   say: (text) => deps.panel().op("say", { text }),
   mine: (id) => !!skillId && String(id || "").replace(/\.[^.]+$/, "") === skillId.replace(/\.[^.]+$/, ""),
+  // the clock at a moment (every day at, on a date): in Emkay's own Python
+  clock: (at) => deps.panel().op("python", { code: Learn.clockPython({ skillId, at, lang: state().active?.lang }) }),
 });
 
 async function check() {
