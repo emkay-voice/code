@@ -244,5 +244,7 @@
   "Emkay Code is connected to your Emkay Home ({0}).": "Emkay Code er forbundet til dit Emkay Home ({0}).",
   "Couldn't connect to the house: {0}": "Kunne ikke forbinde til huset: {0}",
   "Disconnect Emkay Code from {0}? Remove \"Emkay Code\" from the Emkays on the house page too, to take the access back.": "Afbryd Emkay Code fra {0}? Fjern også \"Emkay Code\" fra Emkays på husets side for at tage adgangen tilbage.",
-  "Install on one of my Emkays": "Installér på en af mine Emkays"
+  "Install on one of my Emkays": "Installér på en af mine Emkays",
+  "Open (or make) an empty folder for the lesson first – then start the lesson again.": "Åbn (eller lav) en tom mappe til lektionen først – og start så lektionen igen.",
+  "Emkay speaks {0}, and this lesson is in {1}. Change Emkay's language in its settings, or start the lesson again.": "Emkay taler {0}, og lektionen er på {1}. Skift Emkays sprog i dets indstillinger, eller start lektionen igen."
 }

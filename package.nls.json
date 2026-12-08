@@ -45,5 +45,10 @@
   "cmd.connectHouse": "Connect to your Emkay Home…",
   "cmd.sendToHouse": "Send the skill to the house",
   "cmd.disconnectHouse": "Disconnect from Emkay Home",
-  "cmd.house": "Emkay Home"
+  "cmd.house": "Emkay Home",
+  "cmd.learnToCode": "Learn to code…",
+  "view.learn": "Learn to code",
+  "cfg.learn": "Where *Emkay: Learn to code* finds its lessons (`index.json`, `lessons/`, `texts.json`, `skills.json`) – made by [Emkay Blocks](https://github.com/emkay-voice/blocks)' CI from the same lessons as *Learn to code* there.",
+  "walk.learn.title": "Learn to code",
+  "walk.learn.description": "The lessons of Emkay Blocks, in Python: a task, you write the code, and Emkay tries it and says what failed.\n[Start a lesson](command:emkay.learnToCode)"
 }

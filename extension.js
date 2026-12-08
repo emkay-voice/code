@@ -18,6 +18,7 @@ const skillFiles = require("./skillfiles.js");   // links, checks and hovers for
 const codeHelp = require("./codehelp.js");   // go to definition, hover, completion – asked of Emkay (#10)
 const debugAdapter = require("./debugadapter.js");   // Debug the skill in Emkay (#13)
 const house = require("./emkayhouse.js");   // Connect to your Emkay Home: its home while you try, Send to the house
+const codeLearn = require("./codelearn.js");   // Learn to code: Emkay Blocks' lessons, in Python (#22)
 const debugListeners = new Set();   // Emkay's debugger events (stopped, continued …), for the debug adapter
 let refreshSkillFiles = () => {};
 let warmCodeHelp = () => {};
@@ -30,7 +31,8 @@ const t = (msg, ...args) => vscode.l10n.t(msg, ...args);
 /** @type {vscode.StatusBarItem} */ let status;
 /** @type {vscode.StatusBarItem} */ let houseStatus;
 /** @type {vscode.TestController} */ let tests;
-let lastRun = null;   // {skillId, ok} of the last load
+let lastRun = null;   // {skillId, ok, problems} of the last load
+let learnHooks = null;   // the Code Teacher hears what Emkay says (codelearn.js)
 let toldTests = false;   // the "your tests are in the Testing view" note, once a session
 
 // ------------------------------------------------------------------ helpers
@@ -386,6 +388,7 @@ class Panel {
         for (const fn of debugListeners) fn(m);
         break;
       case "happened": {
+        learnHooks?.onHappened(m);
         // how a question went, in the output too (code#15)
         const yours = !!lastRun && String(m.by?.skill || "").replace(/\.[^.]+$/, "") === lastRun.skillId.replace(/\.[^.]+$/, "");
         const mark = { answered: "✓", unmatched: "?", error: "✗" }[m.outcome] || "·";
@@ -442,6 +445,7 @@ function openPanel(context) {
 function onBus(raw) {
   let msg;
   try { msg = JSON.parse(raw); } catch { return; }
+  learnHooks?.onBus(msg);
   if (msg.type === "emkay.dev.house.ask") return void askHouse(msg.data || {});
   if (msg.type === "speak" || msg.type === "ovos.utterance.speak") {
     out.appendLine(`🗣  Emkay: ${msg.data?.utterance ?? ""}`);
@@ -471,7 +475,7 @@ async function run(context, { quiet = false } = {}) {
     setStatus("$(sync~spin) " + t("Emkay: loading {0}", skill.skillId));
     const r = await p.op("load", { skillId: skill.skillId, files, requirements: skill.requirements,
                                     kind: skill.kind, entry: skill.entry });
-    lastRun = { skillId: skill.skillId, ok: r.ok };
+    lastRun = { skillId: skill.skillId, ok: r.ok, problems: r.problems || [] };
     p.view.webview.postMessage({ mine: skill.skillId });   // What happened? marks it
     for (const line of r.log || []) out.appendLine("   " + line);
     if (r.ok && skill.kind === "plugin") {
@@ -1063,6 +1067,41 @@ async function fromBlocks(context) {
     return;
   }
   await putBlocksSkill(context, ws, skill);
+}
+
+/**
+ * A lesson's skill (Learn to code, codelearn.js): kept in the browser in vscode.dev with nothing
+ * open, else into the open folder (after asking, when its files are there already). Emkay runs it.
+ * @returns {Promise<boolean>} whether it was put there
+ */
+async function putLessonSkill(context, name, files, open, message) {
+  const ws = vscode.workspace.workspaceFolders?.[0];
+  const slug = name.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "lesson";
+  if (!ws && isWeb()) {
+    await openNewBrowserSkill(context, slug, files, { open, message });
+    return true;
+  }
+  if (!ws) {
+    vscode.window.showInformationMessage(t("Open (or make) an empty folder for the lesson first – then start the lesson again."), t("Open folder…"))
+      .then((x) => x && vscode.commands.executeCommand("workbench.action.files.openFolder"));
+    return false;
+  }
+  const there = [];
+  for (const path of Object.keys(files)) if (await exists(vscode.Uri.joinPath(ws.uri, path))) there.push(path);
+  if (there.length) {
+    const ok = await vscode.window.showWarningMessage(
+      t("{0} files are there already (e.g. {1}). Overwrite them?", there.length, there[0]), { modal: true }, t("Overwrite"));
+    if (!ok) return false;
+  }
+  for (const [path, bytes] of Object.entries(files)) await vscode.workspace.fs.writeFile(vscode.Uri.joinPath(ws.uri, ...path.split("/")), bytes);
+  for (const p of open) {
+    await vscode.window.showTextDocument(vscode.Uri.joinPath(ws.uri, ...p.split("/")), { preview: false, viewColumn: vscode.ViewColumn.One })
+      .then(undefined, () => {});
+  }
+  await updateContext();
+  if (message) vscode.window.showInformationMessage(message);
+  await vscode.commands.executeCommand("emkay.run");
+  return true;
 }
 
 /** The files of a skill from Blocks into the folder; then Emkay runs it next to the code. */
@@ -2336,6 +2375,13 @@ function activate(context) {
   reg("emkay.showInGallery", () => showInGallery());
   reg("emkay.addLanguage", () => addLanguage(context));
   reg("emkay.insertBlock", () => insertBlock());
+  // Learn to code (#22): Emkay Blocks' lessons, solved in Python, checked by Emkay
+  learnHooks = codeLearn.register(context, {
+    run: async () => { lastRun = null; await run(context, { quiet: true }); return lastRun; },
+    panel: () => panel,
+    putSkill: (name, files, open, message) => putLessonSkill(context, name, files, open, message),
+    skillRoot: () => skillRoots()[0] || null,
+  });
   // every block as a snippet: "emkay-…" in a skill's Python (emkay-voice/blocks#40)
   context.subscriptions.push(vscode.languages.registerCompletionItemProvider({ language: "python" }, new BlockSnippets(context), "-"));
   context.subscriptions.push(vscode.languages.registerCompletionItemProvider({ language: "python" }, new HouseNames(), "\"", "'"));
