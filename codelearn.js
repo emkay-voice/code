@@ -157,8 +157,13 @@ async function check() {
     }
     skillId = r?.skillId || null;
     feedback(ui("checking"));
+    const module = data.skills[a.id][a.lang].start.module;
+    const files = await skillFiles(deps.skillRoot());
+    // the learner's own tests run with pytest, in Emkay's Python
+    if (!broken && lesson.tests.some((t) => t.pytest)) await pytestReady(panel);
     last = await Learn.run(lesson, {
       ask: turns.ask, wait: turns.wait, text, ui: (k) => ui(k), variant: "code", broken,
+      files, module, lang: a.lang, python: (code) => panel.op("python", { code }),
       onTest: (t, when) => when === "start" && view?.webview.postMessage({ busy: t.id }),
     });
     if (last.ok) await keep({ ...state(), done: { ...(state().done || {}), [a.id]: true } });
@@ -169,6 +174,36 @@ async function check() {
     busy = false;
     render();
   }
+}
+
+/** The skill's text files ({path from its root: text}) – for the checks of the Python itself. */
+async function skillFiles(root) {
+  const out = {};
+  if (!root) return out;
+  const walk = async (dir, rel, depth) => {
+    let entries = [];
+    try { entries = await vscode.workspace.fs.readDirectory(dir); } catch { return; }
+    for (const [name, type] of entries) {
+      if (name.startsWith(".") || ["node_modules", "venv", "build", "dist", "__pycache__"].includes(name)) continue;
+      const uri = vscode.Uri.joinPath(dir, name), path = rel ? `${rel}/${name}` : name;
+      if (type & vscode.FileType.Directory) { if (depth < 6) await walk(uri, path, depth + 1); }
+      else if (/\.(py|intent|dialog|voc|list|jsonl|json|toml|txt|md)$/.test(name)) {
+        try { out[path] = new TextDecoder().decode(await vscode.workspace.fs.readFile(uri)); } catch {}
+      }
+    }
+  };
+  await walk(root, "", 0);
+  return out;
+}
+
+/** pytest in Emkay's Python: Pyodide's own package, else from PyPI. */
+let pytestLoaded = false;
+async function pytestReady(panel) {
+  if (pytestLoaded) return;
+  await panel.op("python", { code: [
+    "try:\n    import pytest\nexcept ImportError:\n    try:\n        import pyodide_js\n        await pyodide_js.loadPackage(\"pytest\")\n" +
+    "    except Exception:\n        import micropip\n        await micropip.install(\"pytest\")\n\"ok\""].join("") }).catch(() => {});
+  pytestLoaded = true;
 }
 
 function hint() {
@@ -226,7 +261,7 @@ function render() {
   const lesson = data.lessons[a.id], text = codeText(a.id, a.lang), hints = lesson.hints || [];
   const n = data.index.indexOf(a.id);
   // the checks of the blocks themselves don't apply to Python: only what Emkay is asked
-  const tests = lesson.tests.filter((t) => !t.blocks).map((t) => {
+  const tests = lesson.tests.filter((t) => Learn.forPlace(t, "code")).map((t) => {
     const r = last?.results.find((x) => x.id === t.id);
     return { id: t.id, mark: !r ? "○" : r.skipped ? "–" : r.ok ? "✓" : "✗", cls: !r ? "" : r.skipped ? "skipped" : r.ok ? "ok" : "bad",
              label: html(text(`test_${t.id}`)), heard: r?.said ? esc(ui("heard", { said: r.said, heard: r.heard || "…" })) : "" };
