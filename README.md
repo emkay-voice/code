@@ -12,6 +12,16 @@ clicks that install Emkay Code in vscode.dev, then you're writing a skill.
 
 ## What it does
 
+- **Emkay: Learn to code…** – the lessons of [Emkay Blocks](https://blocks.emkay.ai)'
+  *Learn to code*, solved in Python: pick one, and its start is a skill in
+  the editor, the lesson a view in the Explorer. **Check my solution** puts
+  the skill in Emkay, which says the lesson's sentences to it, listens, and
+  says what failed – the same runner as in Blocks
+  (`vendor/learn-runner.js`, a copy of Blocks' `learn/runner.js`:
+  `node tools/sync-learn.mjs ../emkay-blocks`). A hint ladder ends in **Show
+  me how**: the model solution beside your files, a diff of each one that
+  differs. The lessons come from blocks.emkay.ai/learn/ (the setting
+  `emkay.learn`), made by Blocks' CI from the same lessons.
 - **No folder needed in the browser** – in vscode.dev with nothing open,
   Emkay Code opens its walkthrough, and *New skill…* (or a skill from
   Blocks) is kept in the browser, in Emkay Code's own storage (`emkay:/`),

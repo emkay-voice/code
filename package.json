@@ -219,6 +219,12 @@
         "command": "emkay.evaluate",
         "title": "%cmd.evaluate%",
         "category": "Emkay"
+      },
+      {
+        "command": "emkay.learnToCode",
+        "title": "%cmd.learnToCode%",
+        "category": "Emkay",
+        "icon": "$(mortar-board)"
       }
     ],
     "menus": {
@@ -300,6 +306,12 @@
     "views": {
       "explorer": [
         {
+          "type": "webview",
+          "id": "emkay.learn",
+          "name": "%view.learn%",
+          "when": "emkay.learning"
+        },
+        {
           "id": "emkay.browserSkill",
           "name": "%view.browserSkill%",
           "when": "emkay.hasBrowserSkill",
@@ -343,6 +355,11 @@
           "type": "string",
           "default": "https://dev.emkay.ai/templates/",
           "markdownDescription": "%cfg.templates%"
+        },
+        "emkay.learn": {
+          "type": "string",
+          "default": "https://blocks.emkay.ai/learn/",
+          "markdownDescription": "%cfg.learn%"
         }
       }
     },
@@ -394,6 +411,17 @@
             },
             "completionEvents": [
               "onCommand:emkay.test"
+            ]
+          },
+          {
+            "id": "learn",
+            "title": "%walk.learn.title%",
+            "description": "%walk.learn.description%",
+            "media": {
+              "markdown": "media/walk.md"
+            },
+            "completionEvents": [
+              "onCommand:emkay.learnToCode"
             ]
           }
         ]

@@ -2,6 +2,7 @@
 
 ## Next
 
+- **Emkay: Learn to code…** (#22) – Emkay Blocks' *Learn to code* lessons, solved in Python, and four that are only for Python (a function, golden utterances, your own tests with pytest, a dictionary). The Python itself is checked too: the lesson in the Explorer, *Check my solution* (Emkay tries the skill with the same runner as Blocks and says what failed), a hint ladder, and *Show me how* (the model solution beside your files).
 - **Emkay: Add language** offers Swedish and Norwegian Bokmål too (sv-SE, nb-NO), the languages Emkay's skills got in emkay-voice/design#3.
 - **Emkay: Install on one of my Emkays…** (#19): my.emkay.ai opens with your skill's GitHub repository, and you tick the Emkays of My Emkay that should have it – each installs it the next time it syncs. Like *Send to my Emkay*, only what is pushed goes. Needs emkay-voice/my#1 and emkay-voice/ovos-PHAL-plugin-sync#2.
 - **Emkay: Connect to your Emkay Home…** – sign in on the house's page and allow it; then the house's names in the editor, the house's real home while you try a skill in the panel (its questions go to the house, its events come back), and **Emkay: Send the skill to the house**. 🏠 in the status bar. Needs emkay-voice/emkay-home's #/code page and emkay-voice/emkay's `house` ops.

@@ -45,5 +45,10 @@
   "cmd.connectHouse": "Forbind til dit Emkay Home…",
   "cmd.sendToHouse": "Send skillen til huset",
   "cmd.disconnectHouse": "Afbryd forbindelsen til Emkay Home",
-  "cmd.house": "Emkay Home"
+  "cmd.house": "Emkay Home",
+  "cmd.learnToCode": "Lær at programmere…",
+  "view.learn": "Lær at programmere",
+  "cfg.learn": "Hvor *Emkay: Lær at programmere* finder sine lektioner (`index.json`, `lessons/`, `texts.json`, `skills.json`) – lavet af [Emkay Blocks](https://github.com/emkay-voice/blocks)' CI ud fra de samme lektioner som *Lær at programmere* dér.",
+  "walk.learn.title": "Lær at programmere",
+  "walk.learn.description": "Emkay Blocks' lektioner, i Python: en opgave, du skriver koden, og Emkay prøver den og siger, hvad der fejlede.\n[Start en lektion](command:emkay.learnToCode)"
 }
