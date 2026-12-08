@@ -69,6 +69,9 @@ const keep = (s) => ctx.globalState.update(STATE, s);
  */
 function langFor(lesson) {
   const panel = deps.panel();
+  // only the languages the lesson's Python texts (code_*) are in
+  const has = (l) => lesson.track === "code" || !!data.texts[l.toLowerCase()]?.[`learn.${lesson.id}.code_problem`];
+  lesson = { ...lesson, langs: lesson.langs.filter(has).length ? lesson.langs.filter(has) : lesson.langs };
   for (const want of [panel?.lang, vscode.env.language, "en-US"]) {
     if (!want) continue;
     const base = String(want).split("-")[0].toLowerCase();
