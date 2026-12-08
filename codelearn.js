@@ -39,7 +39,8 @@ async function lessonsReady() {
   const [index, texts, skills] = await Promise.all([get("index.json"), get("texts.json"), get("skills.json")]);
   const lessons = {};
   await Promise.all(index.map(async (id) => { lessons[id] = await get(`lessons/${id}.json`); }));
-  data = { index, lessons, texts, skills };
+  // projects made only for Blocks (track "blocks") are left out here
+  data = { index: index.filter((id) => lessons[id].track !== "blocks"), lessons, texts, skills };
   return data;
 }
 
