@@ -51,5 +51,13 @@
   "cfg.learn": "Dove *Emkay: Impara a programmare* trova le sue lezioni (`index.json`, `lessons/`, `texts.json`, `skills.json`) – generate dalla CI di [Emkay Blocks](https://github.com/emkay-voice/blocks) a partire dalle stesse lezioni di *Impara a programmare* che si trovano lì.",
   "walk.learn.title": "Impara a programmare",
   "walk.learn.description": "Le lezioni di Emkay Blocks, in Python: un compito, tu scrivi il codice, ed Emkay lo prova e dice cosa non ha funzionato.\n[Inizia una lezione](command:emkay.learnToCode)",
-  "cmd.openTerminal": "Apri Emkay Terminal"
+  "cmd.openTerminal": "Apri Emkay Terminal",
+  "cmd.filesRefresh": "Aggiorna i file di Emkay",
+  "cmd.browseFiles": "Sfoglia i file di Emkay nell'Esplora risorse",
+  "cmd.filesExport": "Esporta nel mio workspace",
+  "cmd.filesChanges": "Mostra le mie modifiche",
+  "cmd.filesUndo": "Annulla le mie modifiche",
+  "cmd.filesCompare": "Confronta con la mia copia",
+  "view.files": "File di Emkay",
+  "view.filesWelcome": "L'Emkay accanto al tuo codice: le sue skill, le impostazioni (mycroft.conf), i dati e il Python – da guardare e cambiare. Li legge tramite Emkay Terminal, quindi attivalo prima.\n[Apri Emkay Terminal](command:emkay.openTerminal)\n[Aggiorna](command:emkay.files.refresh)"
 }
