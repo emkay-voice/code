@@ -20,6 +20,7 @@ const debugAdapter = require("./debugadapter.js");   // Debug the skill in Emkay
 const house = require("./emkayhouse.js");   // Connect to your Emkay Home: its home while you try, Send to the house
 const codeLearn = require("./codelearn.js");   // Learn to code: Emkay Blocks' lessons, in Python (#22)
 const emkayTerminal = require("./terminal.js");   // Emkay Terminal as a VS Code terminal (#25)
+const emkayFiles = require("./emkayfiles.js");   // Emkay's files, beside the workspace (#29)
 const debugListeners = new Set();   // Emkay's debugger events (stopped, continued …), for the debug adapter
 let refreshSkillFiles = () => {};
 let warmCodeHelp = () => {};
@@ -2395,6 +2396,8 @@ function activate(context) {
     listen: (fn) => { termListeners.add(fn); return () => termListeners.delete(fn); },
     t,
   });
+  // Emkay's files: its skills, settings, data and Python, beside the workspace (code#29)
+  emkayFiles.register(context, { panel: async () => { const p = openPanel(context); await p.whenReady(); return p; }, t });
   reg("emkay.setupPython", async () => offerPython(context, await findSkill(), { asked: true }));
   // Help (emkay-voice/dev#3): dev.emkay.ai's help, in VS Code's language
   reg("emkay.help", () => vscode.env.openExternal(vscode.Uri.parse(

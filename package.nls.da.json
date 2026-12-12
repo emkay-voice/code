@@ -51,5 +51,13 @@
   "cfg.learn": "Hvor *Emkay: Lær at programmere* finder sine lektioner (`index.json`, `lessons/`, `texts.json`, `skills.json`) – lavet af [Emkay Blocks](https://github.com/emkay-voice/blocks)' CI ud fra de samme lektioner som *Lær at programmere* dér.",
   "walk.learn.title": "Lær at programmere",
   "walk.learn.description": "Emkay Blocks' lektioner, i Python: en opgave, du skriver koden, og Emkay prøver den og siger, hvad der fejlede.\n[Start en lektion](command:emkay.learnToCode)",
-  "cmd.openTerminal": "Åbn Emkay Terminal"
+  "cmd.openTerminal": "Åbn Emkay Terminal",
+  "cmd.filesRefresh": "Opdatér Emkays filer",
+  "cmd.browseFiles": "Gennemse Emkays filer i Stifinder",
+  "cmd.filesExport": "Eksportér til mit workspace",
+  "cmd.filesChanges": "Vis mine ændringer",
+  "cmd.filesUndo": "Fortryd mine ændringer",
+  "cmd.filesCompare": "Sammenlign med min kopi",
+  "view.files": "Emkays filer",
+  "view.filesWelcome": "Emkayen ved siden af din kode: dens skills, indstillinger (mycroft.conf), data og Python – til at kigge rundt i og ændre. Den læser dem gennem Emkay Terminal, så slå den til først.\n[Åbn Emkay Terminal](command:emkay.openTerminal)\n[Opdatér](command:emkay.files.refresh)"
 }

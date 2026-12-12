@@ -254,5 +254,19 @@
   "{0} is in your workspace now, as a folder.": "{0} staat nu als map in je workspace.",
   "Turn on Emkay Terminal first.": "Zet eerst Emkay Terminal aan.",
   "Reload it": "Opnieuw laden",
-  "Saved in Emkay. Reload {0} to hear the difference?": "Opgeslagen in Emkay. {0} opnieuw laden om het verschil te horen?"
+  "Saved in Emkay. Reload {0} to hear the difference?": "Opgeslagen in Emkay. {0} opnieuw laden om het verschil te horen?",
+  "Skills": "Skills",
+  "Settings": "Instellingen",
+  "Data": "Gegevens",
+  "Python": "Python",
+  "The whole file system": "Het hele bestandssysteem",
+  "Couldn't read {0}: {1}": "Kon {0} niet lezen: {1}",
+  "Undo": "Ongedaan maken",
+  "Undo your changes to {0}? They are taken out of Emkay.": "Je wijzigingen aan {0} ongedaan maken? Ze worden uit Emkay gehaald.",
+  "This file isn't in your workspace – export the skill first.": "Dit bestand staat niet in je workspace – exporteer eerst de skill.",
+  "{0} – yours ↔ Emkay's": "{0} – jouw ↔ die van Emkay",
+  "Save anyway": "Toch opslaan",
+  "{0} isn't valid JSON: {1}. Save it anyway?": "{0} is geen geldige JSON: {1}. Toch opslaan?",
+  "Not saved – {0} isn't valid JSON.": "Niet opgeslagen – {0} is geen geldige JSON.",
+  "Emkay's settings are locked – unlock them in the Emkay panel.": "Emkay's instellingen zijn vergrendeld – ontgrendel ze in het Emkay-paneel."
 }

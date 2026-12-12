@@ -46,5 +46,13 @@
   "cmd.sendToHouse": "Enviar a skill para a casa",
   "cmd.disconnectHouse": "Desconectar do Emkay Home",
   "cmd.house": "Emkay Home",
-  "cmd.openTerminal": "Abrir o Emkay Terminal"
+  "cmd.openTerminal": "Abrir o Emkay Terminal",
+  "cmd.filesRefresh": "Atualizar os arquivos do Emkay",
+  "cmd.browseFiles": "Navegar pelos arquivos do Emkay no Explorer",
+  "cmd.filesExport": "Exportar para o meu workspace",
+  "cmd.filesChanges": "Mostrar minhas alterações",
+  "cmd.filesUndo": "Desfazer minhas alterações",
+  "cmd.filesCompare": "Comparar com a minha cópia",
+  "view.files": "Arquivos do Emkay",
+  "view.filesWelcome": "O Emkay ao lado do seu código: suas skills, configurações (mycroft.conf), dados e Python – para olhar e mudar. Ele os lê pelo Emkay Terminal, então ligue-o primeiro.\n[Abrir o Emkay Terminal](command:emkay.openTerminal)\n[Atualizar](command:emkay.files.refresh)"
 }
