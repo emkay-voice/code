@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.2
+
+- **Emkay: Browse Emkay's files in the Explorer** works with a fresh Emkay. Adding the folder restarts the extensions and the Emkay panel, and VS Code gave up on `emkay-live:/` (*Unable to resolve workspace folder*) before Emkay was ready again. The folder itself is now there at once; what is in it comes when Emkay is.
+
 ## 0.10.1
 
 - **Emkay Code starts in vscode.dev again.** 0.10.0 left `terminal.js` and `emkayfiles.js` out of `dist/extension.js`, so in the browser it stopped at *cannot load module terminal.js* and every *Emkay:* command failed. They are in now, and `tools/build.mjs` stops if a file requires one that isn't bundled.
