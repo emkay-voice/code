@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.3
+
+- **Emkay's files and `nano` work.** Emkay Code sent the file operation as `op`, which took the place of the order's own name (`term_fs`), so Emkay answered *no op "places"* / *no op "stat"*: the *Emkay's files* view stayed empty, *Browse Emkay's files* said *Unable to resolve workspace folder*, and `nano` couldn't open Emkay's files. It is `fs_op` now, and the order's name is always put last. Needs emkay-voice/emkay with `term_fs {fs_op}`.
+
 ## 0.10.2
 
 - **Emkay: Browse Emkay's files in the Explorer** works with a fresh Emkay. Adding the folder restarts the extensions and the Emkay panel, and VS Code gave up on `emkay-live:/` (*Unable to resolve workspace folder*) before Emkay was ready again. The folder itself is now there at once; what is in it comes when Emkay is.
