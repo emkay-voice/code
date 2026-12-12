@@ -1008,26 +1008,8 @@ async function openChosen(context) {
 
 /** A zip's text files: {path: text}. Stored or deflated, as Blocks and most zip tools make them. */
 async function unzip(bytes) {
-  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  let end = bytes.length - 22;
-  while (end >= 0 && dv.getUint32(end, true) !== 0x06054b50) end--;
-  if (end < 0) throw new Error("not a zip");
-  const count = dv.getUint16(end + 10, true);
-  let p = dv.getUint32(end + 16, true);
   const files = {};
-  for (let i = 0; i < count; i++) {
-    const method = dv.getUint16(p + 10, true), size = dv.getUint32(p + 20, true);
-    const nameLen = dv.getUint16(p + 28, true), extra = dv.getUint16(p + 30, true), comment = dv.getUint16(p + 32, true);
-    const local = dv.getUint32(p + 42, true);
-    const name = new TextDecoder().decode(bytes.subarray(p + 46, p + 46 + nameLen));
-    p += 46 + nameLen + extra + comment;
-    if (name.endsWith("/")) continue;
-    const start = local + 30 + dv.getUint16(local + 26, true) + dv.getUint16(local + 28, true);
-    let data = bytes.subarray(start, start + size);
-    if (method === 8) data = new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
-    else if (method !== 0) continue;
-    files[name] = new TextDecoder().decode(data);
-  }
+  for (const [name, data] of Object.entries(await emkayTerminal.unzipRaw(bytes))) files[name] = new TextDecoder().decode(data);
   // Blocks' zip has the repository in one folder: <name>/…
   const tops = new Set(Object.keys(files).map((f) => f.split("/")[0]));
   if (tops.size === 1 && Object.keys(files).every((f) => f.includes("/"))) {

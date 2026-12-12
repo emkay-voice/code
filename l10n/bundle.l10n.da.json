@@ -252,5 +252,9 @@
   "The settings are locked – unlock them in the Emkay panel, and open the terminal again.": "Indstillingerne er låst – lås dem op i Emkay-panelet, og åbn terminalen igen.",
   "Turn it on": "Slå den til",
   "Emkay Terminal isn't turned on in this Emkay yet. Turn it on? It is installed like a skill.": "Emkay Terminal er ikke slået til i denne Emkay endnu. Slå den til? Den installeres som en skill.",
-  "Turning it on…": "Slår den til…"
+  "Turning it on…": "Slår den til…",
+  "{0} is in your workspace now, as a folder.": "{0} ligger nu i dit workspace som en mappe.",
+  "Turn on Emkay Terminal first.": "Slå Emkay Terminal til først.",
+  "Reload it": "Genindlæs den",
+  "Saved in Emkay. Reload {0} to hear the difference?": "Gemt i Emkay. Genindlæs {0} for at høre forskellen?"
 }

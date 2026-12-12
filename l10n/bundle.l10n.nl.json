@@ -250,5 +250,9 @@
   "The settings are locked – unlock them in the Emkay panel, and open the terminal again.": "De instellingen zijn vergrendeld – ontgrendel ze in het Emkay-paneel en open de terminal opnieuw.",
   "Turn it on": "Aanzetten",
   "Emkay Terminal isn't turned on in this Emkay yet. Turn it on? It is installed like a skill.": "Emkay Terminal staat in deze Emkay nog niet aan. Aanzetten? Hij wordt geïnstalleerd als een skill.",
-  "Turning it on…": "Aanzetten…"
+  "Turning it on…": "Aanzetten…",
+  "{0} is in your workspace now, as a folder.": "{0} staat nu als map in je workspace.",
+  "Turn on Emkay Terminal first.": "Zet eerst Emkay Terminal aan.",
+  "Reload it": "Opnieuw laden",
+  "Saved in Emkay. Reload {0} to hear the difference?": "Opgeslagen in Emkay. {0} opnieuw laden om het verschil te horen?"
 }
