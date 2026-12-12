@@ -247,6 +247,11 @@ class LiveFS {
   watch() { return new vscode.Disposable(() => {}); }
 
   async stat(uri) {
+    // The root is always a folder: answered at once, without Emkay. Adding emkay-live:/ to the
+    // workspace (Browse Emkay's files) restarts the extensions and the Emkay panel, and VS Code
+    // gives up on the folder ("Unable to resolve workspace folder") long before a fresh Emkay is
+    // ready – its contents can wait for Emkay, the folder can't.
+    if (uri.path === "/" || uri.path === "") return { type: vscode.FileType.Directory, ctime: 0, mtime: 0, size: 0 };
     const s = await this.call("stat", uri);
     return { type: s.dir ? vscode.FileType.Directory : vscode.FileType.File, ctime: s.mtime, mtime: s.mtime, size: s.size };
   }
