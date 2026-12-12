@@ -1,6 +1,6 @@
 # Changelog
 
-## Next
+## 0.10.0
 
 - **Emkay's files** (#29): a view in the Explorer with the Emkay next to your code – its **Skills** (`/opt/emkay/skills`), **Settings** (mycroft.conf and the skills' own), **Data**, OpenVoiceOS' own **Python** and **the whole file system** – to look around in and change. A click opens the file; a save goes through Emkay Terminal's overlay, so it is kept and survives an update, and mycroft.conf and other JSON are checked before they are saved. Right-click a skill: **Export to my workspace**, **Show my changes**, **Undo my changes** (in the Emkay terminal, so you see what happens); a file in it: **Compare with my copy**. **Emkay: Browse Emkay's files in the Explorer** adds it as a folder of its own – only when you ask. Your workspace stays yours. Needs Emkay Terminal turned on, behind Emkay's settings lock.
 - **Emkay Terminal fits Emkay Code** (#27): `nano <file>` (and `edit`) opens VS Code's own editor on Emkay's file – the `emkay-live:` file system, read and written through the bridge, so a save goes through the terminal's overlay like nano's and survives an update – and a saved file in a skill offers **Reload it**, which runs `emkay skills reload` in the terminal. `file:line` in tracebacks, `ologs` and `grep` are links: to the skill in your workspace when the file is there, otherwise to Emkay's own file. `emkay export <skill>` puts the skill, with your changes, into the workspace as a folder, ready for a pull request. Needs emkay-voice/emkay's `term_fs` op and emkay-terminal 0.1.0a21.
