@@ -250,5 +250,9 @@
   "The settings are locked – unlock them in the Emkay panel, and open the terminal again.": "Le impostazioni sono bloccate: sbloccale nel pannello di Emkay e riapri il terminale.",
   "Turn it on": "Attivalo",
   "Emkay Terminal isn't turned on in this Emkay yet. Turn it on? It is installed like a skill.": "Emkay Terminal non è ancora attivo in questo Emkay. Attivarlo? Si installa come una skill.",
-  "Turning it on…": "Attivazione…"
+  "Turning it on…": "Attivazione…",
+  "{0} is in your workspace now, as a folder.": "{0} ora è nel tuo workspace, come cartella.",
+  "Turn on Emkay Terminal first.": "Attiva prima Emkay Terminal.",
+  "Reload it": "Ricaricala",
+  "Saved in Emkay. Reload {0} to hear the difference?": "Salvato in Emkay. Ricaricare {0} per sentire la differenza?"
 }

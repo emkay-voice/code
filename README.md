@@ -72,6 +72,9 @@ clicks that install Emkay Code in vscode.dev, then you're writing a skill.
   and `man` explains every command in plain words. It goes over the same bridge
   as the panel, so it works in vscode.dev too; `clip` copies to VS Code's
   clipboard, `open` opens a tab, `download` and `upload` save and pick files.
+  `nano <file>` opens VS Code's own editor on Emkay's file (a save is kept, and
+  offers to reload the skill), `file:line` in tracebacks and logs are links, and
+  `emkay export <skill>` puts the skill into your workspace as a folder.
   The first time, it offers to turn the terminal on in Emkay.
 - **The full setup when you want it** – **Emkay: Open the skill in
   Codespaces** (Pylance, tests and debugging in the template's dev

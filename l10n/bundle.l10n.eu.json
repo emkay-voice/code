@@ -250,5 +250,9 @@
   "The settings are locked – unlock them in the Emkay panel, and open the terminal again.": "Ezarpenak blokeatuta daude: desblokeatu Emkay panelean eta ireki berriro terminala.",
   "Turn it on": "Piztu",
   "Emkay Terminal isn't turned on in this Emkay yet. Turn it on? It is installed like a skill.": "Emkay Terminal ez dago oraindik piztuta Emkay honetan. Piztu? Skill bat bezala instalatzen da.",
-  "Turning it on…": "Pizten…"
+  "Turning it on…": "Pizten…",
+  "{0} is in your workspace now, as a folder.": "{0} zure lan-eremuan dago orain, karpeta gisa.",
+  "Turn on Emkay Terminal first.": "Piztu lehenik Emkay Terminal.",
+  "Reload it": "Birkargatu",
+  "Saved in Emkay. Reload {0} to hear the difference?": "Emkayn gordeta. {0} birkargatu aldea entzuteko?"
 }
