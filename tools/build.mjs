@@ -23,6 +23,8 @@ ${wrap("./debugadapter.js", read("debugadapter.js"))}
 ${wrap("./emkayhouse.js", read("emkayhouse.js"))}
 ${wrap("./vendor/learn-runner.js", read("vendor/learn-runner.js"))}
 ${wrap("./codelearn.js", read("codelearn.js"))}
+${wrap("./terminal.js", read("terminal.js"))}
+${wrap("./emkayfiles.js", read("emkayfiles.js"))}
 ${wrap("./extension.js", read("extension.js"))}
 };
 const cache = {};
@@ -38,6 +40,14 @@ function localRequire(name) {
 module.exports = localRequire("./extension.js");
 })();
 `;
+// Every "./" file a bundled file require()s must be bundled too – the browser
+// can't fetch it (Emkay Code 0.10.0 missed terminal.js and emkayfiles.js).
+const bundled = [...out.matchAll(/^  "(\.\/[^"]+)": function/gm)].map((m) => m[1]);
+for (const f of bundled) {
+  for (const [, dep] of read(f.slice(2)).matchAll(/require\("(\.\/[^"]+)"\)/g)) {
+    if (!bundled.includes(dep)) throw new Error(`${f} requires ${dep}, which tools/build.mjs doesn't bundle`);
+  }
+}
 fs.mkdirSync(new URL("../dist", import.meta.url), { recursive: true });
 fs.writeFileSync(new URL("../dist/extension.js", import.meta.url), out);
 console.log(`dist/extension.js: ${out.length} bytes`);

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.1
+
+- **Emkay Code starts in vscode.dev again.** 0.10.0 left `terminal.js` and `emkayfiles.js` out of `dist/extension.js`, so in the browser it stopped at *cannot load module terminal.js* and every *Emkay:* command failed. They are in now, and `tools/build.mjs` stops if a file requires one that isn't bundled.
+
 ## 0.10.0
 
 - **Emkay's files** (#29): a view in the Explorer with the Emkay next to your code – its **Skills** (`/opt/emkay/skills`), **Settings** (mycroft.conf and the skills' own), **Data**, OpenVoiceOS' own **Python** and **the whole file system** – to look around in and change. A click opens the file; a save goes through Emkay Terminal's overlay, so it is kept and survives an update, and mycroft.conf and other JSON are checked before they are saved. Right-click a skill: **Export to my workspace**, **Show my changes**, **Undo my changes** (in the Emkay terminal, so you see what happens); a file in it: **Compare with my copy**. **Emkay: Browse Emkay's files in the Explorer** adds it as a folder of its own – only when you ask. Your workspace stays yours. Needs Emkay Terminal turned on, behind Emkay's settings lock.
