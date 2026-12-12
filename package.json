@@ -40,7 +40,9 @@
     "onUri",
     "onDebugResolve:emkay",
     "onDebugInitialConfigurations",
-    "onCommand:emkay.debug"
+    "onCommand:emkay.debug",
+    "onTerminalProfile:emkay.terminal",
+    "onCommand:emkay.openTerminal"
   ],
   "contributes": {
     "commands": [
@@ -225,6 +227,12 @@
         "title": "%cmd.learnToCode%",
         "category": "Emkay",
         "icon": "$(mortar-board)"
+      },
+      {
+        "command": "emkay.openTerminal",
+        "title": "%cmd.openTerminal%",
+        "category": "Emkay",
+        "icon": "$(terminal)"
       }
     ],
     "menus": {
@@ -463,7 +471,16 @@
           }
         ]
       }
-    ]
+    ],
+    "terminal": {
+      "profiles": [
+        {
+          "id": "emkay.terminal",
+          "title": "Emkay Terminal",
+          "icon": "terminal"
+        }
+      ]
+    }
   },
   "scripts": {
     "sync-template": "node tools/sync-template.mjs ../emkay-skill-template",
