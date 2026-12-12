@@ -46,5 +46,13 @@
   "cmd.sendToHouse": "Bidali skilla etxera",
   "cmd.disconnectHouse": "Deskonektatu Emkay Home-tik",
   "cmd.house": "Emkay Home",
-  "cmd.openTerminal": "Ireki Emkay Terminal"
+  "cmd.openTerminal": "Ireki Emkay Terminal",
+  "cmd.filesRefresh": "Freskatu Emkayren fitxategiak",
+  "cmd.browseFiles": "Arakatu Emkayren fitxategiak Arakatzailean",
+  "cmd.filesExport": "Esportatu nire lan-eremura",
+  "cmd.filesChanges": "Erakutsi nire aldaketak",
+  "cmd.filesUndo": "Desegin nire aldaketak",
+  "cmd.filesCompare": "Alderatu nire kopiarekin",
+  "view.files": "Emkayren fitxategiak",
+  "view.filesWelcome": "Zure kodearen ondoko Emkay: bere skillak, ezarpenak (mycroft.conf), datuak eta Python – begiratu eta aldatzeko. Emkay Terminal bidez irakurtzen ditu, beraz piztu hori lehenik.\n[Ireki Emkay Terminal](command:emkay.openTerminal)\n[Freskatu](command:emkay.files.refresh)"
 }

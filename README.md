@@ -75,6 +75,10 @@ clicks that install Emkay Code in vscode.dev, then you're writing a skill.
   `nano <file>` opens VS Code's own editor on Emkay's file (a save is kept, and
   offers to reload the skill), `file:line` in tracebacks and logs are links, and
   `emkay export <skill>` puts the skill into your workspace as a folder.
+- **Emkay's files** – a view in the Explorer with the Emkay next to your code:
+  its skills, settings (mycroft.conf), data and OpenVoiceOS' own Python, to
+  look around in and change. Right-click a skill to export it into your
+  workspace, see your changes or undo them; a file, to compare it with yours.
   The first time, it offers to turn the terminal on in Emkay.
 - **The full setup when you want it** – **Emkay: Open the skill in
   Codespaces** (Pylance, tests and debugging in the template's dev

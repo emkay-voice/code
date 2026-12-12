@@ -43,7 +43,8 @@
     "onDebugInitialConfigurations",
     "onCommand:emkay.debug",
     "onTerminalProfile:emkay.terminal",
-    "onCommand:emkay.openTerminal"
+    "onCommand:emkay.openTerminal",
+    "onView:emkay.files"
   ],
   "contributes": {
     "commands": [
@@ -234,6 +235,38 @@
         "title": "%cmd.openTerminal%",
         "category": "Emkay",
         "icon": "$(terminal)"
+      },
+      {
+        "command": "emkay.files.refresh",
+        "title": "%cmd.filesRefresh%",
+        "category": "Emkay",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "emkay.browseFiles",
+        "title": "%cmd.browseFiles%",
+        "category": "Emkay",
+        "icon": "$(root-folder-opened)"
+      },
+      {
+        "command": "emkay.files.export",
+        "title": "%cmd.filesExport%",
+        "category": "Emkay"
+      },
+      {
+        "command": "emkay.files.changes",
+        "title": "%cmd.filesChanges%",
+        "category": "Emkay"
+      },
+      {
+        "command": "emkay.files.undo",
+        "title": "%cmd.filesUndo%",
+        "category": "Emkay"
+      },
+      {
+        "command": "emkay.files.compare",
+        "title": "%cmd.filesCompare%",
+        "category": "Emkay"
       }
     ],
     "menus": {
@@ -280,6 +313,22 @@
         {
           "command": "emkay.house",
           "when": "false"
+        },
+        {
+          "command": "emkay.files.export",
+          "when": "false"
+        },
+        {
+          "command": "emkay.files.changes",
+          "when": "false"
+        },
+        {
+          "command": "emkay.files.undo",
+          "when": "false"
+        },
+        {
+          "command": "emkay.files.compare",
+          "when": "false"
         }
       ],
       "view/title": [
@@ -297,6 +346,16 @@
           "command": "emkay.putOnGitHub",
           "when": "view == emkay.browserSkill",
           "group": "navigation@3"
+        },
+        {
+          "command": "emkay.files.refresh",
+          "when": "view == emkay.files",
+          "group": "navigation@1"
+        },
+        {
+          "command": "emkay.browseFiles",
+          "when": "view == emkay.files",
+          "group": "navigation@2"
         }
       ],
       "view/item/context": [
@@ -309,6 +368,26 @@
           "command": "emkay.browserDelete",
           "when": "view == emkay.browserSkill",
           "group": "7_modification"
+        },
+        {
+          "command": "emkay.files.export",
+          "when": "view == emkay.files && viewItem == emkaySkill",
+          "group": "1_emkay@1"
+        },
+        {
+          "command": "emkay.files.changes",
+          "when": "view == emkay.files && viewItem == emkaySkill",
+          "group": "1_emkay@2"
+        },
+        {
+          "command": "emkay.files.undo",
+          "when": "view == emkay.files && viewItem == emkaySkill",
+          "group": "1_emkay@3"
+        },
+        {
+          "command": "emkay.files.compare",
+          "when": "view == emkay.files && viewItem == emkaySkillFile",
+          "group": "1_emkay@1"
         }
       ]
     },
@@ -325,6 +404,12 @@
           "name": "%view.browserSkill%",
           "when": "emkay.hasBrowserSkill",
           "icon": "media/icon.png"
+        },
+        {
+          "id": "emkay.files",
+          "name": "%view.files%",
+          "icon": "media/icon.png",
+          "visibility": "collapsed"
         }
       ]
     },
@@ -481,7 +566,13 @@
           "icon": "terminal"
         }
       ]
-    }
+    },
+    "viewsWelcome": [
+      {
+        "view": "emkay.files",
+        "contents": "%view.filesWelcome%"
+      }
+    ]
   },
   "scripts": {
     "sync-template": "node tools/sync-template.mjs ../emkay-skill-template",

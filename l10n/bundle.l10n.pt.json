@@ -254,5 +254,19 @@
   "{0} is in your workspace now, as a folder.": "{0} está agora no seu espaço de trabalho, como pasta.",
   "Turn on Emkay Terminal first.": "Ligue primeiro o Emkay Terminal.",
   "Reload it": "Recarregar",
-  "Saved in Emkay. Reload {0} to hear the difference?": "Guardado no Emkay. Recarregar {0} para ouvir a diferença?"
+  "Saved in Emkay. Reload {0} to hear the difference?": "Guardado no Emkay. Recarregar {0} para ouvir a diferença?",
+  "Skills": "Skills",
+  "Settings": "Definições",
+  "Data": "Dados",
+  "Python": "Python",
+  "The whole file system": "Todo o sistema de ficheiros",
+  "Couldn't read {0}: {1}": "Não foi possível ler {0}: {1}",
+  "Undo": "Anular",
+  "Undo your changes to {0}? They are taken out of Emkay.": "Anular as suas alterações em {0}? São retiradas do Emkay.",
+  "This file isn't in your workspace – export the skill first.": "Este ficheiro não está no seu espaço de trabalho – exporte primeiro a skill.",
+  "{0} – yours ↔ Emkay's": "{0} – o seu ↔ o do Emkay",
+  "Save anyway": "Guardar mesmo assim",
+  "{0} isn't valid JSON: {1}. Save it anyway?": "{0} não é JSON válido: {1}. Guardá-lo mesmo assim?",
+  "Not saved – {0} isn't valid JSON.": "Não guardado – {0} não é JSON válido.",
+  "Emkay's settings are locked – unlock them in the Emkay panel.": "As definições do Emkay estão bloqueadas – desbloqueie-as no painel do Emkay."
 }

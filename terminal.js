@@ -19,6 +19,20 @@ let count = 0;
 const SCHEME = "emkay-live";
 /** The open Emkay terminals, the last one last (for *Reload* after a save). */
 const ptys = new Set();
+/** A new Emkay terminal (set by register()). */
+let makePty = null;
+
+/**
+ * Type a line into the Emkay terminal – the last one used, or a new one, where the line goes in
+ * once it has started – so what Emkay Code does for you (reload, export, diff) is seen there.
+ */
+function runInTerminal(line) {
+  const pty = [...ptys].pop();
+  if (pty?.p) return pty.handleInput(line + "\r");
+  const fresh = makePty();
+  fresh.pending = line + "\r";
+  vscode.window.createTerminal({ name: "Emkay Terminal", pty: fresh, iconPath: new vscode.ThemeIcon("terminal") }).show();
+}
 
 // base64, in VS Code for the Web too (no Buffer there)
 const fromB64 = (s) => Uint8Array.from(atob(s || ""), (c) => c.charCodeAt(0));
@@ -37,7 +51,8 @@ function toB64(bytes) {
  */
 function register(context, { panel, listen, t }) {
   const make = () => new EmkayPty({ panel, listen, t });
-  const fs = new LiveFS({ panel, t, make });
+  makePty = make;
+  const fs = new LiveFS({ panel, t });
   context.subscriptions.push(
     vscode.workspace.registerFileSystemProvider(SCHEME, fs, { isCaseSensitive: true }),
     vscode.window.registerTerminalLinkProvider(new Links()),
@@ -204,21 +219,26 @@ async function unzipRaw(bytes) {
  * kept and survives an update; a file in a skill offers to reload it.
  */
 class LiveFS {
-  constructor({ panel, t, make }) {
+  constructor({ panel, t }) {
     this.panel = panel;
     this.t = t;
-    this.make = make;
     this.changed = new vscode.EventEmitter();
     this.onDidChangeFile = this.changed.event;
   }
 
   async call(op, uri, data) {
     const p = await this.panel();
-    const out = await p.op("term_fs", { op, path: uri.path, data });
+    let out;
+    try {
+      out = await p.op("term_fs", { op, path: uri.path, data });
+    } catch (e) {
+      out = { ok: false, error: String(e.message || e) };   // "not turned on", "locked"
+    }
     if (!out.ok) {
       if (out.error === "notfound") throw vscode.FileSystemError.FileNotFound(uri);
       if (out.error === "dir") throw vscode.FileSystemError.FileIsADirectory(uri);
       if (out.error === "not turned on") throw vscode.FileSystemError.Unavailable(this.t("Turn on Emkay Terminal first."));
+      if (out.error === "locked") throw vscode.FileSystemError.NoPermissions(this.t("Emkay's settings are locked – unlock them in the Emkay panel."));
       throw vscode.FileSystemError.NoPermissions(String(out.error));
     }
     return out;
@@ -239,9 +259,31 @@ class LiveFS {
   async readFile(uri) { return fromB64((await this.call("read", uri)).data); }
 
   async writeFile(uri, content) {
+    await this.checkJson(uri, content);
     const out = await this.call("write", uri, toB64(content));
     this.changed.fire([{ type: vscode.FileChangeType.Changed, uri }]);
     if (out.skill) this.offerReload(out.skill);
+  }
+
+  /**
+   * mycroft.conf and other JSON are checked before they are saved, as nano does (terminal#38):
+   * a broken one is only written when you say so. Whole-line // comments are allowed, as
+   * OpenVoiceOS reads mycroft.conf.
+   */
+  async checkJson(uri, content) {
+    const name = uri.path.split("/").pop();
+    const text = new TextDecoder().decode(content);
+    const json = name.endsWith(".json") || (name.endsWith(".conf") && /^\s*(\{|\/\/)/.test(text));
+    if (!json) return;
+    try {
+      JSON.parse(text.split("\n").map((l) => (l.trimStart().startsWith("//") ? "" : l)).join("\n"));
+    } catch (e) {
+      const t = this.t;
+      const yes = t("Save anyway");
+      const pick = await vscode.window.showWarningMessage(t("{0} isn't valid JSON: {1}. Save it anyway?", name, String(e.message)),
+        { modal: true }, yes);
+      if (pick !== yes) throw vscode.FileSystemError.NoPermissions(t("Not saved – {0} isn't valid JSON.", name));
+    }
   }
 
   async createDirectory(uri) { await this.call("mkdir", uri); }
@@ -259,13 +301,7 @@ class LiveFS {
     const yes = t("Reload it");
     const pick = await vscode.window.showInformationMessage(t("Saved in Emkay. Reload {0} to hear the difference?", skill), yes);
     if (pick !== yes) return;
-    const pty = [...ptys].pop();
-    const line = `emkay skills reload ${skill}\r`;
-    if (pty) return pty.handleInput(line);
-    // no Emkay terminal open: open one, and the line goes in once it has started
-    const fresh = this.make();
-    fresh.pending = line;
-    vscode.window.createTerminal({ name: "Emkay Terminal", pty: fresh, iconPath: new vscode.ThemeIcon("terminal") }).show();
+    runInTerminal(`emkay skills reload ${skill}`);
   }
 }
 
@@ -313,4 +349,4 @@ async function inWorkspace(path) {
   return found[0] || null;
 }
 
-module.exports = { register, unzipRaw };
+module.exports = { register, unzipRaw, SCHEME, runInTerminal, inWorkspace };

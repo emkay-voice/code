@@ -254,5 +254,19 @@
   "{0} is in your workspace now, as a folder.": "{0} zure lan-eremuan dago orain, karpeta gisa.",
   "Turn on Emkay Terminal first.": "Piztu lehenik Emkay Terminal.",
   "Reload it": "Birkargatu",
-  "Saved in Emkay. Reload {0} to hear the difference?": "Emkayn gordeta. {0} birkargatu aldea entzuteko?"
+  "Saved in Emkay. Reload {0} to hear the difference?": "Emkayn gordeta. {0} birkargatu aldea entzuteko?",
+  "Skills": "Skillak",
+  "Settings": "Ezarpenak",
+  "Data": "Datuak",
+  "Python": "Python",
+  "The whole file system": "Fitxategi-sistema osoa",
+  "Couldn't read {0}: {1}": "Ezin izan da {0} irakurri: {1}",
+  "Undo": "Desegin",
+  "Undo your changes to {0}? They are taken out of Emkay.": "{0}-(e)n egindako aldaketak desegin? Emkaytik kenduko dira.",
+  "This file isn't in your workspace – export the skill first.": "Fitxategi hau ez dago zure lan-eremuan – esportatu skilla lehenik.",
+  "{0} – yours ↔ Emkay's": "{0} – zurea ↔ Emkayrena",
+  "Save anyway": "Gorde hala ere",
+  "{0} isn't valid JSON: {1}. Save it anyway?": "{0} ez da JSON baliozkoa: {1}. Gorde hala ere?",
+  "Not saved – {0} isn't valid JSON.": "Ez da gorde – {0} ez da JSON baliozkoa.",
+  "Emkay's settings are locked – unlock them in the Emkay panel.": "Emkayren ezarpenak blokeatuta daude – desblokeatu Emkay panelean."
 }
