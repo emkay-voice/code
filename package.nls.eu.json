@@ -45,5 +45,6 @@
   "cmd.connectHouse": "Konektatu zure Emkay Home-ra…",
   "cmd.sendToHouse": "Bidali skilla etxera",
   "cmd.disconnectHouse": "Deskonektatu Emkay Home-tik",
-  "cmd.house": "Emkay Home"
+  "cmd.house": "Emkay Home",
+  "cmd.openTerminal": "Ireki Emkay Terminal"
 }

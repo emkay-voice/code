@@ -19,6 +19,7 @@ const codeHelp = require("./codehelp.js");   // go to definition, hover, complet
 const debugAdapter = require("./debugadapter.js");   // Debug the skill in Emkay (#13)
 const house = require("./emkayhouse.js");   // Connect to your Emkay Home: its home while you try, Send to the house
 const codeLearn = require("./codelearn.js");   // Learn to code: Emkay Blocks' lessons, in Python (#22)
+const emkayTerminal = require("./terminal.js");   // Emkay Terminal as a VS Code terminal (#25)
 const debugListeners = new Set();   // Emkay's debugger events (stopped, continued …), for the debug adapter
 let refreshSkillFiles = () => {};
 let warmCodeHelp = () => {};
@@ -387,6 +388,9 @@ class Panel {
       case "debug":
         for (const fn of debugListeners) fn(m);
         break;
+      case "term":   // Emkay Terminal (terminal.js, code#25)
+        for (const fn of termListeners) fn(m);
+        break;
       case "happened": {
         learnHooks?.onHappened(m);
         // how a question went, in the output too (code#15)
@@ -431,6 +435,9 @@ class Panel {
     });
   }
 }
+
+/** Emkay Terminal's sessions listen to "term" messages (terminal.js). */
+const termListeners = new Set();
 
 function openPanel(context) {
   if (!panel) panel = new Panel(context);
@@ -2399,6 +2406,12 @@ function activate(context) {
     op: async (op, args) => { if (!panel) await run(context, { quiet: true }); return panel.op(op, args); },
     onEvent: (fn) => { debugListeners.add(fn); return () => debugListeners.delete(fn); },
     out: (text) => { out.appendLine(text); out.show(true); },
+  });
+  // Emkay Terminal as a VS Code terminal (code#25)
+  emkayTerminal.register(context, {
+    panel: async () => { const p = openPanel(context); await p.whenReady(); return p; },
+    listen: (fn) => { termListeners.add(fn); return () => termListeners.delete(fn); },
+    t,
   });
   reg("emkay.setupPython", async () => offerPython(context, await findSkill(), { asked: true }));
   // Help (emkay-voice/dev#3): dev.emkay.ai's help, in VS Code's language

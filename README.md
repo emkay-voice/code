@@ -65,6 +65,14 @@ clicks that install Emkay Code in vscode.dev, then you're writing a skill.
   variables, for the skill as it runs in Emkay, in vscode.dev too (Chrome,
   Edge). **Emkay: Evaluate in the skill…** looks at `self.settings` and
   friends without stopping it.
+- **Emkay Terminal** – **Emkay: Open Emkay Terminal**, or *Emkay Terminal*
+  under **+ ▾** in the terminal panel: a shell into the Emkay next to your
+  code ([emkay-voice/terminal](https://github.com/emkay-voice/terminal)) –
+  `ls /opt/emkay/skills`, `ologs -f`, `bus watch`, `ovos-say-to "…"`, `python`,
+  and `man` explains every command in plain words. It goes over the same bridge
+  as the panel, so it works in vscode.dev too; `clip` copies to VS Code's
+  clipboard, `open` opens a tab, `download` and `upload` save and pick files.
+  The first time, it offers to turn the terminal on in Emkay.
 - **The full setup when you want it** – **Emkay: Open the skill in
   Codespaces** (Pylance, tests and debugging in the template's dev
   container), or on a PC **Emkay: Set up Python for this skill…** (a

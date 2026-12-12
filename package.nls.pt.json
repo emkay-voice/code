@@ -45,5 +45,6 @@
   "cmd.connectHouse": "Ligar ao teu Emkay Home…",
   "cmd.sendToHouse": "Enviar a skill para a casa",
   "cmd.disconnectHouse": "Desligar do Emkay Home",
-  "cmd.house": "Emkay Home"
+  "cmd.house": "Emkay Home",
+  "cmd.openTerminal": "Abrir o Emkay Terminal"
 }

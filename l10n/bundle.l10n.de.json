@@ -244,5 +244,11 @@
   "Emkay Code is connected to your Emkay Home ({0}).": "Emkay Code ist mit deinem Emkay Home ({0}) verbunden.",
   "Couldn't connect to the house: {0}": "Verbindung zum Haus fehlgeschlagen: {0}",
   "Disconnect Emkay Code from {0}? Remove \"Emkay Code\" from the Emkays on the house page too, to take the access back.": "Emkay Code von {0} trennen? Entferne „Emkay Code“ auch bei den Emkays auf der Seite des Hauses, um den Zugang zurückzunehmen.",
-  "Install on one of my Emkays": "Auf einem meiner Emkays installieren"
+  "Install on one of my Emkays": "Auf einem meiner Emkays installieren",
+  "Connecting to Emkay…": "Verbinde mit Emkay…",
+  "Emkay Terminal couldn't start: {0}": "Emkay Terminal konnte nicht starten: {0}",
+  "The settings are locked – unlock them in the Emkay panel, and open the terminal again.": "Die Einstellungen sind gesperrt – entsperre sie im Emkay-Bereich und öffne das Terminal erneut.",
+  "Turn it on": "Einschalten",
+  "Emkay Terminal isn't turned on in this Emkay yet. Turn it on? It is installed like a skill.": "Emkay Terminal ist in diesem Emkay noch nicht eingeschaltet. Einschalten? Es wird wie ein Skill installiert.",
+  "Turning it on…": "Schalte ein…"
 }

@@ -2,6 +2,7 @@
 
 ## Next
 
+- **Emkay Terminal** (#25): **Emkay: Open Emkay Terminal**, and the *Emkay Terminal* profile in the terminal panel's **+ ▾** – the same terminal as in Emkay's own panel ([emkay-voice/terminal](https://github.com/emkay-voice/terminal)), as a VS Code terminal. A pseudoterminal over the bridge to the Emkay panel (its `term_*` ops), so there is no process on your computer and it works in vscode.dev too. `clip` goes to VS Code's clipboard, `open` to a new tab, `download` asks where to save, and `upload` picks files. If the terminal isn't on in that Emkay, it offers to turn it on, behind Emkay's settings lock. Needs emkay-voice/emkay's `term_*` dev ops.
 - **Emkay: Learn to code…** (#22) – Emkay Blocks' *Learn to code* lessons, solved in Python, and four that are only for Python (a function, golden utterances, your own tests with pytest, a dictionary). The Python itself is checked too: the lesson in the Explorer, *Check my solution* (Emkay tries the skill with the same runner as Blocks and says what failed), a hint ladder, and *Show me how* (the model solution beside your files).
 - **Emkay: Add language** offers Swedish and Norwegian Bokmål too (sv-SE, nb-NO), the languages Emkay's skills got in emkay-voice/design#3.
 - **Emkay: Install on one of my Emkays…** (#19): my.emkay.ai opens with your skill's GitHub repository, and you tick the Emkays of My Emkay that should have it – each installs it the next time it syncs. Like *Send to my Emkay*, only what is pushed goes. Needs emkay-voice/my#1 and emkay-voice/ovos-PHAL-plugin-sync#2.
