@@ -54,5 +54,6 @@
   "cmd.filesUndo": "Annuler mes changements",
   "cmd.filesCompare": "Comparer avec ma copie",
   "view.files": "Fichiers d'Emkay",
-  "view.filesWelcome": "L'Emkay à côté de votre code : ses skills, ses réglages (mycroft.conf), ses données et son Python – pour regarder et modifier. Il les lit via Emkay Terminal, activez-le d'abord.\n[Ouvrir Emkay Terminal](command:emkay.openTerminal)\n[Actualiser](command:emkay.files.refresh)"
+  "view.filesWelcome": "L'Emkay à côté de votre code : ses skills, ses réglages (mycroft.conf), ses données et son Python – pour regarder et modifier. Il les lit via Emkay Terminal, activez-le d'abord.\n[Ouvrir Emkay Terminal](command:emkay.openTerminal)\n[Actualiser](command:emkay.files.refresh)",
+  "cmd.chooseProfile": "Démarrer avec un profil…"
 }

@@ -54,5 +54,6 @@
   "cmd.filesUndo": "Desegin nire aldaketak",
   "cmd.filesCompare": "Alderatu nire kopiarekin",
   "view.files": "Emkayren fitxategiak",
-  "view.filesWelcome": "Zure kodearen ondoko Emkay: bere skillak, ezarpenak (mycroft.conf), datuak eta Python – begiratu eta aldatzeko. Emkay Terminal bidez irakurtzen ditu, beraz piztu hori lehenik.\n[Ireki Emkay Terminal](command:emkay.openTerminal)\n[Freskatu](command:emkay.files.refresh)"
+  "view.filesWelcome": "Zure kodearen ondoko Emkay: bere skillak, ezarpenak (mycroft.conf), datuak eta Python – begiratu eta aldatzeko. Emkay Terminal bidez irakurtzen ditu, beraz piztu hori lehenik.\n[Ireki Emkay Terminal](command:emkay.openTerminal)\n[Freskatu](command:emkay.files.refresh)",
+  "cmd.chooseProfile": "Abiarazi profil batekin…"
 }

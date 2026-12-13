@@ -43,7 +43,131 @@ function emkayUrl() {
   const base = vscode.workspace.getConfiguration("emkay").get("url") || "https://app.emkay.ai/";
   const u = new URL(base);
   u.searchParams.set("dev", "");
+  // the profile the dev Emkay runs (emkay-voice/code#35): one of emkay.ai's by
+  // its name, the project's own in the address itself; each its own storage
+  if (profile?.site) u.searchParams.set("setup", profile.site);
+  if (profile?.json) u.hash = `setup=${b64url(profile.json)}`;
   return u.toString().replace("dev=", "dev");
+}
+
+// ------------------------------------------------------------ profiles
+/**
+ * Start the dev Emkay with a profile (emkay-voice/code#35): emkay.ai's ready-
+ * made ones (app.emkay.ai/setups/index.json) or the project's own –
+ * `.emkay/profile.json`, or several in `.emkay/profiles/*.json` – kept in git,
+ * so everyone who opens the project tests against the same Emkay. The choice
+ * is kept per workspace; the project's file is read again at every start, so
+ * an edit to it counts. The status bar says which one runs.
+ */
+/** @type {{label: string, site?: string, file?: string, json?: string} | null} */
+let profile = null;
+/** @type {vscode.StatusBarItem} */ let profileStatus;
+
+function b64url(text) {
+  return base64(new TextEncoder().encode(text)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+/** The project's own profiles: [{label, file}] from .emkay/profile.json and .emkay/profiles/*.json. */
+async function projectProfiles() {
+  const found = [];
+  for (const folder of vscode.workspace.workspaceFolders || []) {
+    const one = vscode.Uri.joinPath(folder.uri, ".emkay", "profile.json");
+    if (await exists(one)) found.push(one);
+    const dir = vscode.Uri.joinPath(folder.uri, ".emkay", "profiles");
+    try {
+      for (const [name, type] of await vscode.workspace.fs.readDirectory(dir)) {
+        if (type === vscode.FileType.File && name.endsWith(".json")) found.push(vscode.Uri.joinPath(dir, name));
+      }
+    } catch {}
+  }
+  const out = [];
+  for (const uri of found) {
+    let p = {};
+    try { p = JSON.parse(await readText(uri) || "{}"); } catch {}
+    out.push({ label: p.name || vscode.workspace.asRelativePath(uri), file: uri.toString() });
+  }
+  return out;
+}
+
+/** The chosen profile as it is now: the project's file read again. */
+async function loadProfile(context) {
+  const kept = context.workspaceState.get("emkay.profile") || null;
+  profile = kept;
+  if (kept?.file) {
+    const text = await readText(vscode.Uri.parse(kept.file));
+    try { profile = { ...kept, json: JSON.stringify(JSON.parse(text || "")) }; }
+    catch (e) {
+      vscode.window.showWarningMessage(t("Couldn't read the profile {0}: {1}",
+        vscode.workspace.asRelativePath(vscode.Uri.parse(kept.file)), e.message));
+      profile = null;
+    }
+  }
+  setProfileStatus();
+}
+
+function setProfileStatus() {
+  if (!profileStatus) return;
+  profileStatus.text = `$(account) ${profile ? profile.label : t("No profile")}`;
+  profileStatus.tooltip = profile ? t("The dev Emkay runs with the profile {0} – click to change", profile.label)
+    : t("Start the dev Emkay with a profile…");
+  profileStatus.command = "emkay.chooseProfile";
+  if (panel || profile) profileStatus.show(); else profileStatus.hide();
+}
+
+async function chooseProfile(context) {
+  const base = vscode.workspace.getConfiguration("emkay").get("url") || "https://app.emkay.ai/";
+  const site = fetch(new URL("setups/index.json", base)).then((r) => (r.ok ? r.json() : { setups: [] }))
+    .catch(() => ({ setups: [] }));
+  const items = [{ label: `$(circle-slash) ${t("No profile – my dev Emkay")}`, pick: null }];
+  const own = await projectProfiles();
+  if (own.length) items.push({ label: t("In this project"), kind: vscode.QuickPickItemKind.Separator });
+  for (const p of own) {
+    items.push({ label: `$(file) ${p.label}`, description: vscode.workspace.asRelativePath(vscode.Uri.parse(p.file)), pick: p });
+  }
+  const list = (await site).setups || [];
+  // a kiosk keeps nothing and locks itself: not one to develop in
+  const usable = list.filter((p) => p.group !== "kiosk");
+  if (usable.length) items.push({ label: t("On emkay.ai"), kind: vscode.QuickPickItemKind.Separator });
+  for (const p of usable) {
+    items.push({ label: `${p.icon || "$(globe)"} ${p.name}`, description: p.id, detail: p.description,
+      pick: { label: p.name, site: p.id } });
+  }
+  if (!own.length) {
+    items.push({ label: t("In this project"), kind: vscode.QuickPickItemKind.Separator },
+      { label: `$(new-file) ${t("Make .emkay/profile.json for this project")}`, make: true });
+  }
+  const chosen = await vscode.window.showQuickPick(items,
+    { placeHolder: t("Which Emkay should your skill be tested in?"), matchOnDescription: true });
+  if (!chosen) return;
+  if (chosen.make) return makeProfile(context);
+  await context.workspaceState.update("emkay.profile", chosen.pick);
+  await loadProfile(context);
+  restartPanel(context);
+}
+
+/** An example .emkay/profile.json to start from, then chosen. */
+async function makeProfile(context) {
+  const folder = vscode.workspace.workspaceFolders?.[0];
+  if (!folder) return;
+  const uri = vscode.Uri.joinPath(folder.uri, ".emkay", "profile.json");
+  const lang = (vscode.env.language || "en").toLowerCase().startsWith("da") ? "da-DK" : "en-US";
+  const example = { id: "my-skill-test", name: t("My skill, age 8"), lang, age: 8, base: "full", skills: { add: [] } };
+  if (!(await exists(uri))) {
+    await vscode.workspace.fs.writeFile(uri, new TextEncoder().encode(JSON.stringify(example, null, 1) + "\n"));
+  }
+  await vscode.window.showTextDocument(uri);
+  await context.workspaceState.update("emkay.profile", { label: example.name, file: uri.toString() });
+  await loadProfile(context);
+  restartPanel(context);
+}
+
+/** The dev Emkay again, now with the profile (in its own storage). */
+function restartPanel(context) {
+  if (!panel) return void setProfileStatus();
+  const old = panel;
+  panel = null;
+  old.view.dispose();
+  openPanel(context);
 }
 
 /** bytes -> base64, in pieces (String.fromCharCode takes a limited number of arguments). */
@@ -250,9 +374,10 @@ class Panel {
     this.view.iconPath = vscode.Uri.joinPath(context.extensionUri, "media", "icon.png");
     this.view.webview.html = this.html();
     this.view.onDidDispose(() => {
-      panel = null;
+      if (panel === this) panel = null;   // a restart with a profile has made the next one already
       for (const w of this.waiting.values()) w.reject(new Error(t("Emkay was closed")));
       setStatus();
+      setProfileStatus();
     });
     this.view.webview.onDidReceiveMessage((m) => this.onMessage(m));
   }
@@ -444,6 +569,7 @@ function openPanel(context) {
   if (!panel) panel = new Panel(context);
   else panel.view.reveal(vscode.ViewColumn.Beside, true);
   setStatus();
+  setProfileStatus();
   return panel;
 }
 
@@ -2351,6 +2477,11 @@ function activate(context) {
   reg("emkay.fromBlocks", () => fromBlocks(context));
   reg("emkay.openChosen", () => openChosen(context));
   reg("emkay.stop", () => stop());
+  // the profile the dev Emkay runs (emkay-voice/code#35)
+  profileStatus = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 49.5);
+  context.subscriptions.push(profileStatus);
+  reg("emkay.chooseProfile", () => chooseProfile(context));
+  loadProfile(context).catch(() => {});
   reg("emkay.showLog", () => out.show());
   reg("emkay.send", () => sendToEmkay(context));
   reg("emkay.installOnMy", () => installOnMyEmkays());

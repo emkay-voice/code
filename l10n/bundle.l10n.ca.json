@@ -268,5 +268,15 @@
   "Save anyway": "Desa igualment",
   "{0} isn't valid JSON: {1}. Save it anyway?": "{0} no és JSON vàlid: {1}. El vols desar igualment?",
   "Not saved – {0} isn't valid JSON.": "No desat – {0} no és JSON vàlid.",
-  "Emkay's settings are locked – unlock them in the Emkay panel.": "Els ajustos d'Emkay estan bloquejats – desbloqueja'ls al tauler d'Emkay."
+  "Emkay's settings are locked – unlock them in the Emkay panel.": "Els ajustos d'Emkay estan bloquejats – desbloqueja'ls al tauler d'Emkay.",
+  "Couldn't read the profile {0}: {1}": "No s'ha pogut llegir el perfil {0}: {1}",
+  "No profile": "Sense perfil",
+  "The dev Emkay runs with the profile {0} – click to change": "L'Emkay de desenvolupament fa servir el perfil {0} – clica per canviar",
+  "Start the dev Emkay with a profile…": "Inicia l'Emkay de desenvolupament amb un perfil…",
+  "No profile – my dev Emkay": "Sense perfil – el meu Emkay de desenvolupament",
+  "In this project": "En aquest projecte",
+  "On emkay.ai": "A emkay.ai",
+  "Make .emkay/profile.json for this project": "Crea .emkay/profile.json per a aquest projecte",
+  "Which Emkay should your skill be tested in?": "En quin Emkay es prova el teu skill?",
+  "My skill, age 8": "El meu skill, 8 anys"
 }

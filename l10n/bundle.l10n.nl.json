@@ -268,5 +268,15 @@
   "Save anyway": "Toch opslaan",
   "{0} isn't valid JSON: {1}. Save it anyway?": "{0} is geen geldige JSON: {1}. Toch opslaan?",
   "Not saved – {0} isn't valid JSON.": "Niet opgeslagen – {0} is geen geldige JSON.",
-  "Emkay's settings are locked – unlock them in the Emkay panel.": "Emkay's instellingen zijn vergrendeld – ontgrendel ze in het Emkay-paneel."
+  "Emkay's settings are locked – unlock them in the Emkay panel.": "Emkay's instellingen zijn vergrendeld – ontgrendel ze in het Emkay-paneel.",
+  "Couldn't read the profile {0}: {1}": "Kon het profiel {0} niet lezen: {1}",
+  "No profile": "Geen profiel",
+  "The dev Emkay runs with the profile {0} – click to change": "De dev-Emkay draait met het profiel {0} – klik om te wisselen",
+  "Start the dev Emkay with a profile…": "De dev-Emkay starten met een profiel…",
+  "No profile – my dev Emkay": "Geen profiel – mijn dev-Emkay",
+  "In this project": "In dit project",
+  "On emkay.ai": "Op emkay.ai",
+  "Make .emkay/profile.json for this project": ".emkay/profile.json maken voor dit project",
+  "Which Emkay should your skill be tested in?": "In welke Emkay moet je skill getest worden?",
+  "My skill, age 8": "Mijn skill, 8 jaar"
 }

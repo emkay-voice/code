@@ -270,5 +270,15 @@
   "Save anyway": "Gem alligevel",
   "{0} isn't valid JSON: {1}. Save it anyway?": "{0} er ikke gyldig JSON: {1}. Gem den alligevel?",
   "Not saved – {0} isn't valid JSON.": "Ikke gemt – {0} er ikke gyldig JSON.",
-  "Emkay's settings are locked – unlock them in the Emkay panel.": "Emkays indstillinger er låst – lås dem op i Emkay-panelet."
+  "Emkay's settings are locked – unlock them in the Emkay panel.": "Emkays indstillinger er låst – lås dem op i Emkay-panelet.",
+  "Couldn't read the profile {0}: {1}": "Kunne ikke læse profilen {0}: {1}",
+  "No profile": "Ingen profil",
+  "The dev Emkay runs with the profile {0} – click to change": "Dev-Emkay kører med profilen {0} – klik for at skifte",
+  "Start the dev Emkay with a profile…": "Start dev-Emkay med en profil…",
+  "No profile – my dev Emkay": "Ingen profil – min dev-Emkay",
+  "In this project": "I dette projekt",
+  "On emkay.ai": "På emkay.ai",
+  "Make .emkay/profile.json for this project": "Lav .emkay/profile.json til dette projekt",
+  "Which Emkay should your skill be tested in?": "Hvilken Emkay skal din skill testes i?",
+  "My skill, age 8": "Min skill, 8 år"
 }
