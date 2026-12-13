@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.4
+
+- **Emkay: Start with a profile…** (#35): the dev Emkay set up for a test – one of emkay.ai's profiles (an age for the teachers, Emkay Light, a demo) or the project's own `.emkay/profile.json`, or several in `.emkay/profiles/`, kept in git so everyone tests against the same Emkay. No profile in the project yet? The list offers to make one. Each profile runs in its own storage; the status bar shows which one runs, and a click changes it. A profile can pin skills to a version, take them straight from GitHub, and pin Emkay itself (emkay-voice/emkay#344). Needs emkay-voice/emkay#342.
+
 ## 0.10.3
 
 - **Emkay's files and `nano` work.** Emkay Code sent the file operation as `op`, which took the place of the order's own name (`term_fs`), so Emkay answered *no op "places"* / *no op "stat"*: the *Emkay's files* view stayed empty, *Browse Emkay's files* said *Unable to resolve workspace folder*, and `nano` couldn't open Emkay's files. It is `fs_op` now, and the order's name is always put last. Needs emkay-voice/emkay with `term_fs {fs_op}`.
