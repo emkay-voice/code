@@ -268,5 +268,15 @@
   "Save anyway": "Gorde hala ere",
   "{0} isn't valid JSON: {1}. Save it anyway?": "{0} ez da JSON baliozkoa: {1}. Gorde hala ere?",
   "Not saved – {0} isn't valid JSON.": "Ez da gorde – {0} ez da JSON baliozkoa.",
-  "Emkay's settings are locked – unlock them in the Emkay panel.": "Emkayren ezarpenak blokeatuta daude – desblokeatu Emkay panelean."
+  "Emkay's settings are locked – unlock them in the Emkay panel.": "Emkayren ezarpenak blokeatuta daude – desblokeatu Emkay panelean.",
+  "Couldn't read the profile {0}: {1}": "Ezin izan da {0} profila irakurri: {1}",
+  "No profile": "Profilik ez",
+  "The dev Emkay runs with the profile {0} – click to change": "Garapeneko Emkay {0} profilarekin dabil – egin klik aldatzeko",
+  "Start the dev Emkay with a profile…": "Abiarazi garapeneko Emkay profil batekin…",
+  "No profile – my dev Emkay": "Profilik ez – nire garapeneko Emkay",
+  "In this project": "Proiektu honetan",
+  "On emkay.ai": "emkay.ai-n",
+  "Make .emkay/profile.json for this project": "Sortu .emkay/profile.json proiektu honetarako",
+  "Which Emkay should your skill be tested in?": "Zein Emkaytan probatu behar da zure skilla?",
+  "My skill, age 8": "Nire skilla, 8 urte"
 }

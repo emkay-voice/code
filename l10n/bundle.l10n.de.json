@@ -268,5 +268,15 @@
   "Save anyway": "Trotzdem speichern",
   "{0} isn't valid JSON: {1}. Save it anyway?": "{0} ist kein gültiges JSON: {1}. Trotzdem speichern?",
   "Not saved – {0} isn't valid JSON.": "Nicht gespeichert – {0} ist kein gültiges JSON.",
-  "Emkay's settings are locked – unlock them in the Emkay panel.": "Emkays Einstellungen sind gesperrt – entsperre sie im Emkay-Panel."
+  "Emkay's settings are locked – unlock them in the Emkay panel.": "Emkays Einstellungen sind gesperrt – entsperre sie im Emkay-Panel.",
+  "Couldn't read the profile {0}: {1}": "Das Profil {0} konnte nicht gelesen werden: {1}",
+  "No profile": "Kein Profil",
+  "The dev Emkay runs with the profile {0} – click to change": "Das Dev-Emkay läuft mit dem Profil {0} – zum Ändern klicken",
+  "Start the dev Emkay with a profile…": "Das Dev-Emkay mit einem Profil starten…",
+  "No profile – my dev Emkay": "Kein Profil – mein Dev-Emkay",
+  "In this project": "In diesem Projekt",
+  "On emkay.ai": "Auf emkay.ai",
+  "Make .emkay/profile.json for this project": ".emkay/profile.json für dieses Projekt anlegen",
+  "Which Emkay should your skill be tested in?": "In welchem Emkay soll dein Skill getestet werden?",
+  "My skill, age 8": "Mein Skill, 8 Jahre"
 }

@@ -149,6 +149,12 @@
         "icon": "$(question)"
       },
       {
+        "command": "emkay.chooseProfile",
+        "title": "%cmd.chooseProfile%",
+        "category": "Emkay",
+        "icon": "$(account)"
+      },
+      {
         "command": "emkay.stop",
         "title": "%cmd.stop%",
         "category": "Emkay",
