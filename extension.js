@@ -432,7 +432,7 @@ class Panel {
     const id = this.nextId++;
     return new Promise((resolve, reject) => {
       this.waiting.set(id, { resolve, reject });
-      this.view.webview.postMessage({ toEmkay: { op, id, ...args } });
+      this.view.webview.postMessage({ toEmkay: { ...args, op, id } });   // op last: an argument can't replace it
     });
   }
 }

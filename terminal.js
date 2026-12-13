@@ -230,7 +230,7 @@ class LiveFS {
     const p = await this.panel();
     let out;
     try {
-      out = await p.op("term_fs", { op, path: uri.path, data });
+      out = await p.op("term_fs", { fs_op: op, path: uri.path, data });
     } catch (e) {
       out = { ok: false, error: String(e.message || e) };   // "not turned on", "locked"
     }

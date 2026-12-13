@@ -27,7 +27,7 @@ class Tree {
     if (!node) {
       try {
         const p = await this.panel();
-        const out = await p.op("term_fs", { op: "places", path: "" });
+        const out = await p.op("term_fs", { fs_op: "places", path: "" });
         return (out.places || []).map(([place, path]) => ({ place, uri: live(path) }));
       } catch {
         return [];   // not turned on, or locked: the view's welcome says what to do
