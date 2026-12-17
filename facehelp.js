@@ -21,7 +21,7 @@ const FACE = {
   mouthSize: ["regular", "large"],
   colours: ["visage", "ember", "mint", "rose", "ice", "mark1"],
 };
-const PAGE_BLOCKS = ["heading", "text", "big", "image", "list", "chips", "row", "column", "buttons", "button", "spacer"];
+const PAGE_BLOCKS = ["heading", "text", "markdown", "big", "image", "list", "chips", "row", "column", "buttons", "button", "spacer"];
 
 /** The key whose string value the cursor is in – "name" in `{"name": "ha|` – and the text near it. */
 function where(doc, pos) {
@@ -40,6 +40,8 @@ function items(names, kind, detail) {
   });
 }
 
+const MD = "The text as markdown – headings, lists, tables, links and pictures – drawn safely, never as HTML (ovos-gui-web)";
+
 class FaceAndPage {
   provideCompletionItems(doc, pos) {
     const w = where(doc, pos);
@@ -49,6 +51,8 @@ class FaceAndPage {
     if (face && w.key === "name") return items(EXPRESSIONS, vscode.CompletionItemKind.EnumMember, t("An expression on Emkay's face (ovos.face.expression)"));
     if (face && FACE[w.key]) return items(FACE[w.key], vscode.CompletionItemKind.EnumMember, `ovos.face.set – ${w.key}`);
     if (page && w.key === "type") return items(PAGE_BLOCKS, vscode.CompletionItemKind.Struct, t("A block on a page (ovos-page/1)"));
+    // SYSTEM_text's "format" (emkay-voice/ovos-gui-web#2); a markdown part on a page has its own type
+    if (w.key === "format" && /SYSTEM_text|show_text/.test(w.near)) return items(["markdown"], vscode.CompletionItemKind.EnumMember, t(MD));
     return [];
   }
 }
