@@ -1,0 +1,76 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "ovos-face/1 – a face pack",
+ "description": "A face for Emkay's screen (ovos-gui-web): which eyes and mouth to draw, where they sit and the colours. Data, no code. https://github.com/emkay-voice/ovos-gui-web/blob/main/docs/FACE_PACKS.md",
+ "type": "object",
+ "required": ["format", "name", "eyes", "mouth", "layout"],
+ "definitions": {
+  "hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+  "eyeStyle": { "enum": ["lens", "block", "visor", "aperture", "mono", "oval", "pixel", "dot"] },
+  "mouthStyle": { "enum": ["outline", "solid", "waveform", "bars", "grille", "orb", "none"] },
+  "slot": {
+   "type": "object", "required": ["x", "y", "r"],
+   "properties": { "x": { "type": "number" }, "y": { "type": "number" }, "r": { "type": "number", "description": "The eye's radius on the 480 × 800 frame." } }
+  },
+  "mouthSlot": {
+   "type": "object", "required": ["x", "y", "w"],
+   "properties": { "x": { "type": "number" }, "y": { "type": "number" }, "w": { "type": "number", "description": "The mouth's width on the frame." } }
+  },
+  "layout": {
+   "type": "object", "required": ["eyes", "mouth"],
+   "properties": {
+    "eyes": { "type": "array", "items": { "$ref": "#/definitions/slot" }, "minItems": 1 },
+    "mouth": { "$ref": "#/definitions/mouthSlot" }
+   }
+  }
+ },
+ "properties": {
+  "format": { "const": "ovos-face/1", "description": "Always ovos-face/1." },
+  "name": { "type": "string", "pattern": "^[a-z0-9_-]+$", "description": "Lower-case letters, digits, - and _: the name the face is picked by." },
+  "title": { "type": "string", "description": "Shown in pickers." },
+  "author": { "type": "string" },
+  "license": { "type": "string" },
+  "eyes": {
+   "description": "An eye style, or { \"style\": …, options }. lens with \"expressive\": true keeps round eyes that show every expression.",
+   "oneOf": [
+    { "$ref": "#/definitions/eyeStyle" },
+    { "type": "object", "required": ["style"], "properties": { "style": { "$ref": "#/definitions/eyeStyle" }, "expressive": { "type": "boolean" } } }
+   ]
+  },
+  "mouth": {
+   "description": "A mouth style, or { \"style\": …, options }. outline takes stroke (line width) and lift (a smile at the corners).",
+   "oneOf": [
+    { "$ref": "#/definitions/mouthStyle" },
+    { "type": "object", "required": ["style"], "properties": { "style": { "$ref": "#/definitions/mouthStyle" }, "stroke": { "type": "number" }, "lift": { "type": "number" } } }
+   ]
+  },
+  "backdrop": {
+   "type": "object", "description": "A picture behind the full face: { \"style\": \"image\", \"image\": \"…\", \"x\", \"y\", \"w\", \"h\" }.",
+   "properties": { "style": { "const": "image" }, "image": { "type": "string" }, "x": { "type": "number" }, "y": { "type": "number" }, "w": { "type": "number" }, "h": { "type": "number" } }
+  },
+  "layout": {
+   "type": "object", "required": ["full"],
+   "properties": { "full": { "$ref": "#/definitions/layout" }, "compact": { "$ref": "#/definitions/layout" } }
+  },
+  "box": {
+   "type": "object", "description": "The part of the frame the full face covers.",
+   "properties": { "x": { "type": "number" }, "y": { "type": "number" }, "w": { "type": "number" }, "h": { "type": "number" } }
+  },
+  "badge": {
+   "type": "object", "description": "The small face over a page.",
+   "properties": {
+    "shape": { "enum": ["circle", "rounded"] },
+    "centre": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+    "radius": { "type": "number" }, "corner": { "type": "number" }
+   }
+  },
+  "palette": {
+   "type": "object", "additionalProperties": false,
+   "properties": {
+    "eye": { "$ref": "#/definitions/hex" }, "eyeDim": { "$ref": "#/definitions/hex" }, "mouth": { "$ref": "#/definitions/hex" },
+    "accent": { "$ref": "#/definitions/hex" }, "led": { "$ref": "#/definitions/hex" }, "matrix": { "$ref": "#/definitions/hex" },
+    "matrixGlow": { "$ref": "#/definitions/hex" }
+   }
+  }
+ }
+}

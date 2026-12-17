@@ -285,5 +285,21 @@
   "A block on a page (ovos-page/1)": "Un blocco su una pagina (ovos-page/1)",
   "An expression on Emkay's face for a while: {\"name\": \"happy\", \"seconds\": 3}, or several in a row: {\"steps\": [{\"name\": \"look-up\", \"seconds\": 0.5}, {\"name\": \"wink\"}]}. A face without expressive eyes shows the nearest it has.": "Un'espressione sulla faccia di Emkay per un po': {\"name\": \"happy\", \"seconds\": 3}, o più di una di fila: {\"steps\": [{\"name\": \"look-up\", \"seconds\": 0.5}, {\"name\": \"wink\"}]}. Una faccia senza occhi espressivi mostra la più vicina che ha.",
   "Change Emkay's face: preset, eyes, mouth, mouthSize and colours (a colourway or #RRGGBB tokens), or a whole face pack as {\"pack\": {…ovos-face/1…}}. Emkay keeps it for the next start, so put the old face back when the skill is done (ovos.face.get answers with ovos.face.state).": "Cambia la faccia di Emkay: preset, eyes, mouth, mouthSize e colours (una palette o colori #RRGGBB), o un intero face pack con {\"pack\": {…ovos-face/1…}}. Emkay la tiene per il prossimo avvio: rimetti la faccia di prima quando la skill ha finito (ovos.face.get risponde con ovos.face.state).",
-  "A page of the skill's own, as data: self.gui[\"page\"] is an ovos-page/1 tree – heading, text, big, image, list, chips, row, buttons – bound to the other values in self.gui with {{key}}. It runs no code. A screen that doesn't know pages shows the title and the text.": "Una pagina della skill, come dati: self.gui[\"page\"] è un albero ovos-page/1 – heading, text, big, image, list, chips, row, buttons – legato agli altri valori di self.gui con {{key}}. Non esegue codice. Uno schermo che non conosce le pagine ne mostra il titolo e il testo."
+  "A page of the skill's own, as data: self.gui[\"page\"] is an ovos-page/1 tree – heading, text, big, image, list, chips, row, buttons – bound to the other values in self.gui with {{key}}. It runs no code. A screen that doesn't know pages shows the title and the text.": "Una pagina della skill, come dati: self.gui[\"page\"] è un albero ovos-page/1 – heading, text, big, image, list, chips, row, buttons – legato agli altri valori di self.gui con {{key}}. Non esegue codice. Uno schermo che non conosce le pagine ne mostra il titolo e il testo.",
+  "Emkay: New face pack": "Emkay: Nuovo face pack",
+  "What is the face called?": "Come si chiama la faccia?",
+  "Open a folder first – the face pack goes in it.": "Apri prima una cartella: il face pack va lì dentro.",
+  "{0} is there already. Overwrite it?": "{0} esiste già. Sovrascriverlo?",
+  "Face: {0}": "Faccia: {0}",
+  "The file isn't JSON yet: {0}": "Il file non è ancora JSON: {0}",
+  "Not a face pack: it needs \"format\": \"ovos-face/1\".": "Non è un face pack: serve \"format\": \"ovos-face/1\".",
+  "The face can't be drawn: {0}": "La faccia non si può disegnare: {0}",
+  "Emkay has the face {0} now.": "Emkay ora ha la faccia {0}.",
+  "Emkay couldn't take the face: {0}": "Emkay non ha potuto prendere la faccia: {0}",
+  "Listening": "Ascolta",
+  "Talking": "Parla",
+  "Thinking": "Pensa",
+  "Expression": "Espressione",
+  "Try it in Emkay": "Provalo in Emkay",
+  "Emkay's face again": "Di nuovo la faccia di Emkay"
 }
