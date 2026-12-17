@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.11.0
+
+- **Emkay's face and pages in your code** (#38). Emkay's screen is ovos-gui-web now (emkay-voice/emkay#369), and a skill can use its face and show pages of its own:
+  - Completion for the face: every expression the screen draws in `ovos.face.expression` (`"name": "` → happy, proud, wink, laughing, look-up …), and the presets, eyes, mouths and colourways of `ovos.face.set`.
+  - Completion for a page as data (`ovos-page/1`, shown as `SYSTEM_page`, or a skill's own `gui/web/<Page>.json`): the blocks after `"type": "` – heading, text, big, image, list, chips, row, buttons.
+  - A hover on `ovos.face.expression`, `ovos.face.set` and `SYSTEM_page` / `ovos-page/1` says how they work.
+  - Emkay Blocks' new *Face* and *Page* blocks come as snippets too (`emkay-face-…`, `emkay-page-…`), as every block does.
+- **Emkay: New skill** answers with a happy face and its answer on a page (emkay-voice/ovos-skill-hello-example), so the face and the screen are there from the first skill. `tools/sync-template.mjs` leaves pictures out of `template.js` (it holds text).
+
 ## 0.10.4
 
 - **Emkay: Start with a profile…** (#35): the dev Emkay set up for a test – one of emkay.ai's profiles (an age for the teachers, Emkay Light, a demo) or the project's own `.emkay/profile.json`, or several in `.emkay/profiles/`, kept in git so everyone tests against the same Emkay. No profile in the project yet? The list offers to make one. Each profile runs in its own storage; the status bar shows which one runs, and a click changes it. A profile can pin skills to a version, take them straight from GitHub, and pin Emkay itself (emkay-voice/emkay#344). Needs emkay-voice/emkay#342.

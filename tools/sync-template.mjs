@@ -19,7 +19,12 @@ const files = {};
     if (SKIP.has(e.name) || e.name.endsWith(".egg-info")) continue;
     const p = path.join(dir, e.name);
     if (e.isDirectory()) walk(p);
-    else files[path.relative(src, p).split(path.sep).join("/")] = fs.readFileSync(p, "utf8");
+    else {
+      // template.js holds text: a picture (icon.png) can't be in it – "Emkay: New skill" leaves it out
+      const bytes = fs.readFileSync(p);
+      if (bytes.includes(0)) continue;
+      files[path.relative(src, p).split(path.sep).join("/")] = bytes.toString("utf8");
+    }
   }
 })(src);
 

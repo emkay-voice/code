@@ -16,6 +16,7 @@ const template = require("./template.js");
 const qrcode = require("./vendor/qrcode.js");   // qrcode-generator 1.4.4 (MIT, Kazuhiko Arase)
 const skillFiles = require("./skillfiles.js");   // links, checks and hovers for the skill's own files (#9)
 const codeHelp = require("./codehelp.js");   // go to definition, hover, completion – asked of Emkay (#10)
+const faceHelp = require("./facehelp.js");   // the face and pages as data: completion and hovers (#38)
 const debugAdapter = require("./debugadapter.js");   // Debug the skill in Emkay (#13)
 const house = require("./emkayhouse.js");   // Connect to your Emkay Home: its home while you try, Send to the house
 const codeLearn = require("./codelearn.js");   // Learn to code: Emkay Blocks' lessons, in Python (#22)
@@ -2506,6 +2507,8 @@ function activate(context) {
   // every block as a snippet: "emkay-…" in a skill's Python (emkay-voice/blocks#40)
   context.subscriptions.push(vscode.languages.registerCompletionItemProvider({ language: "python" }, new BlockSnippets(context), "-"));
   context.subscriptions.push(vscode.languages.registerCompletionItemProvider({ language: "python" }, new HouseNames(), "\"", "'"));
+  // the face's expressions and parts, and a page's blocks (#38)
+  faceHelp.register(context);
   reg("emkay.saveToComputer", () => saveToComputer(context));
   reg("emkay.openBrowserSkill", () => openBrowserSkill(context));
   reg("emkay.browserNewFile", (dir) => newBrowserFile(dir));

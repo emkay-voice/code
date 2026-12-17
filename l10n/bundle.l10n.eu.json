@@ -278,5 +278,10 @@
   "On emkay.ai": "emkay.ai-n",
   "Make .emkay/profile.json for this project": "Sortu .emkay/profile.json proiektu honetarako",
   "Which Emkay should your skill be tested in?": "Zein Emkaytan probatu behar da zure skilla?",
-  "My skill, age 8": "Nire skilla, 8 urte"
+  "My skill, age 8": "Nire skilla, 8 urte",
+  "An expression on Emkay's face (ovos.face.expression)": "Aurpegiera bat Emkayren aurpegian (ovos.face.expression)",
+  "A block on a page (ovos-page/1)": "Bloke bat orri batean (ovos-page/1)",
+  "An expression on Emkay's face for a while: {\"name\": \"happy\", \"seconds\": 3}, or several in a row: {\"steps\": [{\"name\": \"look-up\", \"seconds\": 0.5}, {\"name\": \"wink\"}]}. A face without expressive eyes shows the nearest it has.": "Aurpegiera bat Emkayren aurpegian denbora batez: {\"name\": \"happy\", \"seconds\": 3}, edo hainbat jarraian: {\"steps\": [{\"name\": \"look-up\", \"seconds\": 0.5}, {\"name\": \"wink\"}]}. Begi adierazkorrik gabeko aurpegi batek duen antzekoena erakusten du.",
+  "Change Emkay's face: preset, eyes, mouth, mouthSize and colours (a colourway or #RRGGBB tokens), or a whole face pack as {\"pack\": {…ovos-face/1…}}. Emkay keeps it for the next start, so put the old face back when the skill is done (ovos.face.get answers with ovos.face.state).": "Aldatu Emkayren aurpegia: preset, eyes, mouth, mouthSize eta colours (kolore-multzo bat edo #RRGGBB koloreak), edo face pack oso bat honela: {\"pack\": {…ovos-face/1…}}. Emkay-k hurrengo abiarazterako gordetzen du; itzuli lehengo aurpegia skill-a amaitzean (ovos.face.get-ek ovos.face.state-rekin erantzuten du).",
+  "A page of the skill's own, as data: self.gui[\"page\"] is an ovos-page/1 tree – heading, text, big, image, list, chips, row, buttons – bound to the other values in self.gui with {{key}}. It runs no code. A screen that doesn't know pages shows the title and the text.": "Skill-aren orri propio bat, datu gisa: self.gui[\"page\"] ovos-page/1 zuhaitz bat da – heading, text, big, image, list, chips, row, buttons – self.gui-ko beste balioei lotua {{key}} bidez. Ez du koderik exekutatzen. Orriak ezagutzen ez dituen pantaila batek izenburua eta testua erakusten ditu."
 }
