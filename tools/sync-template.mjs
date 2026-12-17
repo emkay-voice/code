@@ -14,16 +14,17 @@ import path from "path";
 const src = path.resolve(process.argv[2] || "../emkay-skill-template");
 const SKIP = new Set([".git", "__pycache__", ".pytest_cache", "make-it-yours.yml"]);
 const files = {};
+const pictures = {};   // icon.png and the like: base64, written as they are
 (function walk(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     if (SKIP.has(e.name) || e.name.endsWith(".egg-info")) continue;
     const p = path.join(dir, e.name);
     if (e.isDirectory()) walk(p);
     else {
-      // template.js holds text: a picture (icon.png) can't be in it – "Emkay: New skill" leaves it out
       const bytes = fs.readFileSync(p);
-      if (bytes.includes(0)) continue;
-      files[path.relative(src, p).split(path.sep).join("/")] = bytes.toString("utf8");
+      const rel = path.relative(src, p).split(path.sep).join("/");
+      if (bytes.includes(0)) pictures[rel] = bytes.toString("base64");
+      else files[rel] = bytes.toString("utf8");
     }
   }
 })(src);
@@ -45,6 +46,8 @@ for (const [p, text] of Object.entries(files)) out[placeholders(p)] = placeholde
 const js = `// Made by tools/sync-template.mjs from emkay-voice/ovos-skill-hello-example – do not edit by hand.
 // "Emkay: New skill" writes these files, with the skill's own names filled in.
 const FILES = ${JSON.stringify(out, null, 1)};
+// Files that aren't text (the icon), as base64: written byte for byte, no names filled in.
+const PICTURES = ${JSON.stringify(pictures, null, 1)};
 
 /** "coffee facts" -> the names a skill package needs. */
 function names(name, author) {
@@ -63,12 +66,13 @@ function names(name, author) {
   };
 }
 
-/** {path: text} for a new skill. */
+/** {path: bytes} for a new skill: its text files with its names filled in, and its pictures. */
 function render({ name, author }) {
   const n = names(name, author);
   const fill = (s) => s.replace(/\\{\\{(\\w+)\\}\\}/g, (_, k) => n[k] ?? _);
   const files = {};
-  for (const [p, text] of Object.entries(FILES)) files[fill(p)] = fill(text);
+  for (const [p, text] of Object.entries(FILES)) files[fill(p)] = new TextEncoder().encode(fill(text));
+  for (const [p, b64] of Object.entries(PICTURES)) files[fill(p)] = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
   return files;
 }
 
@@ -88,4 +92,4 @@ function firstSentence(name, lang = "en") {
 module.exports = { render, firstSentence, names };
 `;
 fs.writeFileSync(new URL("../template.js", import.meta.url), js);
-console.log(`template.js: ${Object.keys(out).length} files from ${src}`);
+console.log(`template.js: ${Object.keys(out).length} files and ${Object.keys(pictures).length} pictures from ${src}`);

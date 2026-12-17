@@ -1016,8 +1016,7 @@ async function templateFiles(tpl, name, author) {
   const fill = (s) => s.replace(/\{\{(\w+)\}\}/g, (m, k) => n[k] ?? m);
   const out = {};
   if (tpl.builtIn) {
-    for (const [p, text] of Object.entries(template.render({ name, author }))) out[p] = new TextEncoder().encode(text);
-    return out;
+    return template.render({ name, author });
   }
   const r = await fetch(tpl.url);
   if (!r.ok) throw new Error(t("Could not fetch the template ({0}).", r.status));
