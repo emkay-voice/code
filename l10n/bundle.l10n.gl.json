@@ -278,5 +278,10 @@
   "On emkay.ai": "En emkay.ai",
   "Make .emkay/profile.json for this project": "Crear .emkay/profile.json para este proxecto",
   "Which Emkay should your skill be tested in?": "En que Emkay se proba o teu skill?",
-  "My skill, age 8": "O meu skill, 8 anos"
+  "My skill, age 8": "O meu skill, 8 anos",
+  "An expression on Emkay's face (ovos.face.expression)": "Unha expresión na cara do Emkay (ovos.face.expression)",
+  "A block on a page (ovos-page/1)": "Un bloque nunha páxina (ovos-page/1)",
+  "An expression on Emkay's face for a while: {\"name\": \"happy\", \"seconds\": 3}, or several in a row: {\"steps\": [{\"name\": \"look-up\", \"seconds\": 0.5}, {\"name\": \"wink\"}]}. A face without expressive eyes shows the nearest it has.": "Unha expresión na cara do Emkay un tempo: {\"name\": \"happy\", \"seconds\": 3}, ou varias seguidas: {\"steps\": [{\"name\": \"look-up\", \"seconds\": 0.5}, {\"name\": \"wink\"}]}. Unha cara sen ollos expresivos amosa a máis parecida que ten.",
+  "Change Emkay's face: preset, eyes, mouth, mouthSize and colours (a colourway or #RRGGBB tokens), or a whole face pack as {\"pack\": {…ovos-face/1…}}. Emkay keeps it for the next start, so put the old face back when the skill is done (ovos.face.get answers with ovos.face.state).": "Cambia a cara do Emkay: preset, eyes, mouth, mouthSize e colours (unha paleta ou cores #RRGGBB), ou un face pack enteiro con {\"pack\": {…ovos-face/1…}}. O Emkay gárdaa para o próximo arranque, así que volve poñer a cara de antes cando a skill remate (ovos.face.get responde con ovos.face.state).",
+  "A page of the skill's own, as data: self.gui[\"page\"] is an ovos-page/1 tree – heading, text, big, image, list, chips, row, buttons – bound to the other values in self.gui with {{key}}. It runs no code. A screen that doesn't know pages shows the title and the text.": "Unha páxina propia da skill, como datos: self.gui[\"page\"] é unha árbore ovos-page/1 – heading, text, big, image, list, chips, row, buttons – ligada aos outros valores de self.gui con {{key}}. Non executa código. Unha pantalla que non coñece as páxinas amosa o título e o texto."
 }

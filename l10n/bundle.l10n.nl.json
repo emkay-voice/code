@@ -278,5 +278,10 @@
   "On emkay.ai": "Op emkay.ai",
   "Make .emkay/profile.json for this project": ".emkay/profile.json maken voor dit project",
   "Which Emkay should your skill be tested in?": "In welke Emkay moet je skill getest worden?",
-  "My skill, age 8": "Mijn skill, 8 jaar"
+  "My skill, age 8": "Mijn skill, 8 jaar",
+  "An expression on Emkay's face (ovos.face.expression)": "Een uitdrukking op Emkays gezicht (ovos.face.expression)",
+  "A block on a page (ovos-page/1)": "Een blok op een pagina (ovos-page/1)",
+  "An expression on Emkay's face for a while: {\"name\": \"happy\", \"seconds\": 3}, or several in a row: {\"steps\": [{\"name\": \"look-up\", \"seconds\": 0.5}, {\"name\": \"wink\"}]}. A face without expressive eyes shows the nearest it has.": "Een uitdrukking op Emkays gezicht, een tijdje: {\"name\": \"happy\", \"seconds\": 3}, of meerdere na elkaar: {\"steps\": [{\"name\": \"look-up\", \"seconds\": 0.5}, {\"name\": \"wink\"}]}. Een gezicht zonder expressieve ogen toont de dichtstbijzijnde die het heeft.",
+  "Change Emkay's face: preset, eyes, mouth, mouthSize and colours (a colourway or #RRGGBB tokens), or a whole face pack as {\"pack\": {…ovos-face/1…}}. Emkay keeps it for the next start, so put the old face back when the skill is done (ovos.face.get answers with ovos.face.state).": "Emkays gezicht veranderen: preset, eyes, mouth, mouthSize en colours (een kleurenschema of #RRGGBB-kleuren), of een heel face pack als {\"pack\": {…ovos-face/1…}}. Emkay bewaart het voor de volgende start, dus zet het oude gezicht terug als de skill klaar is (ovos.face.get antwoordt met ovos.face.state).",
+  "A page of the skill's own, as data: self.gui[\"page\"] is an ovos-page/1 tree – heading, text, big, image, list, chips, row, buttons – bound to the other values in self.gui with {{key}}. It runs no code. A screen that doesn't know pages shows the title and the text.": "Een eigen pagina van de skill, als gegevens: self.gui[\"page\"] is een ovos-page/1-boom – heading, text, big, image, list, chips, row, buttons – gekoppeld aan de andere waarden in self.gui met {{key}}. Er draait geen code. Een scherm dat geen pagina's kent, toont de titel en de tekst."
 }

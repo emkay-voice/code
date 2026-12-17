@@ -280,5 +280,10 @@
   "On emkay.ai": "På emkay.ai",
   "Make .emkay/profile.json for this project": "Lav .emkay/profile.json til dette projekt",
   "Which Emkay should your skill be tested in?": "Hvilken Emkay skal din skill testes i?",
-  "My skill, age 8": "Min skill, 8 år"
+  "My skill, age 8": "Min skill, 8 år",
+  "An expression on Emkay's face (ovos.face.expression)": "Et udtryk i Emkays ansigt (ovos.face.expression)",
+  "A block on a page (ovos-page/1)": "En blok på en side (ovos-page/1)",
+  "An expression on Emkay's face for a while: {\"name\": \"happy\", \"seconds\": 3}, or several in a row: {\"steps\": [{\"name\": \"look-up\", \"seconds\": 0.5}, {\"name\": \"wink\"}]}. A face without expressive eyes shows the nearest it has.": "Et udtryk i Emkays ansigt et stykke tid: {\"name\": \"happy\", \"seconds\": 3}, eller flere efter hinanden: {\"steps\": [{\"name\": \"look-up\", \"seconds\": 0.5}, {\"name\": \"wink\"}]}. Et ansigt uden udtryksfulde øjne viser det nærmeste, det har.",
+  "Change Emkay's face: preset, eyes, mouth, mouthSize and colours (a colourway or #RRGGBB tokens), or a whole face pack as {\"pack\": {…ovos-face/1…}}. Emkay keeps it for the next start, so put the old face back when the skill is done (ovos.face.get answers with ovos.face.state).": "Skift Emkays ansigt: preset, eyes, mouth, mouthSize og colours (et farvesæt eller #RRGGBB-farver), eller en hel face pack som {\"pack\": {…ovos-face/1…}}. Emkay husker det til næste start, så sæt det gamle ansigt tilbage, når skillen er færdig (ovos.face.get svarer med ovos.face.state).",
+  "A page of the skill's own, as data: self.gui[\"page\"] is an ovos-page/1 tree – heading, text, big, image, list, chips, row, buttons – bound to the other values in self.gui with {{key}}. It runs no code. A screen that doesn't know pages shows the title and the text.": "Skillens egen side som data: self.gui[\"page\"] er et ovos-page/1-træ – heading, text, big, image, list, chips, row, buttons – bundet til de andre værdier i self.gui med {{key}}. Den kører ingen kode. En skærm, der ikke kender sider, viser titlen og teksten."
 }

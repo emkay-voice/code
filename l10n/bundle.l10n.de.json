@@ -278,5 +278,10 @@
   "On emkay.ai": "Auf emkay.ai",
   "Make .emkay/profile.json for this project": ".emkay/profile.json für dieses Projekt anlegen",
   "Which Emkay should your skill be tested in?": "In welchem Emkay soll dein Skill getestet werden?",
-  "My skill, age 8": "Mein Skill, 8 Jahre"
+  "My skill, age 8": "Mein Skill, 8 Jahre",
+  "An expression on Emkay's face (ovos.face.expression)": "Ein Ausdruck auf Emkays Gesicht (ovos.face.expression)",
+  "A block on a page (ovos-page/1)": "Ein Block auf einer Seite (ovos-page/1)",
+  "An expression on Emkay's face for a while: {\"name\": \"happy\", \"seconds\": 3}, or several in a row: {\"steps\": [{\"name\": \"look-up\", \"seconds\": 0.5}, {\"name\": \"wink\"}]}. A face without expressive eyes shows the nearest it has.": "Ein Ausdruck auf Emkays Gesicht für eine Weile: {\"name\": \"happy\", \"seconds\": 3}, oder mehrere nacheinander: {\"steps\": [{\"name\": \"look-up\", \"seconds\": 0.5}, {\"name\": \"wink\"}]}. Ein Gesicht ohne ausdrucksvolle Augen zeigt den nächstliegenden.",
+  "Change Emkay's face: preset, eyes, mouth, mouthSize and colours (a colourway or #RRGGBB tokens), or a whole face pack as {\"pack\": {…ovos-face/1…}}. Emkay keeps it for the next start, so put the old face back when the skill is done (ovos.face.get answers with ovos.face.state).": "Emkays Gesicht ändern: preset, eyes, mouth, mouthSize und colours (ein Farbschema oder #RRGGBB-Farben), oder ein ganzes Face Pack als {\"pack\": {…ovos-face/1…}}. Emkay behält es für den nächsten Start – gib das alte Gesicht zurück, wenn der Skill fertig ist (ovos.face.get antwortet mit ovos.face.state).",
+  "A page of the skill's own, as data: self.gui[\"page\"] is an ovos-page/1 tree – heading, text, big, image, list, chips, row, buttons – bound to the other values in self.gui with {{key}}. It runs no code. A screen that doesn't know pages shows the title and the text.": "Eine eigene Seite des Skills, als Daten: self.gui[\"page\"] ist ein ovos-page/1-Baum – heading, text, big, image, list, chips, row, buttons – gebunden an die anderen Werte in self.gui mit {{key}}. Er führt keinen Code aus. Ein Bildschirm, der keine Seiten kennt, zeigt Titel und Text."
 }

@@ -278,5 +278,10 @@
   "On emkay.ai": "En emkay.ai",
   "Make .emkay/profile.json for this project": "Crear .emkay/profile.json para este proyecto",
   "Which Emkay should your skill be tested in?": "¿En qué Emkay se prueba tu skill?",
-  "My skill, age 8": "Mi skill, 8 años"
+  "My skill, age 8": "Mi skill, 8 años",
+  "An expression on Emkay's face (ovos.face.expression)": "Una expresión en la cara de Emkay (ovos.face.expression)",
+  "A block on a page (ovos-page/1)": "Un bloque en una página (ovos-page/1)",
+  "An expression on Emkay's face for a while: {\"name\": \"happy\", \"seconds\": 3}, or several in a row: {\"steps\": [{\"name\": \"look-up\", \"seconds\": 0.5}, {\"name\": \"wink\"}]}. A face without expressive eyes shows the nearest it has.": "Una expresión en la cara de Emkay durante un rato: {\"name\": \"happy\", \"seconds\": 3}, o varias seguidas: {\"steps\": [{\"name\": \"look-up\", \"seconds\": 0.5}, {\"name\": \"wink\"}]}. Una cara sin ojos expresivos muestra la más parecida que tiene.",
+  "Change Emkay's face: preset, eyes, mouth, mouthSize and colours (a colourway or #RRGGBB tokens), or a whole face pack as {\"pack\": {…ovos-face/1…}}. Emkay keeps it for the next start, so put the old face back when the skill is done (ovos.face.get answers with ovos.face.state).": "Cambia la cara de Emkay: preset, eyes, mouth, mouthSize y colours (una paleta o colores #RRGGBB), o un face pack entero con {\"pack\": {…ovos-face/1…}}. Emkay la guarda para el próximo arranque, así que devuelve la cara de antes cuando la skill termine (ovos.face.get responde con ovos.face.state).",
+  "A page of the skill's own, as data: self.gui[\"page\"] is an ovos-page/1 tree – heading, text, big, image, list, chips, row, buttons – bound to the other values in self.gui with {{key}}. It runs no code. A screen that doesn't know pages shows the title and the text.": "Una página propia de la skill, como datos: self.gui[\"page\"] es un árbol ovos-page/1 – heading, text, big, image, list, chips, row, buttons – enlazado a los demás valores de self.gui con {{key}}. No ejecuta código. Una pantalla que no conoce las páginas muestra el título y el texto."
 }

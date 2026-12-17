@@ -96,6 +96,13 @@ clicks that install Emkay Code in vscode.dev, then you're writing a skill.
   needs imported go in at the top of the file, where they aren't yet. The
   snippets are made from the blocks themselves (blocks.emkay.ai/snippets.json),
   with their names and descriptions in VS Code's language.
+- **Emkay's face and pages** – in `ovos.face.expression` the expressions
+  the screen draws come up as you type `"name": "` (happy, proud, wink,
+  laughing, look-up …), in `ovos.face.set` its faces, eyes, mouths and
+  colours, and in a page as data (`ovos-page/1`, shown as `SYSTEM_page`, or
+  `gui/web/<Page>.json`) its blocks after `"type": "`. Hover over the message
+  names to see how they work. The *Face* and *Page* blocks from Emkay Blocks
+  are snippets too: `emkay-face-…`, `emkay-page-…`.
 - **Emkay: Connect to your Emkay Home…** (or 🏠 in the status bar) – type
   the house's address; its page opens in your browser, you sign in and
   choose *Allow*, and you are back in VS Code, connected. The house lists

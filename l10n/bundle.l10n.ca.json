@@ -278,5 +278,10 @@
   "On emkay.ai": "A emkay.ai",
   "Make .emkay/profile.json for this project": "Crea .emkay/profile.json per a aquest projecte",
   "Which Emkay should your skill be tested in?": "En quin Emkay es prova el teu skill?",
-  "My skill, age 8": "El meu skill, 8 anys"
+  "My skill, age 8": "El meu skill, 8 anys",
+  "An expression on Emkay's face (ovos.face.expression)": "Una expressió a la cara de l'Emkay (ovos.face.expression)",
+  "A block on a page (ovos-page/1)": "Un bloc en una pàgina (ovos-page/1)",
+  "An expression on Emkay's face for a while: {\"name\": \"happy\", \"seconds\": 3}, or several in a row: {\"steps\": [{\"name\": \"look-up\", \"seconds\": 0.5}, {\"name\": \"wink\"}]}. A face without expressive eyes shows the nearest it has.": "Una expressió a la cara de l'Emkay una estona: {\"name\": \"happy\", \"seconds\": 3}, o diverses seguides: {\"steps\": [{\"name\": \"look-up\", \"seconds\": 0.5}, {\"name\": \"wink\"}]}. Una cara sense ulls expressius mostra la més semblant que té.",
+  "Change Emkay's face: preset, eyes, mouth, mouthSize and colours (a colourway or #RRGGBB tokens), or a whole face pack as {\"pack\": {…ovos-face/1…}}. Emkay keeps it for the next start, so put the old face back when the skill is done (ovos.face.get answers with ovos.face.state).": "Canvia la cara de l'Emkay: preset, eyes, mouth, mouthSize i colours (una paleta o colors #RRGGBB), o un face pack sencer amb {\"pack\": {…ovos-face/1…}}. L'Emkay la guarda per a la propera engegada; torna-hi a posar la cara d'abans quan l'skill acabi (ovos.face.get respon amb ovos.face.state).",
+  "A page of the skill's own, as data: self.gui[\"page\"] is an ovos-page/1 tree – heading, text, big, image, list, chips, row, buttons – bound to the other values in self.gui with {{key}}. It runs no code. A screen that doesn't know pages shows the title and the text.": "Una pàgina pròpia de l'skill, com a dades: self.gui[\"page\"] és un arbre ovos-page/1 – heading, text, big, image, list, chips, row, buttons – lligat als altres valors de self.gui amb {{key}}. No executa codi. Una pantalla que no coneix les pàgines en mostra el títol i el text."
 }
