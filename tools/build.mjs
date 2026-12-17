@@ -20,6 +20,7 @@ ${wrap("./template.js", read("template.js"))}
 ${wrap("./skillfiles.js", read("skillfiles.js"))}
 ${wrap("./codehelp.js", read("codehelp.js"))}
 ${wrap("./facehelp.js", read("facehelp.js"))}
+${wrap("./facepacks.js", read("facepacks.js"))}
 ${wrap("./debugadapter.js", read("debugadapter.js"))}
 ${wrap("./emkayhouse.js", read("emkayhouse.js"))}
 ${wrap("./vendor/learn-runner.js", read("vendor/learn-runner.js"))}

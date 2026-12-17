@@ -55,5 +55,7 @@
   "cmd.filesCompare": "Compara amb la meva còpia",
   "view.files": "Fitxers d'Emkay",
   "view.filesWelcome": "L'Emkay al costat del teu codi: les seves skills, ajustos (mycroft.conf), dades i Python – per mirar i canviar. Els llegeix amb Emkay Terminal, així que activa'l primer.\n[Obre Emkay Terminal](command:emkay.openTerminal)\n[Actualitza](command:emkay.files.refresh)",
-  "cmd.chooseProfile": "Inicia amb un perfil…"
+  "cmd.chooseProfile": "Inicia amb un perfil…",
+  "cmd.newFacePack": "Nou face pack…",
+  "cmd.previewFace": "Mostra la cara"
 }

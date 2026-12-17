@@ -55,5 +55,7 @@
   "cmd.filesCompare": "Vergelijken met mijn kopie",
   "view.files": "Emkay's bestanden",
   "view.filesWelcome": "De Emkay naast je code: zijn skills, instellingen (mycroft.conf), gegevens en Python – om rond te kijken en te wijzigen. Hij leest ze via Emkay Terminal, dus zet die eerst aan.\n[Emkay Terminal openen](command:emkay.openTerminal)\n[Vernieuwen](command:emkay.files.refresh)",
-  "cmd.chooseProfile": "Starten met een profiel…"
+  "cmd.chooseProfile": "Starten met een profiel…",
+  "cmd.newFacePack": "Nieuw face pack…",
+  "cmd.previewFace": "Gezicht bekijken"
 }

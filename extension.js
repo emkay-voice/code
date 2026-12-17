@@ -17,6 +17,7 @@ const qrcode = require("./vendor/qrcode.js");   // qrcode-generator 1.4.4 (MIT, 
 const skillFiles = require("./skillfiles.js");   // links, checks and hovers for the skill's own files (#9)
 const codeHelp = require("./codehelp.js");   // go to definition, hover, completion – asked of Emkay (#10)
 const faceHelp = require("./facehelp.js");   // the face and pages as data: completion and hovers (#38)
+const facePacks = require("./facepacks.js");   // face packs: new, preview, try it in Emkay (#38)
 const debugAdapter = require("./debugadapter.js");   // Debug the skill in Emkay (#13)
 const house = require("./emkayhouse.js");   // Connect to your Emkay Home: its home while you try, Send to the house
 const codeLearn = require("./codelearn.js");   // Learn to code: Emkay Blocks' lessons, in Python (#22)
@@ -1016,8 +1017,7 @@ async function templateFiles(tpl, name, author) {
   const fill = (s) => s.replace(/\{\{(\w+)\}\}/g, (m, k) => n[k] ?? m);
   const out = {};
   if (tpl.builtIn) {
-    for (const [p, text] of Object.entries(template.render({ name, author }))) out[p] = new TextEncoder().encode(text);
-    return out;
+    return template.render({ name, author });
   }
   const r = await fetch(tpl.url);
   if (!r.ok) throw new Error(t("Could not fetch the template ({0}).", r.status));
@@ -2509,6 +2509,11 @@ function activate(context) {
   context.subscriptions.push(vscode.languages.registerCompletionItemProvider({ language: "python" }, new HouseNames(), "\"", "'"));
   // the face's expressions and parts, and a page's blocks (#38)
   faceHelp.register(context);
+  facePacks.register(context, {
+    findSkill,
+    roots: skillRoots,
+    python: async (code) => { const p = openPanel(context); await p.whenReady(); return p.op("python", { code }); },
+  });
   reg("emkay.saveToComputer", () => saveToComputer(context));
   reg("emkay.openBrowserSkill", () => openBrowserSkill(context));
   reg("emkay.browserNewFile", (dir) => newBrowserFile(dir));

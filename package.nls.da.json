@@ -60,5 +60,7 @@
   "cmd.filesCompare": "Sammenlign med min kopi",
   "view.files": "Emkays filer",
   "view.filesWelcome": "Emkayen ved siden af din kode: dens skills, indstillinger (mycroft.conf), data og Python – til at kigge rundt i og ændre. Den læser dem gennem Emkay Terminal, så slå den til først.\n[Åbn Emkay Terminal](command:emkay.openTerminal)\n[Opdatér](command:emkay.files.refresh)",
-  "cmd.chooseProfile": "Start med en profil…"
+  "cmd.chooseProfile": "Start med en profil…",
+  "cmd.newFacePack": "Ny face pack…",
+  "cmd.previewFace": "Vis ansigtet"
 }

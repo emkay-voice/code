@@ -283,5 +283,21 @@
   "A block on a page (ovos-page/1)": "Een blok op een pagina (ovos-page/1)",
   "An expression on Emkay's face for a while: {\"name\": \"happy\", \"seconds\": 3}, or several in a row: {\"steps\": [{\"name\": \"look-up\", \"seconds\": 0.5}, {\"name\": \"wink\"}]}. A face without expressive eyes shows the nearest it has.": "Een uitdrukking op Emkays gezicht, een tijdje: {\"name\": \"happy\", \"seconds\": 3}, of meerdere na elkaar: {\"steps\": [{\"name\": \"look-up\", \"seconds\": 0.5}, {\"name\": \"wink\"}]}. Een gezicht zonder expressieve ogen toont de dichtstbijzijnde die het heeft.",
   "Change Emkay's face: preset, eyes, mouth, mouthSize and colours (a colourway or #RRGGBB tokens), or a whole face pack as {\"pack\": {…ovos-face/1…}}. Emkay keeps it for the next start, so put the old face back when the skill is done (ovos.face.get answers with ovos.face.state).": "Emkays gezicht veranderen: preset, eyes, mouth, mouthSize en colours (een kleurenschema of #RRGGBB-kleuren), of een heel face pack als {\"pack\": {…ovos-face/1…}}. Emkay bewaart het voor de volgende start, dus zet het oude gezicht terug als de skill klaar is (ovos.face.get antwoordt met ovos.face.state).",
-  "A page of the skill's own, as data: self.gui[\"page\"] is an ovos-page/1 tree – heading, text, big, image, list, chips, row, buttons – bound to the other values in self.gui with {{key}}. It runs no code. A screen that doesn't know pages shows the title and the text.": "Een eigen pagina van de skill, als gegevens: self.gui[\"page\"] is een ovos-page/1-boom – heading, text, big, image, list, chips, row, buttons – gekoppeld aan de andere waarden in self.gui met {{key}}. Er draait geen code. Een scherm dat geen pagina's kent, toont de titel en de tekst."
+  "A page of the skill's own, as data: self.gui[\"page\"] is an ovos-page/1 tree – heading, text, big, image, list, chips, row, buttons – bound to the other values in self.gui with {{key}}. It runs no code. A screen that doesn't know pages shows the title and the text.": "Een eigen pagina van de skill, als gegevens: self.gui[\"page\"] is een ovos-page/1-boom – heading, text, big, image, list, chips, row, buttons – gekoppeld aan de andere waarden in self.gui met {{key}}. Er draait geen code. Een scherm dat geen pagina's kent, toont de titel en de tekst.",
+  "Emkay: New face pack": "Emkay: Nieuw face pack",
+  "What is the face called?": "Hoe heet het gezicht?",
+  "Open a folder first – the face pack goes in it.": "Open eerst een map – het face pack komt daarin.",
+  "{0} is there already. Overwrite it?": "{0} bestaat al. Overschrijven?",
+  "Face: {0}": "Gezicht: {0}",
+  "The file isn't JSON yet: {0}": "Het bestand is nog geen JSON: {0}",
+  "Not a face pack: it needs \"format\": \"ovos-face/1\".": "Geen face pack: het heeft \"format\": \"ovos-face/1\" nodig.",
+  "The face can't be drawn: {0}": "Het gezicht kan niet getekend worden: {0}",
+  "Emkay has the face {0} now.": "Emkay heeft nu het gezicht {0}.",
+  "Emkay couldn't take the face: {0}": "Emkay kon het gezicht niet nemen: {0}",
+  "Listening": "Luistert",
+  "Talking": "Praat",
+  "Thinking": "Denkt na",
+  "Expression": "Uitdrukking",
+  "Try it in Emkay": "Probeer het in Emkay",
+  "Emkay's face again": "Weer Emkays gezicht"
 }

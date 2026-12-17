@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.12.0
+
+- **Face packs** (#38): a face of your own for Emkay's screen – ovos-gui-web's `ovos-face/1`, JSON that runs no code.
+  - **Emkay: New face pack…** writes `faces/<name>.json` in the skill (or the folder) to start from: Emkay's round eyes and smile, your colours.
+  - **Emkay: Preview the face** (👁 on a face pack's editor) draws it next to the file with ovos-gui-web's own face (`media/ovos-gui-web`, `tools/vendor_gui_web.sh`), redrawn as you type, with buttons for listening, thinking, talking and every expression.
+  - **Try it in Emkay** puts it on the Emkay next to the code (`ovos.face.set` with the pack inline); **Emkay's face again** gives the old one back.
+  - A schema for `faces/*.json` and `pack.json`: completion and checks for the eyes, mouths, layout and colours.
+- **Emkay: New skill** brings the template's pictures too: `icon.png` is in `template.js` as base64 and written byte for byte, so the README's icon is there.
+
 ## 0.11.0
 
 - **Emkay's face and pages in your code** (#38). Emkay's screen is ovos-gui-web now (emkay-voice/emkay#369), and a skill can use its face and show pages of its own:
