@@ -7,7 +7,7 @@
 #   tools/vendor_gui_web.sh [tag]
 set -euo pipefail
 here="$(cd "$(dirname "$0")/.." && pwd)"
-v="${1:-v0.2.0a31}"
+v="${1:-v0.2.0a32}"
 tmp="$(mktemp -d)"
 cd "$tmp"
 gh release download "$v" -R emkay-voice/ovos-gui-web -p ovos-gui-web.tar.gz
