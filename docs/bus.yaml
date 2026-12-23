@@ -8,6 +8,8 @@ emits:
     when: 'a button on the dev Emkay''s screen: cancel the timer'
   ovos.alerts.snooze_alarm:
     when: 'a button on the dev Emkay''s screen: snooze the alarm'
+  ovos.local_only.status:
+    when: 'the dev Emkay''s screen starts: asks whether local only is on, for its listening chip'
   repeat.toggle:
     when: 'a player button on the dev Emkay''s screen: repeat on/off'
   shuffle.toggle:
