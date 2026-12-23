@@ -57,3 +57,10 @@ listens:
     does: shows what Emkay said in the log of what happened
   stop:
     does: shows "stop" in the log of what happened
+  emkay.dev.house.ask:
+    does: 'the dev Emkay asks the home something: asked of the Emkay Home that Emkay Code is connected to, and its answer sent back'
+    data: '{id, type, data}'
+  mycroft.gui.port:
+    does: 'draws the dev Emkay''s screen next to the editor: where the GUI socket is (GUI protocol)'
+  mycroft.mic.listen:
+    does: 'draws the dev Emkay''s screen next to the editor: it listens'
