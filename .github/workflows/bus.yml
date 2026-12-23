@@ -1,0 +1,9 @@
+# Do the code and docs/bus.yaml agree? The technical manual's nightly check, on each pull request
+# (https://emkay.ai/technical-manual/10-bus-yaml.html).
+name: docs/bus.yaml
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  bus:
+    uses: emkay-voice/technical-manual/.github/workflows/bus.yml@main
