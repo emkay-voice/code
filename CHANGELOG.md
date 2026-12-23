@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.0
+
+- **Markdown on the screen** (emkay-voice/ovos-gui-web#2): `markdown` among a page's blocks (`{"type": "markdown", "text": "# …"}`), and `"format": "markdown"` for a shown text – `self.gui["format"] = "markdown"` before `self.gui.show_text(…)`. Headings, lists, tables, links and pictures, drawn safely, never as HTML. The face preview uses ovos-gui-web 0.2.0a85.
+
 ## 0.12.0
 
 - **Face packs** (#38): a face of your own for Emkay's screen – ovos-gui-web's `ovos-face/1`, JSON that runs no code.
@@ -7,7 +11,6 @@
   - **Emkay: Preview the face** (👁 on a face pack's editor) draws it next to the file with ovos-gui-web's own face (`media/ovos-gui-web`, `tools/vendor_gui_web.sh`), redrawn as you type, with buttons for listening, thinking, talking and every expression.
   - **Try it in Emkay** puts it on the Emkay next to the code (`ovos.face.set` with the pack inline); **Emkay's face again** gives the old one back.
   - A schema for `faces/*.json` and `pack.json`: completion and checks for the eyes, mouths, layout and colours.
-- **Markdown on the screen** (emkay-voice/ovos-gui-web#2): `markdown` among a page's blocks (`{"type": "markdown", "text": "# …"}`), and `"format": "markdown"` for a shown text – `self.gui["format"] = "markdown"` before `self.gui.show_text(…)`. Headings, lists, tables, links and pictures, drawn safely, never as HTML. The face preview uses ovos-gui-web 0.2.0a85.
 - **Emkay: New skill** brings the template's pictures too: `icon.png` is in `template.js` as base64 and written byte for byte, so the README's icon is there.
 
 ## 0.11.0
