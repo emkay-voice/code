@@ -5,6 +5,7 @@
 - **Debug into OpenVoiceOS too**: a breakpoint in a package's file stops there, as in the skill's own. F12 on a function from a package opens its file as Emkay runs it; click in the margin, F5, and see its variables. For when the bug isn't in your skill. Needs an Emkay with emkay-voice/emkay's debugger for packages.
 - **`reboot` in Emkay Terminal** starts the Emkay in the panel again; your skill runs in it afterwards, and the open terminals are back.
 - Emkay's panel stays where you put it, at the width you gave it, when you open a terminal.
+- **Emkay's files** in the Explorer opens again: it was empty, also after *Refresh*, because Emkay's Python folder starts with two slashes and VS Code refuses that.
 
 ## 0.13.0
 
