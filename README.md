@@ -63,7 +63,8 @@ clicks that install Emkay Code in vscode.dev, then you're writing a skill.
   the skill's packages (ovos-workshop …) in the versions it runs with.
 - **Debug the skill in Emkay** – F5: breakpoints, stepping and the
   variables, for the skill as it runs in Emkay, in vscode.dev too (Chrome,
-  Edge). **Emkay: Evaluate in the skill…** looks at `self.settings` and
+  Edge). A package's file (F12 opens it) takes breakpoints too, for a bug in
+  OpenVoiceOS itself. **Emkay: Evaluate in the skill…** looks at `self.settings` and
   friends without stopping it.
 - **Emkay Terminal** – **Emkay: Open Emkay Terminal**, or *Emkay Terminal*
   under **+ ▾** in the terminal panel: a shell into the Emkay next to your

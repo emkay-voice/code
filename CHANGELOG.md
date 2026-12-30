@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.14.0
+
+- **Debug into OpenVoiceOS too**: a breakpoint in a package's file stops there, as in the skill's own. F12 on a function from a package opens its file as Emkay runs it; click in the margin, F5, and see its variables. For when the bug isn't in your skill. Needs an Emkay with emkay-voice/emkay's debugger for packages.
+
 ## 0.13.0
 
 - **Markdown on the screen** (emkay-voice/ovos-gui-web#2): `markdown` among a page's blocks (`{"type": "markdown", "text": "# …"}`), and `"format": "markdown"` for a shown text – `self.gui["format"] = "markdown"` before `self.gui.show_text(…)`. Headings, lists, tables, links and pictures, drawn safely, never as HTML. The face preview uses ovos-gui-web 0.2.0a85.
