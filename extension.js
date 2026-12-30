@@ -1292,7 +1292,15 @@ async function offerBlocks(context) {
   else if (pick === make) await vscode.commands.executeCommand("emkay.newSkill");
 }
 
+/** The welcome page takes the keyboard back a moment after a list closes, away from the next
+ * question. Started from there, the side bar gets it instead, so you can type at once. */
+async function leaveWelcome() {
+  const tab = vscode.window.tabGroups.activeTabGroup?.activeTab;
+  if (tab && !tab.input) await vscode.commands.executeCommand("workbench.action.focusSideBar").then(undefined, () => {});
+}
+
 async function newSkill(context) {
+  await leaveWelcome();
   let ws = vscode.workspace.workspaceFolders?.[0];
   // in vscode.dev with nothing open the skill is kept in the browser (#5);
   // in VS Code on a PC it goes in a folder you choose

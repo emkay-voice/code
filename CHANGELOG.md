@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.14.1
+
+- **Make a skill** from the welcome page: you can type the skill's name at once. The page took the keyboard back, so you had to click in the box first.
+
 ## 0.14.0
 
 - **Debug into OpenVoiceOS too**: a breakpoint in a package's file stops there, as in the skill's own. F12 on a function from a package opens its file as Emkay runs it; click in the margin, F5, and see its variables. For when the bug isn't in your skill. Needs an Emkay with emkay-voice/emkay's debugger for packages.
