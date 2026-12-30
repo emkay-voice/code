@@ -364,6 +364,7 @@ async function goldenRows(skill) {
 /** Emkay in a webview panel: a frame with Emkay (?dev) and a line to type in. */
 class Panel {
   constructor(context) {
+    this.context = context;
     this.ready = false;
     this.version = "";
     this.nextId = 1;
@@ -516,6 +517,7 @@ class Panel {
       case "debug":
         for (const fn of debugListeners) fn(m);
         break;
+      case "restarting": this.again(); break;   // `reboot` in Emkay Terminal
       case "term":   // Emkay Terminal (terminal.js, code#25)
         for (const fn of termListeners) fn(m);
         break;
@@ -549,6 +551,22 @@ class Panel {
   }
 
   /** Wait until Emkay has booted (the first time: a few minutes). */
+  /** Emkay starts again in the same panel: then the skill runs in it, and the terminals are back. */
+  again() {
+    this.ready = false;
+    for (const w of this.waiting.values()) w.reject(new Error(t("Emkay: starting…")));
+    this.waiting.clear();
+    const skill = lastRun;
+    lastRun = null;
+    this.view.webview.html = this.html() + `<!-- ${Date.now()} -->`;   // the same text would not load again
+    setStatus();
+    this.whenReady().then(async () => {
+      if (panel !== this) return;
+      if (skill) await run(this.context, { quiet: true });
+      emkayTerminal.again();
+    }).catch(() => {});
+  }
+
   whenReady() {
     return this.ready ? Promise.resolve() : new Promise((r) => this.readyWaiters.push(r));
   }
@@ -569,7 +587,7 @@ const termListeners = new Set();
 
 function openPanel(context) {
   if (!panel) panel = new Panel(context);
-  else panel.view.reveal(vscode.ViewColumn.Beside, true);
+  else if (!panel.view.visible) panel.view.reveal(undefined, true);   // where it is: Beside would move it, and forget its width
   setStatus();
   setProfileStatus();
   return panel;

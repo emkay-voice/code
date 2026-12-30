@@ -201,7 +201,7 @@
   "The .venv is being made in the terminal (a minute or two). VS Code uses it for this skill from now on.": "O .venv está sendo criado no terminal (um ou dois minutos). O VS Code passa a usá-lo para esta skill.",
   "Open a skill first.": "Abra uma skill primeiro.",
   "This browser can't pause Emkay (it needs JSPI: Chrome or Edge, or a newer Firefox or Safari). Breakpoints are passed and noted; Emkay: Evaluate in the skill… still works.": "Este navegador não consegue pausar o Emkay (precisa de JSPI: Chrome ou Edge, ou um Firefox ou Safari mais novos). Os pontos de interrupção são pulados e anotados; Emkay: Avaliar na skill… continua funcionando.",
-  "Only the skill's own files can stop in Emkay.": "Só os arquivos da própria skill podem parar no Emkay.",
+  "Only the skill's files, and the files of packages Emkay runs, can stop in Emkay.": "Só os arquivos da skill e os dos pacotes que o Emkay executa podem parar no Emkay.",
   "Say or type something to the skill – it stops at your breakpoints.": "Diga ou digite algo para a skill – ela para nos seus pontos de interrupção.",
   "Locals": "Locais",
   "Globals": "Globais",

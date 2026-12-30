@@ -9,7 +9,8 @@
 const vscode = require("vscode");
 const { SCHEME, runInTerminal, inWorkspace } = require("./terminal.js");
 
-const live = (path) => vscode.Uri.from({ scheme: SCHEME, path });
+// one slash first: Emkay's Python is at "//lib/…", and VS Code refuses a path that starts with two
+const live = (path) => vscode.Uri.from({ scheme: SCHEME, path: path.replace(/^\/+/, "/") });
 const ICONS = { skills: "extensions", settings: "settings-gear", data: "database", python: "symbol-namespace", all: "root-folder" };
 
 class Tree {

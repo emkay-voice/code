@@ -65,6 +65,11 @@ function register(context, { panel, listen, t }) {
   );
 }
 
+/** Emkay has started again: each open terminal gets a new session in it. */
+function again() {
+  for (const pty of ptys) pty.start().catch(() => {});
+}
+
 class EmkayPty {
   constructor({ panel, listen, t }) {
     this.panel = panel;
@@ -354,4 +359,4 @@ async function inWorkspace(path) {
   return found[0] || null;
 }
 
-module.exports = { register, unzipRaw, SCHEME, runInTerminal, inWorkspace };
+module.exports = { again, register, unzipRaw, SCHEME, runInTerminal, inWorkspace };

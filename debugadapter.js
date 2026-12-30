@@ -1,5 +1,6 @@
 // Debug the skill in Emkay (#13): breakpoints, stepping, variables and watch
-// for a skill running in the Emkay panel – in vscode.dev as on a PC.
+// for a skill running in the Emkay panel – in vscode.dev as on a PC. Also in a
+// package Emkay runs (F12 opens its file, emkay-lib:/…): a bug isn't always the skill's.
 //
 // A debug adapter inside the extension (DebugAdapterInlineImplementation, so
 // it runs in the browser too) speaks VS Code's Debug Adapter Protocol on one
@@ -47,6 +48,12 @@ class EmkayDebugSession {
     return uri.toString().startsWith(base) ? uri.toString().slice(base.length).split("/").map(decodeURIComponent).join("/") : null;
   }
 
+  /** The path in Emkay of a package's file (emkay-lib:/…), or null. */
+  lib(source) {
+    if (!source?.path?.startsWith(LIB + ":")) return null;
+    return vscode.Uri.parse(source.path).path;
+  }
+
   /** An Emkay path as a source for the editor: the skill's own file, or a package's, read-only. */
   source(path) {
     const mine = path.match(/\/emkay-dev\/skills\/([^/]+)\/(.+)$/);
@@ -84,9 +91,9 @@ class EmkayDebugSession {
         }
         case "setBreakpoints": {
           const lines = (req.arguments.breakpoints || []).map((b) => b.line);
-          const rel = this.rel(req.arguments.source);
+          const rel = this.rel(req.arguments.source) || this.lib(req.arguments.source);
           if (!rel) {
-            this.reply(req, { breakpoints: lines.map((line) => ({ verified: false, line, message: t("Only the skill's own files can stop in Emkay.") })) });
+            this.reply(req, { breakpoints: lines.map((line) => ({ verified: false, line, message: t("Only the skill's files, and the files of packages Emkay runs, can stop in Emkay.") })) });
             break;
           }
           await this.debug("setBreakpoints", { path: rel, lines });
